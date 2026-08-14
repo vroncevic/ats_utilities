@@ -29,7 +29,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -72,7 +72,7 @@ class IConfigProcessor[DataType](Protocol):
             :param content: The raw configuration data (str, stream, or sequence).
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def serialize(self) -> str:
         '''
@@ -80,7 +80,7 @@ class IConfigProcessor[DataType](Protocol):
 
             :return: The configuration content as a string.
         '''
-        ...
+
 
     def update_data(self, new_data: DataType) -> bool:
         '''
@@ -89,7 +89,7 @@ class IConfigProcessor[DataType](Protocol):
             :param new_data: The configuration data.
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def to_dict(self) -> DataType:
         '''
@@ -97,7 +97,7 @@ class IConfigProcessor[DataType](Protocol):
 
             :return: The configuration.
         '''
-        ...
+
 
     def validate_by_scheme(self) -> bool:
         '''
@@ -105,7 +105,7 @@ class IConfigProcessor[DataType](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -113,4 +113,3 @@ class IConfigProcessor[DataType](Protocol):
 
             :return: The Configuration processor as a string representation.
         '''
-        ...

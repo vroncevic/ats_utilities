@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -57,7 +57,7 @@ class ITypeValidator[NameType, ValidType](Protocol):
             :param expected_type_name: The expected type name.
             :return: The result of the comparison.
         '''
-        ...
+
 
     def is_subtype(self, instance: object, expected_type_name: NameType) -> ValidType:
         '''
@@ -67,7 +67,7 @@ class ITypeValidator[NameType, ValidType](Protocol):
             :param expected_type_name: The expected parent type name.
             :return: The result of the comparison.
         '''
-        ...
+
 
     def get_type_name(self, instance: object) -> NameType:
         '''
@@ -76,7 +76,7 @@ class ITypeValidator[NameType, ValidType](Protocol):
             :param instance: The instance to inspect.
             :return: The type name of the.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -84,4 +84,3 @@ class ITypeValidator[NameType, ValidType](Protocol):
 
             :return: The type validator as a string representation.
         '''
-        ...

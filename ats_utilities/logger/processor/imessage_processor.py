@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -52,14 +52,14 @@ class IMessageProcessor[PatternType, MessageType](Protocol):
             Gets a regex pattern for message processing.
             :return: A regex pattern for message processing.
         '''
-        ...
+
 
     def set_pattern(self, pattern: PatternType) -> None:
         '''
             Sets a regex pattern for message processing.
             :param pattern: A regex pattern for message processing.
         '''
-        ...
+
 
     def process(self, message: MessageType) -> MessageType:
         '''
@@ -68,7 +68,7 @@ class IMessageProcessor[PatternType, MessageType](Protocol):
             :param message: A log message to process.
             :return: A processed log message.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -76,4 +76,4 @@ class IMessageProcessor[PatternType, MessageType](Protocol):
 
             :return: The message processor as a string representation.
         '''
-        ...
+

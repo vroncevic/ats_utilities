@@ -29,7 +29,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -60,7 +60,7 @@ class IOption(Protocol):
 
             :return: The option name.
         '''
-        ...
+
 
     @property
     def help_text(self) -> str:
@@ -69,7 +69,7 @@ class IOption(Protocol):
 
             :return: The option help text.
         '''
-        ...
+
 
     @property
     def action(self) -> str | None:
@@ -78,7 +78,7 @@ class IOption(Protocol):
 
             :return: The option action.
         '''
-        ...
+
 
     @property
     def default(self) -> object | None:
@@ -87,7 +87,7 @@ class IOption(Protocol):
 
             :return: The option default value.
         '''
-        ...
+
 
     @property
     def required(self) -> bool:
@@ -96,7 +96,7 @@ class IOption(Protocol):
 
             :return: True if required, otherwise False.
         '''
-        ...
+
 
     @property
     def choices(self) -> Sequence[object] | None:
@@ -105,7 +105,7 @@ class IOption(Protocol):
 
             :return: The option choices.
         '''
-        ...
+
 
     @property
     def nargs(self) -> str | int | None:
@@ -114,7 +114,7 @@ class IOption(Protocol):
 
             :return: The option nargs.
         '''
-        ...
+
 
     def to_kwargs(self) -> dict[str, object]:
         '''
@@ -122,4 +122,3 @@ class IOption(Protocol):
 
             :return: The dictionary of parser keyword arguments.
         '''
-        ...

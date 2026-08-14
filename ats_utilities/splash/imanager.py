@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -58,7 +58,7 @@ class ISplashManager[ConfigType, ContextEnvironment, PositionData](Protocol):
 
             :return: The splash manager bundle.
         '''
-        ...
+
 
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
@@ -66,7 +66,7 @@ class ISplashManager[ConfigType, ContextEnvironment, PositionData](Protocol):
 
             :param bundle: The splash manager bundle.
         '''
-        ...
+
 
     def get_context(self) -> ContextEnvironment:
         '''
@@ -74,13 +74,13 @@ class ISplashManager[ConfigType, ContextEnvironment, PositionData](Protocol):
 
             :return: The context environment.
         '''
-        ...
+
 
     def show(self) -> None:
         '''
             Shows splash screen.
         '''
-        ...
+
 
     def center(self, position: PositionData, text: str) -> None:
         '''
@@ -89,7 +89,7 @@ class ISplashManager[ConfigType, ContextEnvironment, PositionData](Protocol):
             :param position: The position data for console output.
             :param text: The text to be centered.
         '''
-        ...
+
 
     def is_initialized(self) -> bool:
         '''
@@ -97,7 +97,7 @@ class ISplashManager[ConfigType, ContextEnvironment, PositionData](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -105,4 +105,3 @@ class ISplashManager[ConfigType, ContextEnvironment, PositionData](Protocol):
 
             :return: The Splash manager as a string representation.
         '''
-        ...

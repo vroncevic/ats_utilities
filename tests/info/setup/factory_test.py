@@ -39,7 +39,7 @@ class TestInfoFactory(unittest.TestCase):
         self.context_bundle = ContextBundleFactory.create_bundle()
         self.info_data = {
             InfoBundleKeys.ATS_NAME: "ats_utilities",
-            InfoBundleKeys.ATS_VERSION: "3.4.6",
+            InfoBundleKeys.ATS_VERSION: "3.4.7",
             InfoBundleKeys.ATS_BUILD_DATE: "2026-08-01",
             InfoBundleKeys.ATS_LICENCE: "GPL-3.0",
             InfoBundleKeys.ATS_INFO_OK: True
@@ -62,6 +62,16 @@ class TestInfoFactory(unittest.TestCase):
         mock_val.validate.assert_called_once_with(self.options)
         mock_registry.create_bundle.assert_called_once()
         self.assertEqual(result, mock_bundle)
+
+
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = InfoBundleFactory.get_version()
+        self.assertIsInstance(version, str)
 
 
 if __name__ == '__main__':

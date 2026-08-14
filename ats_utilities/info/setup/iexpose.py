@@ -29,7 +29,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -64,7 +64,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The name of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_version(cls, config: Mapping[str, str]) -> str:
@@ -74,7 +74,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The version of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_build_date(cls, config: Mapping[str, str]) -> str:
@@ -84,7 +84,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The build date of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_licence(cls, config: Mapping[str, str]) -> str:
@@ -94,7 +94,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The licence of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_repository(cls, config: Mapping[str, str]) -> str:
@@ -104,7 +104,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The repository of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_organization(cls, config: Mapping[str, str]) -> str:
@@ -114,7 +114,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The organization of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_use_github_infrastructure(cls, config: Mapping[str, str]) -> bool:
@@ -124,7 +124,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The use github infrastructure of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_logo_path(cls, config: Mapping[str, str]) -> str:
@@ -134,7 +134,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The logo path of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_log_file(cls, config: Mapping[str, str]) -> str:
@@ -144,7 +144,7 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The log file of the application if defined.
         '''
-        ...
+
 
     @classmethod
     def get_info_ok(cls, config: Mapping[str, str]) -> bool:
@@ -154,4 +154,3 @@ class IInfoExpose(Protocol):
             :param config: The configuration mapping.
             :return: The info ok of the application if defined.
         '''
-        ...

@@ -49,7 +49,7 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
             :param level: The logging level.
             :param message: The message to log.
         '''
-        ...
+
 
     def set_level(self, level: LogLevelType) -> None:
         '''
@@ -57,7 +57,7 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
             
             :param level: The logging level.
         '''
-        ...
+
 
     def has_handlers(self) -> bool:
         '''
@@ -65,7 +65,7 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
             
             :return: True if the logger has any handlers, otherwise False.
         '''
-        ...
+
 
     def add_file_handler(self, log_file: LogFileType) -> bool:
         '''
@@ -74,7 +74,7 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
             :param log_file: The log file path.
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def add_stdout_handler(self) -> bool:
         '''
@@ -82,7 +82,7 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
             
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -90,4 +90,4 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
 
             :return: The logger adapter as a string representation.
         '''
-        ...
+

@@ -35,10 +35,35 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
+
+def get_placeholder_value(
+    self_instance: object,
+    placeholder: str,
+    class_name: str,
+    func_name: str,
+    result: object
+) -> object:
+    '''
+        Retrieves placeholder attribute value from the instance dict or getattr.
+    '''
+    private_mangled = f'_{class_name}__{placeholder}'
+    protected_name = f'_{placeholder}'
+
+    if private_mangled in self_instance.__dict__:
+        return self_instance.__dict__[private_mangled]
+    if protected_name in self_instance.__dict__:
+        return self_instance.__dict__[protected_name]
+    if placeholder in self_instance.__dict__:
+        return self_instance.__dict__[placeholder]
+
+    if placeholder != func_name:
+        return getattr(self_instance, placeholder, 'None')
+    return result if result is not None else 'None'
+
 
 def vreport[F: Callable[..., object]](templates: str | list[str]) -> Callable[[F], F]:
     '''
@@ -119,26 +144,9 @@ def vreport[F: Callable[..., object]](templates: str | list[str]) -> Callable[[F
                 format_context = {}
 
                 for placeholder in placeholders:
-                    # To prevent infinite recursion via public property getters,
-                    # we explicitly check the internal object's __dict__ for 
-                    # mangled private, protected, or local attributes first.
-                    private_mangled = f'_{class_name}__{placeholder}'
-                    protected_name = f'_{placeholder}'
-
-                    if private_mangled in self_instance.__dict__:
-                        val = self_instance.__dict__[private_mangled]
-                    elif protected_name in self_instance.__dict__:
-                        val = self_instance.__dict__[protected_name]
-                    elif placeholder in self_instance.__dict__:
-                        val = self_instance.__dict__[placeholder]
-                    else:
-                        # If the attribute isn't directly inside __dict__, we look up via getattr
-                        # while avoiding calling properties named identically to the active function.
-                        if placeholder != func.__name__:
-                            val = getattr(self_instance, placeholder, 'None')
-                        else:
-                            val = result if result is not None else 'None'
-
+                    val = get_placeholder_value(
+                        self_instance, placeholder, class_name, func.__name__, result
+                    )
                     format_context[placeholder] = val if val is not None else 'None'
 
                 try:

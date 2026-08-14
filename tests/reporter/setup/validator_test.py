@@ -35,7 +35,7 @@ __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.6'
+__version__: str = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -58,6 +58,7 @@ class ValidatorTest(unittest.TestCase):
             logger=mock_logger
         )
         ReporterBundleValidator.validate(bundle)
+        self.assertTrue(ReporterBundleValidator.is_valid(bundle))
 
     def test_validation_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
@@ -90,6 +91,7 @@ class ValidatorTest(unittest.TestCase):
                 logger=None
             )
             ReporterBundleValidator.validate(bundle)
+        self.assertFalse(ReporterBundleValidator.is_valid(bundle))
 
     def test_validation_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
@@ -122,6 +124,7 @@ class ValidatorTest(unittest.TestCase):
                 logger="not_a_logger"
             )
             ReporterBundleValidator.validate(bundle)
+        self.assertFalse(ReporterBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":

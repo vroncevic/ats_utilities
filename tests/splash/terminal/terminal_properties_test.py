@@ -66,7 +66,7 @@ class TerminalPropertiesTest(unittest.TestCase):
         self.assertEqual(res, (30, 90, 0, 0))
 
     @patch("ats_utilities.splash.terminal.terminal_properties.ioctl")
-    @patch("ats_utilities.splash.terminal.terminal_properties.open")
+    @patch("ats_utilities.splash.terminal.terminal_properties.os_open")
     @patch("ats_utilities.splash.terminal.terminal_properties.close")
     @patch("ats_utilities.splash.terminal.terminal_properties.unpack")
     def test_size_ctermid(self, mock_unpack: MagicMock, mock_close: MagicMock, mock_open: MagicMock, mock_ioctl: MagicMock) -> None:
@@ -85,7 +85,7 @@ class TerminalPropertiesTest(unittest.TestCase):
         mock_close.assert_called_once_with(10)
 
     @patch("ats_utilities.splash.terminal.terminal_properties.ioctl")
-    @patch("ats_utilities.splash.terminal.terminal_properties.open")
+    @patch("ats_utilities.splash.terminal.terminal_properties.os_open")
     def test_size_fallback(self, mock_open: MagicMock, mock_ioctl: MagicMock) -> None:
         # Everything fails
         mock_ioctl.side_effect = OSError("ioctl failed")
@@ -106,7 +106,7 @@ class TerminalPropertiesTest(unittest.TestCase):
         self.assertEqual(tp._window_size, (30, 90, 0, 0))
 
     @patch("ats_utilities.splash.terminal.terminal_properties.TerminalProperties.ioctl_for_all_descriptors")
-    @patch("ats_utilities.splash.terminal.terminal_properties.open")
+    @patch("ats_utilities.splash.terminal.terminal_properties.os_open")
     def test_size_ioctl_all_raises_oserror(self, mock_open: MagicMock, mock_ioctl_all: MagicMock) -> None:
         mock_ioctl_all.side_effect = OSError("mocked oserror")
         mock_open.side_effect = OSError("open failed")
@@ -116,7 +116,7 @@ class TerminalPropertiesTest(unittest.TestCase):
         self.assertEqual(res, (24, 80, 0, 0))
 
     @patch("ats_utilities.splash.terminal.terminal_properties.TerminalProperties.ioctl_for_all_descriptors")
-    @patch("ats_utilities.splash.terminal.terminal_properties.open")
+    @patch("ats_utilities.splash.terminal.terminal_properties.os_open")
     def test_size_open_ctermid_raises_oserror_with_preexisting_window_size(self, mock_open: MagicMock, mock_ioctl_all: MagicMock) -> None:
         context_bundle = ContextBundleFactory.create_bundle()
         tp = TerminalProperties(context_bundle)

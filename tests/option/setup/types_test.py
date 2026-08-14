@@ -26,7 +26,7 @@ import unittest
 from ats_utilities.option.setup.types import OptionNamespace
 
 
-class DummyNamespace:
+class DummyNamespace(OptionNamespace):
     '''
         A dummy class that implements the OptionNamespace protocol.
     '''
@@ -44,6 +44,9 @@ class TypesTest(unittest.TestCase):
         instance: OptionNamespace = DummyNamespace(arg1="val1", arg2=123)
         self.assertEqual(instance.__dict__["arg1"], "val1")
         self.assertEqual(instance.__dict__["arg2"], 123)
+        self.assertEqual(instance.to_dict(), {"arg1": "val1", "arg2": 123})
+        self.assertTrue(instance.has_option("arg1"))
+        self.assertFalse(instance.has_option("arg3"))
 
 
 if __name__ == "__main__":

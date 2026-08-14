@@ -73,5 +73,15 @@ class InfoRegistryTest(unittest.TestCase):
         mock_val.validate.assert_called_once_with(bundle)
 
 
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = InfoBundleRegistry.get_version()
+        self.assertIsInstance(version, str)
+
+
 if __name__ == '__main__':
     unittest.main()

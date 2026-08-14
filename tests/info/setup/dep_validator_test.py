@@ -62,6 +62,7 @@ class TestInfoDependenciesValidator(unittest.TestCase):
             InfoBundleDependenciesValidator.validate(self.valid_dependencies)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised unexpected error: {e}")
+        self.assertTrue(InfoBundleDependenciesValidator.is_valid(self.valid_dependencies))
 
     def test_missing_dependencies_raises_value_error(self) -> None:
         """Test that validation fails with ATSValueError when dependencies dict is None or missing keys."""
@@ -73,6 +74,7 @@ class TestInfoDependenciesValidator(unittest.TestCase):
         del invalid_deps['name']
         with self.assertRaises(ATSValueError):
             InfoBundleDependenciesValidator.validate(invalid_deps)
+        self.assertFalse(InfoBundleDependenciesValidator.is_valid(invalid_deps))
 
     def test_invalid_type_raises_type_error(self) -> None:
         """Test that validation fails with ATSTypeError when attributes have incorrect types."""
@@ -81,6 +83,7 @@ class TestInfoDependenciesValidator(unittest.TestCase):
         invalid_deps['name'] = "not_a_name"  # type: ignore
         with self.assertRaises(ATSTypeError):
             InfoBundleDependenciesValidator.validate(invalid_deps)
+        self.assertFalse(InfoBundleDependenciesValidator.is_valid(invalid_deps))
 
 
 if __name__ == '__main__':

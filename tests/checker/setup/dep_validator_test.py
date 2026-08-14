@@ -50,14 +50,17 @@ class CheckerDependenciesValidatorTest(unittest.TestCase):
     def test_validate_valid(self) -> None:
         deps = self._get_valid_deps()
         CheckerBundleDependenciesValidator.validate(deps)
+        self.assertTrue(CheckerBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             CheckerBundleDependenciesValidator.validate(None)  # type: ignore
+        self.assertFalse(CheckerBundleDependenciesValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             CheckerBundleDependenciesValidator.validate("not_a_dict")  # type: ignore
+        self.assertFalse(CheckerBundleDependenciesValidator.is_valid("not_a_dict"))
 
     def test_validate_missing_attributes(self) -> None:
         deps = self._get_valid_deps()
@@ -69,12 +72,14 @@ class CheckerDependenciesValidatorTest(unittest.TestCase):
         del deps['type_validator']  # type: ignore
         with self.assertRaises(ATSValueError):
             CheckerBundleDependenciesValidator.validate(deps)
+        self.assertFalse(CheckerBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_attribute_types(self) -> None:
         deps = self._get_valid_deps()
         deps['format_validator'] = "invalid"  # type: ignore
         with self.assertRaises(ATSTypeError):
             CheckerBundleDependenciesValidator.validate(deps)
+        self.assertFalse(CheckerBundleDependenciesValidator.is_valid(deps))
 
 
 if __name__ == "__main__":

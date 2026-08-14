@@ -29,7 +29,7 @@ __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.6'
+__version__: str = '3.4.7'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -56,7 +56,7 @@ class IOptionConfigurator[CommandType](Protocol):
             :param args: The list of flags.
             :param kwargs: The arguments in shape of dictionary.
         '''
-        ...
+
 
     def add_version_operation(self, version: str | None) -> None:
         '''
@@ -64,7 +64,7 @@ class IOptionConfigurator[CommandType](Protocol):
 
             :param version: The version in string format | None.
         '''
-        ...
+
 
     def register_commands(self, commands: Sequence[CommandType]) -> None:
         '''
@@ -72,4 +72,3 @@ class IOptionConfigurator[CommandType](Protocol):
 
             :param commands: The sequence of commands to register (read only data).
         '''
-        ...

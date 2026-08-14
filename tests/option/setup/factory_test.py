@@ -63,5 +63,15 @@ class OptionFactoryTest(unittest.TestCase):
         self.assertIsNotNone(bundle.strategy)
 
 
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = OptionBundleFactory.get_version()
+        self.assertIsInstance(version, str)
+
+
 if __name__ == "__main__":
     unittest.main()

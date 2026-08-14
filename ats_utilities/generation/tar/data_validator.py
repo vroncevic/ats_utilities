@@ -20,9 +20,9 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Sequence, Mapping
 from tarfile import TarFile, TarInfo
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.generation.tar.data import TarData, TarMemberData
 from ats_utilities.validation.check_value import not_none
@@ -32,7 +32,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -95,6 +95,20 @@ class TarDataValidator:
         istype(data.exclude_patterns, Sequence, ctx, msg_exclude_patterns_istype)
         istype(data.vals, Mapping, ctx, msg_vals_istype)
 
+    @classmethod
+    def is_valid(cls, data: TarData) -> bool:
+        '''
+            Checks if the data is valid.
+
+            :param data: The data to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(data)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False
+
 
 class TarMemberDataValidator:
     '''
@@ -107,6 +121,7 @@ class TarMemberDataValidator:
                 | 
             :methods:
                 | validate - Validates the tar member data.
+                | is_valid - Checks if the tar member data is valid.
     '''
 
     @classmethod
@@ -144,3 +159,17 @@ class TarMemberDataValidator:
         istype(data.member, TarInfo, ctx, msg_member_istype)
         istype(data.dest_full_path, str, ctx, msg_dest_full_path_istype)
         istype(data.vals, Mapping, ctx, msg_vals_istype)
+
+    @classmethod
+    def is_valid(cls, data: TarMemberData) -> bool:
+        '''
+            Checks if the data is valid.
+
+            :param data: The data to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(data)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

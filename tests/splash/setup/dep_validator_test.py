@@ -54,14 +54,17 @@ class SplashDependenciesValidatorTest(unittest.TestCase):
         deps = self._get_valid_deps()
         SplashBundleDependenciesValidator.validate(deps)
         mock_context_val.assert_called_once_with(deps["context_bundle"])
+        self.assertTrue(SplashBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_none(self, mock_context_val: MagicMock) -> None:
         with self.assertRaises(ATSValueError):
             SplashBundleDependenciesValidator.validate(None)  # type: ignore
+        self.assertFalse(SplashBundleDependenciesValidator.is_valid(None))
 
     def test_validate_invalid_type(self, mock_context_val: MagicMock) -> None:
         with self.assertRaises(ATSTypeError):
             SplashBundleDependenciesValidator.validate(object())  # type: ignore
+        self.assertFalse(SplashBundleDependenciesValidator.is_valid(object()))
 
     def test_validate_missing_keys(self, mock_context_val: MagicMock) -> None:
         for key in self._get_valid_deps().keys():
@@ -70,6 +73,7 @@ class SplashDependenciesValidatorTest(unittest.TestCase):
                 del deps[key]  # type: ignore
                 with self.assertRaises(ATSValueError):
                     SplashBundleDependenciesValidator.validate(deps)
+        self.assertFalse(SplashBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_bad_types(self, mock_context_val: MagicMock) -> None:
         type_mismatches = {
@@ -85,6 +89,7 @@ class SplashDependenciesValidatorTest(unittest.TestCase):
                 deps[key] = bad_value  # type: ignore
                 with self.assertRaises(ATSTypeError):
                     SplashBundleDependenciesValidator.validate(deps)
+        self.assertFalse(SplashBundleDependenciesValidator.is_valid(deps))
 
 
 if __name__ == "__main__":

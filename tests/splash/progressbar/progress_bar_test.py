@@ -60,30 +60,28 @@ class ProgressBarTest(unittest.TestCase):
         self.assertEqual(pb._ratio, 0.5)
         self.assertEqual(pb._level_chars, int(ProgressBar.DEFAULT_BAR_LENGTH * 0.5))
 
-    @patch("sys.stdout.write")
-    @patch("sys.stdout.flush")
-    def test_plot_progress(self, mock_flush: MagicMock, mock_write: MagicMock) -> None:
+    @patch("sys.stdout")
+    def test_plot_progress(self, mock_stdout: MagicMock) -> None:
         pb = ProgressBar(end=100, start=0)
         pb.set_level(50)
         pb.plot_progress(columns=80)
 
-        mock_write.assert_called_once()
-        mock_flush.assert_called_once()
+        mock_stdout.write.assert_called_once()
+        mock_stdout.flush.assert_called_once()
         self.assertTrue(pb._plotted)
 
         # Verify bar elements inside printed string
-        printed_str = mock_write.call_args[0][0]
+        printed_str = mock_stdout.write.call_args[0][0]
         self.assertIn("50%", printed_str)
         self.assertIn(ProgressBar.DEFAULT_CHAR_ON, printed_str)
 
-    @patch("sys.stdout.write")
-    @patch("sys.stdout.flush")
-    def test_set_and_plot(self, mock_flush: MagicMock, mock_write: MagicMock) -> None:
+    @patch("sys.stdout")
+    def test_set_and_plot(self, mock_stdout: MagicMock) -> None:
         pb = ProgressBar(end=100, start=0)
         pb.set_and_plot(50, 80)
         
         def get_bar_writes():
-            return len([args[0] for args, _ in mock_write.call_args_list if args[0] != '\n'])
+            return len([args[0] for args, _ in mock_stdout.write.call_args_list if args[0] != '\n'])
 
         self.assertEqual(get_bar_writes(), 1)
 
@@ -95,11 +93,11 @@ class ProgressBarTest(unittest.TestCase):
         pb.set_and_plot(70, 80)
         self.assertEqual(get_bar_writes(), 2)
 
-    @patch("sys.stdout.write")
-    def test_del(self, mock_write: MagicMock) -> None:
+    @patch("sys.stdout")
+    def test_del(self, mock_stdout: MagicMock) -> None:
         pb = ProgressBar(end=100, start=0)
         del pb
-        mock_write.assert_called_once_with('\n')
+        mock_stdout.write.assert_called_once_with('\n')
 
     def test_str(self) -> None:
         pb = ProgressBar(end=100, start=0)

@@ -60,6 +60,7 @@ class GeneratorValidatorTest(unittest.TestCase):
     def test_validate_valid(self) -> None:
         bundle = GeneratorBundle(**self.valid_params)
         GeneratorBundleValidator.validate(bundle)
+        self.assertTrue(GeneratorBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_bundle(self) -> None:
         with self.assertRaises(ATSValueError):
@@ -67,6 +68,7 @@ class GeneratorValidatorTest(unittest.TestCase):
 
         with self.assertRaises(ATSTypeError):
             GeneratorBundleValidator.validate(object())  # type: ignore
+        self.assertFalse(GeneratorBundleValidator.is_valid(object()))
 
     def test_validate_invalid_none(self) -> None:
         fields = ["context_bundle", "scheme_loader", "tar_processor"]
@@ -78,6 +80,7 @@ class GeneratorValidatorTest(unittest.TestCase):
                 bundle = GeneratorBundle(**invalid_params)
                 with self.assertRaises(ATSValueError):
                     GeneratorBundleValidator.validate(bundle)
+        self.assertFalse(GeneratorBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_type(self) -> None:
         type_mismatches = {
@@ -93,6 +96,7 @@ class GeneratorValidatorTest(unittest.TestCase):
                 bundle = GeneratorBundle(**invalid_params)
                 with self.assertRaises(ATSTypeError):
                     GeneratorBundleValidator.validate(bundle)
+        self.assertFalse(GeneratorBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":

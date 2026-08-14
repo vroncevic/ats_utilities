@@ -30,7 +30,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -66,7 +66,7 @@ class IInfoSchema(Protocol):
 
             :return: The sequence of all keys.
         '''
-        ...
+
 
     @classmethod
     def is_registered_config_key(cls, name: str) -> bool:
@@ -76,7 +76,7 @@ class IInfoSchema(Protocol):
             :param name: The name of the key to check.
             :return: True if key name is a registered config key, otherwise False.
         '''
-        ...
+
 
     @classmethod
     def get_config_keys_to_dependency_keys(cls) -> MappingProxyType[str, str]:
@@ -85,7 +85,7 @@ class IInfoSchema(Protocol):
 
             :return: The mapping of all config keys to their dependency keys.
         '''
-        ...
+
 
     @classmethod
     def get_optional_config_keys(cls) -> Sequence[str]:
@@ -94,7 +94,7 @@ class IInfoSchema(Protocol):
 
             :return: The sequence of all optional keys.
         '''
-        ...
+
 
     @classmethod
     def is_optional_config_key(cls, key: str) -> bool:
@@ -104,7 +104,7 @@ class IInfoSchema(Protocol):
             :param key: The name of the key to check.
             :return: True if key name is an optional key, otherwise False.
         '''
-        ...
+
 
     @classmethod
     def is_required_config_key(cls, key: str) -> bool:
@@ -114,7 +114,7 @@ class IInfoSchema(Protocol):
             :param key: The name of the key to check.
             :return: True if key name is a required key, otherwise False.
         '''
-        ...
+
 
     @classmethod
     def get_required_config_keys(cls) -> Sequence[str]:
@@ -123,7 +123,7 @@ class IInfoSchema(Protocol):
 
             :return: The sequence of all required keys.
         '''
-        ...
+
 
     @classmethod
     def get_name_of_config_key(cls, config_key: str) -> str:
@@ -133,7 +133,7 @@ class IInfoSchema(Protocol):
             :param config_key: The config key.
             :return: The dependency key.
         '''
-        ...
+
 
     @classmethod
     def get_names_of_optional_config_keys(cls) -> Sequence[str]:
@@ -142,7 +142,7 @@ class IInfoSchema(Protocol):
 
             :return: The sequence of all optional config keys names.
         '''
-        ...
+
 
     @classmethod
     def get_names_of_required_config_keys(cls) -> Sequence[str]:
@@ -151,7 +151,7 @@ class IInfoSchema(Protocol):
 
             :return: The sequence of all required config keys names.
         '''
-        ...
+
 
     @classmethod
     def get_all_names_config_keys(cls) -> Sequence[str]:
@@ -160,7 +160,7 @@ class IInfoSchema(Protocol):
 
             :return: The sequence of all config keys names.
         '''
-        ...
+
 
     @classmethod
     def get_config_key_to_type(cls) -> MappingProxyType[str, type]:
@@ -169,4 +169,3 @@ class IInfoSchema(Protocol):
 
             :return: The mapping of all config keys to their types.
         '''
-        ...

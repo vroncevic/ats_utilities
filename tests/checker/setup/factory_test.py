@@ -70,5 +70,15 @@ class FactoryTest(unittest.TestCase):
             CheckerBundleFactory.create_bundle(CheckerBundleOptions(separator=123))  # type: ignore
 
 
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = CheckerBundleFactory.get_version()
+        self.assertIsInstance(version, str)
+
+
 if __name__ == "__main__":
     unittest.main()

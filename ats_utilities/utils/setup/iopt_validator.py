@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -44,6 +44,7 @@ class IOptionsValidator[OptionsType](Protocol):
 
             :methods:
                 | validate - Validates the options.
+                | is_valid - Checks if the options are valid.
     '''
 
     @classmethod
@@ -53,4 +54,12 @@ class IOptionsValidator[OptionsType](Protocol):
 
             :param options: The options to be validated.
         '''
-        ...
+
+    @classmethod
+    def is_valid(cls, options: OptionsType) -> bool:
+        '''
+            Checks if the options are valid.
+
+            :param options: The options to be checked.
+            :return: True if valid, False otherwise.
+        '''

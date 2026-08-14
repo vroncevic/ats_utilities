@@ -50,16 +50,19 @@ class DepValidatorTest(unittest.TestCase):
         }
         # Should not raise any error
         ReporterBundleDependenciesValidator.validate(deps)
+        self.assertTrue(ReporterBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_none(self) -> None:
         with self.assertRaises(ATSValueError) as context:
             ReporterBundleDependenciesValidator.validate(None)
         self.assertEqual(str(context.exception), "reporter_bundle_dependencies_validator::validate(...) - the reporter bundle dependencies must be provided")
+        self.assertFalse(ReporterBundleDependenciesValidator.is_valid(None))
 
     def test_validate_not_mapping(self) -> None:
         with self.assertRaises(ATSTypeError) as context:
             ReporterBundleDependenciesValidator.validate("invalid")
         self.assertEqual(str(context.exception), "reporter_bundle_dependencies_validator::validate(...) - the reporter bundle dependencies must be a Mapping")
+        self.assertFalse(ReporterBundleDependenciesValidator.is_valid("invalid"))
 
     def test_validate_missing_dependency(self) -> None:
         mock_theme = MagicMock(spec=IConsoleTheme)
@@ -72,6 +75,7 @@ class DepValidatorTest(unittest.TestCase):
         with self.assertRaises(ATSTypeError) as context:
             ReporterBundleDependenciesValidator.validate(deps)
         self.assertEqual(str(context.exception), "reporter_bundle_dependencies_validator::validate(...) - the checker must be an instance of IChecker")
+        self.assertFalse(ReporterBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_dependency_type(self) -> None:
         mock_checker = MagicMock(spec=IChecker)
@@ -85,6 +89,7 @@ class DepValidatorTest(unittest.TestCase):
         with self.assertRaises(ATSTypeError) as context:
             ReporterBundleDependenciesValidator.validate(deps)
         self.assertEqual(str(context.exception), "reporter_bundle_dependencies_validator::validate(...) - the logger must be an instance of ILogger")
+        self.assertFalse(ReporterBundleDependenciesValidator.is_valid(deps))
 
 
 if __name__ == "__main__":

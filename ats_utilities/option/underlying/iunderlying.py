@@ -48,7 +48,7 @@ class IUnderlyingParser[NamespaceType, ArgsType, ActionType, SubparsersActionTyp
             :param kwargs: The arguments as dictionary.
             :return: The added argument/flag.
         '''
-        ...
+
 
     def add_subparsers(self, **kwargs: object) -> SubparsersActionType:
         '''
@@ -57,7 +57,7 @@ class IUnderlyingParser[NamespaceType, ArgsType, ActionType, SubparsersActionTyp
             :param kwargs: The arguments as dictionary.
             :return: The added subparsers container.
         '''
-        ...
+
 
     def parse_args(self, args: ArgsType) -> NamespaceType:
         '''
@@ -66,7 +66,7 @@ class IUnderlyingParser[NamespaceType, ArgsType, ActionType, SubparsersActionTyp
             :param args: The sequence of arguments.
             :return: The container with parsed arguments.
         '''
-        ...
+
 
     def parse_known_args(self, args: ArgsType) -> KnownArgsType:
         '''
@@ -75,4 +75,3 @@ class IUnderlyingParser[NamespaceType, ArgsType, ActionType, SubparsersActionTyp
             :param args: The sequence of arguments.
             :return: The container with parsed known arguments.
         '''
-        ...

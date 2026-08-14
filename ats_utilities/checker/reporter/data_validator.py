@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Sequence
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.checker.setup.types import ParametersMeta
 from ats_utilities.checker.reporter.data import CheckReporterData
@@ -32,7 +32,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -86,3 +86,17 @@ class CheckReporterDataValidator:
         istype(data.parameters_meta, Sequence[ParametersMeta], ctx, msg_parameters_meta_istype)
         istype(data.err_indices, Sequence[int], ctx, msg_err_indices_istype)
         istype(data.is_fmt_err, bool, ctx, msg_is_fmt_err_istype)
+
+    @classmethod
+    def is_valid(cls, data: CheckReporterData) -> bool:
+        '''
+            Checks if the data is valid.
+
+            :param data: The data to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(data)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

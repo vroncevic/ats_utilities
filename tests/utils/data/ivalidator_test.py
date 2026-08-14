@@ -28,7 +28,7 @@ __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.6'
+__version__: str = '3.4.7'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -41,6 +41,14 @@ class DummyDataValidatorValid:
     def validate(cls, data: object) -> None:
         if data is None:
             raise ValueError("Data cannot be None")
+
+    @classmethod
+    def is_valid(cls, data: object) -> bool:
+        try:
+            cls.validate(data)
+            return True
+        except ValueError:
+            return False
 
 
 class DummyDataValidatorInvalid:

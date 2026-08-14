@@ -60,16 +60,19 @@ class OptValidatorTest(unittest.TestCase):
         }
         # Should not raise error
         OptionBundleOptionsValidator.validate(opts)
+        self.assertTrue(OptionBundleOptionsValidator.is_valid(opts))
 
     def test_validate_none(self) -> None:
         with self.assertRaises(ATSValueError) as context:
             OptionBundleOptionsValidator.validate(None)
         self.assertEqual(str(context.exception), "option_bundle_options_validator::validate(...) - the option bundle options must be provided")
+        self.assertFalse(OptionBundleOptionsValidator.is_valid(None))
 
     def test_validate_not_mapping(self) -> None:
         with self.assertRaises(ATSTypeError) as context:
             OptionBundleOptionsValidator.validate("invalid")
         self.assertEqual(str(context.exception), "option_bundle_options_validator::validate(...) - the option bundle options must be a Mapping")
+        self.assertFalse(OptionBundleOptionsValidator.is_valid("invalid"))
 
     def test_validate_missing_parameter(self) -> None:
         opts: OptionBundleOptions = {
@@ -78,6 +81,7 @@ class OptValidatorTest(unittest.TestCase):
         with self.assertRaises(ATSValueError) as context:
             OptionBundleOptionsValidator.validate(opts)
         self.assertEqual(str(context.exception), "option_bundle_options_validator::validate(...) - the parameters must be provided")
+        self.assertFalse(OptionBundleOptionsValidator.is_valid(opts))
 
     def test_validate_missing_required_config_key(self) -> None:
         invalid_params = {
@@ -91,6 +95,7 @@ class OptValidatorTest(unittest.TestCase):
         with self.assertRaises(ATSValueError) as context:
             OptionBundleOptionsValidator.validate(opts)
         self.assertIn("the missing configuration keys", str(context.exception))
+        self.assertFalse(OptionBundleOptionsValidator.is_valid(opts))
 
 
 if __name__ == "__main__":

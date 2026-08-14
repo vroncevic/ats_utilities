@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.config_io.setup.options import ConfigIOBundleOptions
 from ats_utilities.config_io.setup.keys import ConfigIOBundleKeys
@@ -33,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -47,6 +47,7 @@ class ConfigIOBundleOptionsValidator:
 
             :methods:
                 | validate - Validates the config I/O bundle options.
+                | is_valid - Checks if the config iobundle options is valid.
     '''
 
     @classmethod
@@ -80,3 +81,16 @@ class ConfigIOBundleOptionsValidator:
             if attribute is not None:
                 istype(attribute, expected_type, ctx, msg_attribute_istype)
 
+    @classmethod
+    def is_valid(cls, options: ConfigIOBundleOptions) -> bool:
+        '''
+            Checks if the config iobundle options is valid.
+
+            :param options: The config iobundle options to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(options)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

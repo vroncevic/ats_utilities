@@ -57,14 +57,17 @@ class TarDataValidatorTest(unittest.TestCase):
     def test_validate_tar_data_valid(self) -> None:
         data = TarData(**self.valid_tar_params)
         TarDataValidator.validate(data)
+        self.assertTrue(TarDataValidator.is_valid(data))
 
     def test_validate_tar_data_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             TarDataValidator.validate(None)
+        self.assertFalse(TarDataValidator.is_valid(None))
 
     def test_validate_tar_data_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             TarDataValidator.validate("invalid")
+        self.assertFalse(TarDataValidator.is_valid("invalid"))
 
     def test_validate_tar_data_missing_attributes(self) -> None:
         fields = ["archive_path", "target_dir", "source_dir", "path_replacements", "exclude_patterns", "vals"]
@@ -75,6 +78,7 @@ class TarDataValidatorTest(unittest.TestCase):
                 data = TarData(**invalid_params)
                 with self.assertRaises(ATSValueError):
                     TarDataValidator.validate(data)
+        self.assertFalse(TarDataValidator.is_valid(data))
 
     def test_validate_tar_data_invalid_types(self) -> None:
         type_mismatches = {
@@ -92,18 +96,22 @@ class TarDataValidatorTest(unittest.TestCase):
                 data = TarData(**invalid_params)
                 with self.assertRaises(ATSTypeError):
                     TarDataValidator.validate(data)
+        self.assertFalse(TarDataValidator.is_valid(data))
 
     def test_validate_tar_member_data_valid(self) -> None:
         data = TarMemberData(**self.valid_member_params)
         TarMemberDataValidator.validate(data)
+        self.assertTrue(TarMemberDataValidator.is_valid(data))
 
     def test_validate_tar_member_data_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             TarMemberDataValidator.validate(None)
+        self.assertFalse(TarMemberDataValidator.is_valid(None))
 
     def test_validate_tar_member_data_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             TarMemberDataValidator.validate("invalid")
+        self.assertFalse(TarMemberDataValidator.is_valid("invalid"))
 
     def test_validate_tar_member_data_missing_attributes(self) -> None:
         fields = ["tar", "member", "dest_full_path", "vals"]
@@ -114,6 +122,7 @@ class TarDataValidatorTest(unittest.TestCase):
                 data = TarMemberData(**invalid_params)
                 with self.assertRaises(ATSValueError):
                     TarMemberDataValidator.validate(data)
+        self.assertFalse(TarMemberDataValidator.is_valid(data))
 
     def test_validate_tar_member_data_invalid_types(self) -> None:
         type_mismatches = {
@@ -129,6 +138,7 @@ class TarDataValidatorTest(unittest.TestCase):
                 data = TarMemberData(**invalid_params)
                 with self.assertRaises(ATSTypeError):
                     TarMemberDataValidator.validate(data)
+        self.assertFalse(TarMemberDataValidator.is_valid(data))
 
 
 if __name__ == "__main__":

@@ -23,6 +23,7 @@ Info
 from __future__ import annotations
 
 from collections.abc import Mapping
+from logging import INFO
 
 from ats_utilities.generation.setup.bundle import GeneratorBundle
 from ats_utilities.generation.setup.validator import GeneratorBundleValidator
@@ -32,6 +33,7 @@ from ats_utilities.generation.scheme.ischeme_loader import ISchemeLoader
 from ats_utilities.generation.tar.itar_processor import ITarProcessor
 from ats_utilities.generation.tar.data import TarData
 from ats_utilities.context.bundle import ContextBundle
+from ats_utilities.logger.ilogger import ILogger
 from ats_utilities.exceptions import ATSValueError, ATSTypeError
 from ats_utilities.validation.check_value import not_satisfied, not_empty, not_none
 from ats_utilities.validation.check_type import istype
@@ -41,7 +43,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -71,6 +73,7 @@ class GeneratorManager:
     '''
 
     _context: ContextBundle
+    _logger: ILogger
     _scheme_loader: ISchemeLoader
     _tar_processor: ITarProcessor
     _is_initialized: bool
@@ -130,6 +133,7 @@ class GeneratorManager:
             :exceptions: None.
         '''
         self._context = bundle.context_bundle
+        self._logger = bundle.context_bundle.logger
         self._scheme_loader = bundle.scheme_loader
         self._tar_processor = bundle.tar_processor
 
@@ -222,7 +226,8 @@ class GeneratorManager:
             return True
 
         except Exception as exc:
-            not_satisfied(True, ctx, f'the generation failed {exc}')
+            self._logger.write_log(INFO, exc)
+            return False
 
     def is_initialized(self) -> bool:
         '''

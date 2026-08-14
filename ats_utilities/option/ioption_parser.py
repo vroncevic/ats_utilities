@@ -28,7 +28,7 @@ __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.6'
+__version__: str = '3.4.7'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -55,7 +55,7 @@ class IOptionParser[NamespaceType, ArgsType, ParsedCommandType](Protocol):
             :param arguments: The sequence of arguments.
             :return: The option namespace object.
         '''
-        ...
+
 
     def parse_args(self, arguments: ArgsType) -> NamespaceType:
         '''
@@ -64,7 +64,7 @@ class IOptionParser[NamespaceType, ArgsType, ParsedCommandType](Protocol):
             :param arguments: The sequence of arguments.
             :return: The option namespace object.
         '''
-        ...
+
 
     def parse_command(self, arguments: ArgsType = ...) -> ParsedCommandType:
         '''
@@ -73,4 +73,3 @@ class IOptionParser[NamespaceType, ArgsType, ParsedCommandType](Protocol):
             :param arguments: The sequence of arguments.
             :return: The parsed command result.
         '''
-        ...

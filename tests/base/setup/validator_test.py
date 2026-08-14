@@ -61,6 +61,7 @@ class BaseValidatorTest(unittest.TestCase):
         mock_ctx_val.validate.side_effect = None
         # Should validate successfully
         BaseBundleValidator.validate(bundle)
+        self.assertTrue(BaseBundleValidator.is_valid(bundle))
 
     def test_validate_valid_gen_manager_none(self, mock_ctx_val: MagicMock) -> None:
         params = self.valid_params.copy()
@@ -69,6 +70,7 @@ class BaseValidatorTest(unittest.TestCase):
         mock_ctx_val.validate.side_effect = None
         # Should validate successfully
         BaseBundleValidator.validate(bundle)
+        self.assertTrue(BaseBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_bundle(self, mock_ctx_val: MagicMock) -> None:
         with self.assertRaises(ATSValueError):
@@ -76,6 +78,7 @@ class BaseValidatorTest(unittest.TestCase):
 
         with self.assertRaises(ATSTypeError):
             BaseBundleValidator.validate(object())  # type: ignore
+        self.assertFalse(BaseBundleValidator.is_valid(object()))
 
     def test_validate_invalid_none(self, mock_ctx_val: MagicMock) -> None:
         fields = [
@@ -97,6 +100,7 @@ class BaseValidatorTest(unittest.TestCase):
                     
                 with self.assertRaises(ATSValueError):
                     BaseBundleValidator.validate(bundle)
+        self.assertFalse(BaseBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_type(self, mock_ctx_val: MagicMock) -> None:
         type_mismatches = {
@@ -122,6 +126,7 @@ class BaseValidatorTest(unittest.TestCase):
                     
                 with self.assertRaises(ATSTypeError):
                     BaseBundleValidator.validate(bundle)
+        self.assertFalse(BaseBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":

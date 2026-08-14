@@ -31,10 +31,15 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
+
+type CommandType = object
+type NamespaceType = object
+type ArgsType = object
+type ParsedCommandType = object
 
 
 @runtime_checkable
@@ -72,7 +77,6 @@ class IOptionManager[
 
             :return: The option configuration bundle.
         '''
-        ...
 
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
@@ -81,7 +85,6 @@ class IOptionManager[
             :param bundle: The option configuration bundle.
             :return: True if option configuration bundle is updated successfully.
         '''
-        ...
 
     def get_context(self) -> ContextEnvironment:
         '''
@@ -89,7 +92,6 @@ class IOptionManager[
 
             :return: The context.
         '''
-        ...
 
     @property
     def strategy(self) -> Strategy:
@@ -98,7 +100,6 @@ class IOptionManager[
 
             :return: The parser strategy.
         '''
-        ...
 
     def is_initialized(self) -> bool:
         '''
@@ -106,7 +107,6 @@ class IOptionManager[
 
             :return: True if successful, otherwise False.
         '''
-        ...
 
     def __str__(self) -> str:
         '''
@@ -114,4 +114,3 @@ class IOptionManager[
 
             :return: The Option manager as a string representation.
         '''
-        ...

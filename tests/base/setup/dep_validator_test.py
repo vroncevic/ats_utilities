@@ -61,6 +61,7 @@ class TestBaseDependenciesValidator(unittest.TestCase):
             BaseBundleDependenciesValidator.validate(self.valid_dependencies)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised unexpected error: {e}")
+        self.assertTrue(BaseBundleDependenciesValidator.is_valid(self.valid_dependencies))
 
     def test_successful_validation_with_optional_generation_manager_none(self, mock_ctx_val: MagicMock) -> None:
         """Test successful validation when optional generation_manager is None."""
@@ -70,6 +71,7 @@ class TestBaseDependenciesValidator(unittest.TestCase):
             BaseBundleDependenciesValidator.validate(self.valid_dependencies)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised unexpected error with None generation_manager: {e}")
+        self.assertTrue(BaseBundleDependenciesValidator.is_valid(self.valid_dependencies))
 
     def test_missing_dependencies_raises_value_error(self, mock_ctx_val: MagicMock) -> None:
         """Test that validation fails with ATSValueError when dependencies dict is None or missing keys."""
@@ -83,6 +85,7 @@ class TestBaseDependenciesValidator(unittest.TestCase):
         mock_ctx_val.validate.side_effect = ATSValueError("the bundle must be provided")
         with self.assertRaises(ATSValueError):
             BaseBundleDependenciesValidator.validate(invalid_deps)
+        self.assertFalse(BaseBundleDependenciesValidator.is_valid(invalid_deps))
 
     def test_invalid_type_raises_type_error(self, mock_ctx_val: MagicMock) -> None:
         """Test that validation fails with ATSTypeError when attributes have incorrect types."""
@@ -99,6 +102,7 @@ class TestBaseDependenciesValidator(unittest.TestCase):
         mock_ctx_val.validate.side_effect = None
         with self.assertRaises(ATSTypeError):
             BaseBundleDependenciesValidator.validate(invalid_deps2)
+        self.assertFalse(BaseBundleDependenciesValidator.is_valid(invalid_deps2))
 
 
 if __name__ == '__main__':

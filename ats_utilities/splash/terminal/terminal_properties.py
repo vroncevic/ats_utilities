@@ -23,7 +23,7 @@ Info
 from __future__ import annotations
 
 from fcntl import ioctl
-from os import open, ctermid, close, O_RDONLY
+from os import ctermid, close, O_RDONLY, open as os_open
 from termios import TIOCGWINSZ
 from struct import unpack, pack
 
@@ -37,7 +37,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -137,7 +137,7 @@ class TerminalProperties:
             ...
 
         try:
-            file_descriptor: int = open(ctermid(), O_RDONLY)
+            file_descriptor: int = os_open(ctermid(), O_RDONLY)
 
             try:
                 self._window_size = self.ioctl_get_window_size(file_descriptor)

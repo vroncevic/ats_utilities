@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -61,7 +61,7 @@ class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
 
             :return: The info configuration bundle.
         '''
-        ...
+
 
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
@@ -69,7 +69,7 @@ class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
 
             :param bundle: The info configuration bundle.
         '''
-        ...
+
 
     def get_context(self) -> ContextEnvironment:
         '''
@@ -77,7 +77,7 @@ class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
 
             :return: The context.
         '''
-        ...
+
 
     def set_info(self, info: InfoStructure) -> None:
         '''
@@ -85,7 +85,7 @@ class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
 
             :param info: The info structure.
         '''
-        ...
+
 
     def get_info(self) -> InfoStructure:
         '''
@@ -93,7 +93,7 @@ class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
  
             :return: The info structure.
         '''
-        ...
+
 
     def is_initialized(self) -> bool:
         '''
@@ -101,13 +101,13 @@ class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def refresh_status(self) -> None:
         '''
             Refreshes the status for the information structure.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -115,4 +115,3 @@ class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
 
             :return: The Info manager as a string representation.
         '''
-        ...

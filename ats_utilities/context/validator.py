@@ -20,6 +20,7 @@ Info
 '''
 
 from __future__ import annotations
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.checker.ichecker import IChecker
@@ -32,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -46,6 +47,7 @@ class ContextBundleValidator:
 
             :methods:
                 | validate - Validates the context bundle.
+                | is_valid - Checks if the context bundle is valid.
     '''
 
     @classmethod
@@ -83,3 +85,17 @@ class ContextBundleValidator:
         istype(bundle.logger, ILogger, ctx, msg_logger_istype)
         istype(bundle.reporter, IReporter, ctx, msg_reporter_istype)
         istype(bundle.verbose, bool, ctx, msg_verbose_istype)
+
+    @classmethod
+    def is_valid(cls, bundle: ContextBundle) -> bool:
+        '''
+            Checks if the context bundle is valid.
+
+            :param bundle: The context bundle to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(bundle)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

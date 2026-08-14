@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.reporter.setup.options import ReporterBundleOptions
 from ats_utilities.reporter.setup.keys import ReporterBundleKeys
@@ -32,7 +32,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -46,6 +46,7 @@ class ReporterBundleOptionsValidator:
 
             :methods:
                 | validate - Validates the reporter bundle options.
+                | is_valid - Checks if the reporter bundle options is valid.
     '''
 
     @classmethod
@@ -60,8 +61,8 @@ class ReporterBundleOptionsValidator:
                 |                attributes must be instances of their respective types.
         '''
         ctx: str = 'reporter_bundle_options_validator::validate(...)'
-        msg_options_none: str = f'the reporter bundle options must be provided'
-        msg_options_istype: str = f'the reporter bundle options must be a Mapping'
+        msg_options_none: str = 'the reporter bundle options must be provided'
+        msg_options_istype: str = 'the reporter bundle options must be a Mapping'
 
         not_none(options, ctx, msg_options_none)
         istype(options, Mapping, ctx, msg_options_istype)
@@ -73,3 +74,17 @@ class ReporterBundleOptionsValidator:
 
             if attribute is not None:
                 istype(attribute, expected_type, ctx, msg_attr_istype)
+
+    @classmethod
+    def is_valid(cls, options: ReporterBundleOptions) -> bool:
+        '''
+            Checks if the reporter bundle options is valid.
+
+            :param options: The reporter bundle options to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(options)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

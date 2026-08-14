@@ -20,6 +20,7 @@ Info
 '''
 
 from __future__ import annotations
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.reporter.setup.bundle import ReporterBundle
 from ats_utilities.checker.ichecker import IChecker
@@ -32,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -46,6 +47,7 @@ class ReporterBundleValidator:
 
             :methods:
                 | validate - Validates the reporter bundle.
+                | is_valid - Checks if the reporter bundle is valid.
     '''
 
     @classmethod
@@ -60,14 +62,14 @@ class ReporterBundleValidator:
                 |                and its attributes must be instances of their respective types.
         '''
         ctx: str = 'reporter_bundle_validator::validate(...)'
-        msg_bundle_none: str = f'the reporter bundle must be provided'
-        msg_bundle_istype: str = f'the reporter bundle must be an instance of ReporterBundle'
-        msg_checker_none: str = f'the checker must be provided'
-        msg_checker_istype: str = f'the checker must be an instance of IChecker interface'
-        msg_theme_none: str = f'the theme must be provided'
-        msg_theme_istype: str = f'the theme must be an instance of IConsoleTheme interface'
-        msg_logger_none: str = f'the logger must be provided'
-        msg_logger_istype: str = f'the logger must be an instance of ILogger interface'
+        msg_bundle_none: str = 'the reporter bundle must be provided'
+        msg_bundle_istype: str = 'the reporter bundle must be an instance of ReporterBundle'
+        msg_checker_none: str = 'the checker must be provided'
+        msg_checker_istype: str = 'the checker must be an instance of IChecker interface'
+        msg_theme_none: str = 'the theme must be provided'
+        msg_theme_istype: str = 'the theme must be an instance of IConsoleTheme interface'
+        msg_logger_none: str = 'the logger must be provided'
+        msg_logger_istype: str = 'the logger must be an instance of ILogger interface'
 
         not_none(bundle, ctx, msg_bundle_none)
         istype(bundle, ReporterBundle, ctx, msg_bundle_istype)
@@ -79,3 +81,17 @@ class ReporterBundleValidator:
         istype(bundle.checker, IChecker, ctx, msg_checker_istype)
         istype(bundle.theme, IConsoleTheme, ctx, msg_theme_istype)
         istype(bundle.logger, ILogger, ctx, msg_logger_istype)
+
+    @classmethod
+    def is_valid(cls, bundle: ReporterBundle) -> bool:
+        '''
+            Checks if the reporter bundle is valid.
+
+            :param bundle: The reporter bundle to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(bundle)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

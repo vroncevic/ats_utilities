@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping, Sequence
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.info.setup.options import InfoBundleOptions
 from ats_utilities.info.setup.keys import InfoBundleKeys
@@ -33,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -47,6 +47,7 @@ class InfoBundleOptionsValidator:
 
             :methods:
                 | validate - Validates the info bundle options.
+                | is_valid - Checks if the info bundle options is valid.
     '''
 
     @classmethod
@@ -95,3 +96,17 @@ class InfoBundleOptionsValidator:
                         continue
 
                     not_satisfied(info_structure[key] is None, ctx, msg_optional_none)
+
+    @classmethod
+    def is_valid(cls, options: InfoBundleOptions) -> bool:
+        '''
+            Checks if the info bundle options is valid.
+
+            :param options: The info bundle options to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(options)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

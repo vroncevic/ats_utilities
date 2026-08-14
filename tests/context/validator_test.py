@@ -55,6 +55,7 @@ class TestContextValidator(unittest.TestCase):
             ContextBundleValidator.validate(bundle)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised unexpected error: {e}")
+        self.assertTrue(ContextBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_bundle(self) -> None:
         """Test validation fails when bundle itself is None or wrong type."""
@@ -63,6 +64,7 @@ class TestContextValidator(unittest.TestCase):
 
         with self.assertRaises(ATSTypeError):
             ContextBundleValidator.validate(object())  # type: ignore
+        self.assertFalse(ContextBundleValidator.is_valid(object()))
 
     def test_validate_invalid_none(self) -> None:
         """Test validation fails when a required field is None."""
@@ -77,6 +79,7 @@ class TestContextValidator(unittest.TestCase):
                     object.__setattr__(bundle, k, v)
                 with self.assertRaises(ATSValueError):
                     ContextBundleValidator.validate(bundle)
+        self.assertFalse(ContextBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_type(self) -> None:
         """Test validation fails when a field has an incorrect type."""
@@ -96,6 +99,7 @@ class TestContextValidator(unittest.TestCase):
                     object.__setattr__(bundle, k, v)
                 with self.assertRaises(ATSTypeError):
                     ContextBundleValidator.validate(bundle)
+        self.assertFalse(ContextBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":

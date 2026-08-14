@@ -56,16 +56,19 @@ class DepValidatorTest(unittest.TestCase):
             "context_bundle": self.mock_context
         }
         OptionBundleDependenciesValidator.validate(deps)
+        self.assertTrue(OptionBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_none(self) -> None:
         with self.assertRaises(ATSValueError) as context:
             OptionBundleDependenciesValidator.validate(None)
         self.assertEqual(str(context.exception), "option_bundle_dependencies_validator::validate(...) - the option bundle dependencies must be provided")
+        self.assertFalse(OptionBundleDependenciesValidator.is_valid(None))
 
     def test_validate_not_mapping(self) -> None:
         with self.assertRaises(ATSTypeError) as context:
             OptionBundleDependenciesValidator.validate("invalid")
         self.assertEqual(str(context.exception), "option_bundle_dependencies_validator::validate(...) - the option bundle dependencies must be a Mapping")
+        self.assertFalse(OptionBundleDependenciesValidator.is_valid("invalid"))
 
     def test_validate_missing_dependency(self) -> None:
         deps: OptionBundleDependencies = {
@@ -74,6 +77,7 @@ class DepValidatorTest(unittest.TestCase):
         with self.assertRaises(ATSValueError) as context:
             OptionBundleDependenciesValidator.validate(deps)
         self.assertEqual(str(context.exception), "option_bundle_dependencies_validator::validate(...) - the context bundle must be provided")
+        self.assertFalse(OptionBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_dependency_type(self) -> None:
         deps: OptionBundleDependencies = {
@@ -83,6 +87,7 @@ class DepValidatorTest(unittest.TestCase):
         with self.assertRaises(ATSTypeError) as context:
             OptionBundleDependenciesValidator.validate(deps)
         self.assertEqual(str(context.exception), "option_bundle_dependencies_validator::validate(...) - the strategy must be an instance of IParserStrategy")
+        self.assertFalse(OptionBundleDependenciesValidator.is_valid(deps))
 
 
 if __name__ == "__main__":

@@ -47,14 +47,17 @@ class SplashOptionsValidatorTest(unittest.TestCase):
         opts = self._get_valid_opts()
         SplashBundleOptionsValidator.validate(opts)
         mock_context_val.assert_called_once_with(opts["context_bundle"])
+        self.assertTrue(SplashBundleOptionsValidator.is_valid(opts))
 
     def test_validate_invalid_none(self, mock_context_val: MagicMock) -> None:
         with self.assertRaises(ATSValueError):
             SplashBundleOptionsValidator.validate(None)  # type: ignore
+        self.assertFalse(SplashBundleOptionsValidator.is_valid(None))
 
     def test_validate_invalid_type(self, mock_context_val: MagicMock) -> None:
         with self.assertRaises(ATSTypeError):
             SplashBundleOptionsValidator.validate(object())  # type: ignore
+        self.assertFalse(SplashBundleOptionsValidator.is_valid(object()))
 
     def test_validate_bad_types(self, mock_context_val: MagicMock) -> None:
         type_mismatches = {
@@ -67,6 +70,7 @@ class SplashOptionsValidatorTest(unittest.TestCase):
                 opts[key] = bad_value  # type: ignore
                 with self.assertRaises(ATSTypeError):
                     SplashBundleOptionsValidator.validate(opts)
+        self.assertFalse(SplashBundleOptionsValidator.is_valid(opts))
 
 
 if __name__ == "__main__":

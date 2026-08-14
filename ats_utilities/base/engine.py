@@ -31,12 +31,13 @@ from ats_utilities.option.imanager import IOptionManager
 from ats_utilities.splash.imanager import ISplashManager
 from ats_utilities.exceptions import ATSValueError, ATSTypeError
 from ats_utilities.utils.reflection import to_str
+from ats_utilities.validation.check_type import istype
 
 __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -168,8 +169,17 @@ class Base:
 
             :param verbose: The Enable/Disable the verbose option (default: False).
             :return: True if successful, otherwise False.
+            :exceptions:
+                | ATSTypeError:        The verbose parameter must be an instance of bool.
+                | NotImplementedError: The base process method must be implemented by the derived class.
         '''
-        ...
+        ctx: str = 'base::process()'
+        msg_verbose_istype: str = 'the verbose parameter must be an instance of bool'
+        msg_not_implemented: str = f'{ctx} must be implemented by derived class'
+
+        istype(verbose, bool, ctx, msg_verbose_istype)
+
+        raise NotImplementedError(msg_not_implemented)
 
     def __str__(self) -> str:
         '''

@@ -19,31 +19,32 @@ Info
     Defines configuration for ats_utilities sphinx-doc.
 '''
 
-import sys
+from __future__ import annotations
+
 from os.path import abspath
+from sys import path
 
 __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
 
-sys.path.insert(0, abspath('../../'))
+path.insert(0, abspath('../../'))
 
 project: str = 'ats_utilities'
 project_copyright: str = '2026, https://vroncevic.github.io/ats_utilities'
 author: str = 'Vladimir Roncevic <elektron.ronca@gmail.com>'
-version: str = '3.4.6'
+version: str = '3.4.7'
 release: str = 'https://github.com/vroncevic/ats_utilities/releases'
-extensions: list[str] = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode', ]
+extensions: list[str] = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode']
 templates_path: list[str] = ['_templates']
 source_suffix: str = '.rst'
-master_doc: str = 'index'
+root_doc: str = 'index'
 language: str = 'en'
-html_static_path: list[str] = ['_static']
 exclude_patterns: list[str] = []
 pygments_style: str = 'sphinx'
 html_theme: str = 'classic'
@@ -51,15 +52,15 @@ html_static_path: list[str] = ['_static']
 htmlhelp_basename: str = 'ats_utilitiesdoc'
 latex_elements: dict[object, object] = {}
 latex_documents: list[tuple[object, ...]] = [(
-    master_doc, 'ats_utilities.tex', 'ats\\_utilities Documentation',
+    root_doc, 'ats_utilities.tex', 'ats\\_utilities Documentation',
     'Vladimir Roncevic \\textless{}elektron.ronca@gmail.com\\textgreater{}',
     'manual'
 )]
 man_pages: list[tuple[object, ...]] = [(
-    master_doc, 'ats_utilities', 'ats_utilities Documentation', [author], 1
+    root_doc, 'ats_utilities', 'ats_utilities Documentation', [author], 1
 )]
 texinfo_documents: list[tuple[object, ...]] = [(
-    master_doc, 'ats_utilities', 'ats_utilities Documentation',
+    root_doc, 'ats_utilities', 'ats_utilities Documentation',
     author, 'ats_utilities', 'One line description of project.',
     'Miscellaneous'
 )]

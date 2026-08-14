@@ -146,6 +146,11 @@ class TestBaseEngine(unittest.TestCase):
         base_instance = ConcreteBase(self.mock_bundle)
         self.assertTrue(base_instance.process(verbose=True))
 
+    def test_process_not_implemented(self, mock_val: MagicMock) -> None:
+        """Test that Base.process raises NotImplementedError."""
+        with self.assertRaises(NotImplementedError):
+            Base.process(None)
+
     @patch("ats_utilities.base.engine.to_str")
     def test_string_representation(self, mock_to_str: MagicMock, mock_val: MagicMock) -> None:
         """Test reflection serialization mappings upon string requests."""

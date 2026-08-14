@@ -72,7 +72,7 @@ Creates namespace definitions and type aliases for options.</p>
 <dt class="sig sig-object py" id="ats_utilities.option.setup.types.OptionNamespace">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.option.setup.types.</span></span><span class="sig-name descname"><span class="pre">OptionNamespace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/option/setup/types.html#OptionNamespace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.option.setup.types.OptionNamespace" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
-<p>Defines protocol OptionNamespace with attribute(s).
+<p>Defines protocol OptionNamespace with attribute(s) and method(s).
 Creates protocol representing a Namespace-like result from an option parser.</p>
 <p>Implementations only need to provide a <cite>__dict__</cite> mapping (e.g. argparse.Namespace,
 types.SimpleNamespace, or a custom object) so callers can access attributes
@@ -82,6 +82,12 @@ and call <cite>vars()</cite> to obtain a dict.</p>
 <dt class="field-odd">attributes<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
 <div class="line">__dict__ - A dictionary mapping attribute names to their values.</div>
+</div>
+</dd>
+<dt class="field-even">methods<span class="colon">:</span></dt>
+<dd class="field-even"><div class="line-block">
+<div class="line">to_dict - Returns the namespace attributes as a dictionary.</div>
+<div class="line">has_option - Checks if the option exists in the namespace.</div>
 </div>
 </dd>
 </dl>
@@ -96,6 +102,31 @@ and call <cite>vars()</cite> to obtain a dict.</p>
 <dt class="sig sig-object py" id="ats_utilities.option.setup.types.OptionNamespace._is_protocol">
 <span class="sig-name descname"><span class="pre">_is_protocol</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></em><a class="headerlink" href="#ats_utilities.option.setup.types.OptionNamespace._is_protocol" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ats_utilities.option.setup.types.OptionNamespace.has_option">
+<span class="sig-name descname"><span class="pre">has_option</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/option/setup/types.html#OptionNamespace.has_option"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.option.setup.types.OptionNamespace.has_option" title="Link to this definition">¶</a></dt>
+<dd><p>Checks if the option exists in the namespace.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> – The name of the option.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if option exists, False otherwise.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ats_utilities.option.setup.types.OptionNamespace.to_dict">
+<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/option/setup/types.html#OptionNamespace.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.option.setup.types.OptionNamespace.to_dict" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the namespace attributes as a dictionary.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The namespace attributes as a dictionary.</p>
+</dd>
+</dl>
+</dd></dl>
 
 </dd></dl>
 
@@ -115,6 +146,8 @@ and call <cite>vars()</cite> to obtain a dict.</p>
 <li><a class="reference internal" href="#ats_utilities.option.setup.types.OptionNamespace"><code class="docutils literal notranslate"><span class="pre">OptionNamespace</span></code></a><ul>
 <li><a class="reference internal" href="#ats_utilities.option.setup.types.OptionNamespace._abc_impl"><code class="docutils literal notranslate"><span class="pre">OptionNamespace._abc_impl</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.option.setup.types.OptionNamespace._is_protocol"><code class="docutils literal notranslate"><span class="pre">OptionNamespace._is_protocol</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.option.setup.types.OptionNamespace.has_option"><code class="docutils literal notranslate"><span class="pre">OptionNamespace.has_option()</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.option.setup.types.OptionNamespace.to_dict"><code class="docutils literal notranslate"><span class="pre">OptionNamespace.to_dict()</span></code></a></li>
 </ul>
 </li>
 </ul>

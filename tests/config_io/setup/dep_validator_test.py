@@ -57,26 +57,31 @@ class ConfigIODependenciesValidatorTest(unittest.TestCase):
     def test_validate_valid(self) -> None:
         deps = self._get_valid_deps()
         ConfigIOBundleDependenciesValidator.validate(deps)
+        self.assertTrue(ConfigIOBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             ConfigIOBundleDependenciesValidator.validate(None)  # type: ignore
+        self.assertFalse(ConfigIOBundleDependenciesValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             ConfigIOBundleDependenciesValidator.validate("invalid")  # type: ignore
+        self.assertFalse(ConfigIOBundleDependenciesValidator.is_valid("invalid"))
 
     def test_validate_missing_attributes(self) -> None:
         deps = self._get_valid_deps()
         del deps['file_path']  # type: ignore
         with self.assertRaises(ATSValueError):
             ConfigIOBundleDependenciesValidator.validate(deps)
+        self.assertFalse(ConfigIOBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_attribute_types(self) -> None:
         deps = self._get_valid_deps()
         deps['file_path'] = 123  # type: ignore
         with self.assertRaises(ATSTypeError):
             ConfigIOBundleDependenciesValidator.validate(deps)
+        self.assertFalse(ConfigIOBundleDependenciesValidator.is_valid(deps))
 
 
 if __name__ == "__main__":

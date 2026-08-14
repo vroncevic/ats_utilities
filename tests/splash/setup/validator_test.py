@@ -65,6 +65,7 @@ class SplashValidatorTest(unittest.TestCase):
             "the App/Tool/Script logo file path not correct"
         )
         mock_context_val.assert_called_once_with(bundle.context_bundle)
+        self.assertTrue(SplashBundleValidator.is_valid(bundle))
 
     @patch("ats_utilities.splash.setup.validator.check_file_exists")
     def test_validate_disabled(self, mock_check: MagicMock, mock_context_val: MagicMock) -> None:
@@ -75,6 +76,7 @@ class SplashValidatorTest(unittest.TestCase):
         SplashBundleValidator.validate(bundle)
         mock_check.assert_not_called()
         mock_context_val.assert_called_once_with(bundle.context_bundle)
+        self.assertTrue(SplashBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_bundle(self, mock_context_val: MagicMock) -> None:
         with self.assertRaises(ATSValueError):
@@ -82,6 +84,7 @@ class SplashValidatorTest(unittest.TestCase):
 
         with self.assertRaises(ATSTypeError):
             SplashBundleValidator.validate(object())  # type: ignore
+        self.assertFalse(SplashBundleValidator.is_valid(object()))
 
     def test_validate_invalid_none(self, mock_context_val: MagicMock) -> None:
         for key in self._get_mocks().keys():
@@ -92,6 +95,7 @@ class SplashValidatorTest(unittest.TestCase):
                 object.__setattr__(bundle, k, v)
             with self.assertRaises(ATSValueError):
                 SplashBundleValidator.validate(bundle)
+        self.assertFalse(SplashBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_type(self, mock_context_val: MagicMock) -> None:
         type_mismatches = {
@@ -111,6 +115,7 @@ class SplashValidatorTest(unittest.TestCase):
                     object.__setattr__(bundle, k, v)
                 with self.assertRaises(ATSTypeError):
                     SplashBundleValidator.validate(bundle)
+        self.assertFalse(SplashBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":

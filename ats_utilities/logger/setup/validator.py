@@ -20,6 +20,7 @@ Info
 '''
 
 from __future__ import annotations
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.logger.setup.bundle import LoggerBundle
 from ats_utilities.logger.underlying.iunderlying import IUnderlyingLogger
@@ -34,7 +35,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -48,6 +49,7 @@ class LoggerBundleValidator:
 
             :methods:
                 | validate - Validates the logger bundle.
+                | is_valid - Checks if the logger bundle is valid.
     '''
 
     @classmethod
@@ -93,3 +95,17 @@ class LoggerBundleValidator:
         istype(bundle.buffer, ILogBuffer, ctx, msg_buffer_istype)
         istype(bundle.handler_manager, ILogHandlerManager, ctx, msg_handler_manager_istype)
         istype(bundle.message_processor, IMessageProcessor, ctx, msg_message_processor_istype)
+
+    @classmethod
+    def is_valid(cls, bundle: LoggerBundle) -> bool:
+        '''
+            Checks if the logger bundle is valid.
+
+            :param bundle: The logger bundle to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(bundle)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

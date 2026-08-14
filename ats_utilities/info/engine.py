@@ -40,7 +40,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -205,18 +205,14 @@ class InfoManager:
 
             :param name: The name of the attribute to look up.
             :return: The value of the component attribute if found, otherwise None.
-            :exceptions:
-                | ATSAttributeError: Name of the attribute is not a registered attribute.
+            :exceptions: None.
         '''
         if self.is_registered_attribute(name):
             component = getattr(self._components, name, None)
 
             return getattr(component, name, None) if component else None
 
-        ctx: str = 'info_manager::getattr(...)'
-        msg_attr_not_registered: str = f'{type(self).__name__} has no attribute {name}'
-
-        not_satisfied(True, ctx, msg_attr_not_registered, ATSAttributeError)
+        return None
 
     def __setattr__(self, name: str, value: str | bool | None) -> None:
         '''

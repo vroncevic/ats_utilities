@@ -24,7 +24,7 @@ from __future__ import annotations
 
 from os import makedirs
 from os.path import dirname, join
-from tarfile import open
+from tarfile import open as tar_open
 
 from ats_utilities.generation.tar.data import TarData, TarMemberData
 from ats_utilities.generation.tar.data_validator import (
@@ -50,7 +50,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -144,7 +144,7 @@ class TarProcessor:
             TarDataValidator.validate(data)
             makedirs(data.target_dir, exist_ok=True)
 
-            with open(data.archive_path, 'r:gz') as tar:
+            with tar_open(data.archive_path, 'r:gz') as tar:
                 source_dir_clean = normalize_path(data.source_dir, ctx)
 
                 for member in tar.getmembers():

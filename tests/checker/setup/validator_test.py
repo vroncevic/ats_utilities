@@ -52,6 +52,7 @@ class ValidatorTest(unittest.TestCase):
             check_reporter=mock_reporter
         )
         CheckerBundleValidator.validate(bundle)
+        self.assertTrue(CheckerBundleValidator.is_valid(bundle))
 
     def test_validation_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
@@ -97,6 +98,7 @@ class ValidatorTest(unittest.TestCase):
                 check_reporter=None  # type: ignore
             )
             CheckerBundleValidator.validate(bundle)
+        self.assertFalse(CheckerBundleValidator.is_valid(bundle))
 
     def test_validation_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
@@ -142,6 +144,7 @@ class ValidatorTest(unittest.TestCase):
                 check_reporter="invalid"  # type: ignore
             )
             CheckerBundleValidator.validate(bundle)
+        self.assertFalse(CheckerBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":

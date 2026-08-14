@@ -20,6 +20,7 @@ Info
 '''
 
 from __future__ import annotations
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.checker.setup.bundle import CheckerBundle
 from ats_utilities.checker.format.iformat_validator import IFormatValidator
@@ -33,7 +34,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -47,6 +48,7 @@ class CheckerBundleValidator:
 
             :methods:
                 | validate - Validates the checker bundle.
+                | is_valid - Checks if the checker bundle is valid.
     '''
 
     @classmethod
@@ -84,3 +86,17 @@ class CheckerBundleValidator:
         istype(bundle.check_reporter, ICheckReporter, ctx, msg_check_reporter_istype)
         istype(bundle.format_validator, IFormatValidator, ctx, msg_format_validator_istype)
         istype(bundle.type_validator, ITypeValidator, ctx, msg_type_validator_istype)
+
+    @classmethod
+    def is_valid(cls, bundle: CheckerBundle) -> bool:
+        '''
+            Checks if the checker bundle is valid.
+
+            :param bundle: The checker bundle to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(bundle)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

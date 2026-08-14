@@ -26,12 +26,13 @@ from collections.abc import Sequence
 from ats_utilities.option.command.data import OptionData
 from ats_utilities.validation.check_type import istype
 from ats_utilities.validation.check_value import not_none
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -90,3 +91,17 @@ class OptionDataValidator:
 
         if data.nargs is not None:
             istype(data.nargs, (str, int), ctx, msg_nargs_istype)
+
+    @classmethod
+    def is_valid(cls, data: OptionData) -> bool:
+        '''
+            Checks if the data is valid.
+
+            :param data: The data to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(data)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

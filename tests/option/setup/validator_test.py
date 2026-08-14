@@ -56,6 +56,7 @@ class OptionValidatorTest(unittest.TestCase):
             context_bundle=self.mock_context
         )
         OptionBundleValidator.validate(bundle)
+        self.assertTrue(OptionBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_bundle(self) -> None:
         with self.assertRaises(ATSValueError) as context:
@@ -65,6 +66,7 @@ class OptionValidatorTest(unittest.TestCase):
         with self.assertRaises(ATSTypeError) as context:
             OptionBundleValidator.validate(object())
         self.assertEqual(str(context.exception), "option_bundle_validator::validate(...) - the option bundle must be an instance of OptionBundle")
+        self.assertFalse(OptionBundleValidator.is_valid(object()))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError) as context:
@@ -76,6 +78,7 @@ class OptionValidatorTest(unittest.TestCase):
             bundle = OptionBundle(strategy=self.mock_strategy, context_bundle=None)
             OptionBundleValidator.validate(bundle)
         self.assertEqual(str(context.exception), "option_bundle_validator::validate(...) - the context bundle must be provided")
+        self.assertFalse(OptionBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError) as context:
@@ -87,6 +90,7 @@ class OptionValidatorTest(unittest.TestCase):
             bundle = OptionBundle(strategy=self.mock_strategy, context_bundle="not a context")
             OptionBundleValidator.validate(bundle)
         self.assertEqual(str(context.exception), "option_bundle_validator::validate(...) - the context bundle must be a ContextBundle instance")
+        self.assertFalse(OptionBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":
