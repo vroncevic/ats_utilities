@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.logger.setup.dependencies import LoggerBundleDependencies
 from ats_utilities.logger.setup.keys import LoggerBundleKeys
@@ -32,7 +32,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -46,6 +46,7 @@ class LoggerBundleDependenciesValidator:
 
             :methods:
                 | validate - Validates the logger bundle dependencies.
+                | is_valid - Checks if the logger bundle dependencies is valid.
     '''
 
     @classmethod
@@ -74,3 +75,17 @@ class LoggerBundleDependenciesValidator:
 
             not_none(attribute, ctx, msg_attribute_none)
             istype(attribute, expected_type, ctx, msg_attribute_istype)
+
+    @classmethod
+    def is_valid(cls, dependencies: LoggerBundleDependencies) -> bool:
+        '''
+            Checks if the logger bundle dependencies is valid.
+
+            :param dependencies: The logger bundle dependencies to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(dependencies)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

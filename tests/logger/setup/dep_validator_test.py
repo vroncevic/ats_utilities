@@ -53,20 +53,24 @@ class LoggerDependenciesValidatorTest(unittest.TestCase):
     def test_validate_valid(self) -> None:
         deps = self._get_valid_deps()
         LoggerBundleDependenciesValidator.validate(deps)
+        self.assertTrue(LoggerBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             LoggerBundleDependenciesValidator.validate(None)  # type: ignore
+        self.assertFalse(LoggerBundleDependenciesValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             LoggerBundleDependenciesValidator.validate("invalid")  # type: ignore
+        self.assertFalse(LoggerBundleDependenciesValidator.is_valid("invalid"))
 
     def test_validate_missing_attributes(self) -> None:
         deps = self._get_valid_deps()
         del deps['logger']  # type: ignore
         with self.assertRaises(ATSValueError):
             LoggerBundleDependenciesValidator.validate(deps)
+        self.assertFalse(LoggerBundleDependenciesValidator.is_valid(deps))
 
 
 if __name__ == "__main__":

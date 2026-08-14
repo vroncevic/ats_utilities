@@ -190,12 +190,18 @@ Provides an API for base engine (application, tool, script).</p>
 <dt class="sig sig-object py" id="ats_utilities.base.engine.Base.process">
 <span class="sig-name descname"><span class="pre">process</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/base/engine.html#Base.process"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.base.engine.Base.process" title="Link to this definition">¶</a></dt>
 <dd><p>Processes and runs the App/Tool/Script.</p>
-<dl class="field-list simple">
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>verbose</strong> – The Enable/Disable the verbose option (default: False).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, otherwise False.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">ATSTypeError:        The verbose parameter must be an instance of bool.</div>
+<div class="line">NotImplementedError: The base process method must be implemented by the derived class.</div>
+</div>
 </dd>
 </dl>
 </dd></dl>

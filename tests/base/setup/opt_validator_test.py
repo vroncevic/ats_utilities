@@ -53,14 +53,17 @@ class BaseOptionsValidatorTest(unittest.TestCase):
             context_bundle=self.mock_context
         )
         BaseBundleOptionsValidator.validate(options)
+        self.assertTrue(BaseBundleOptionsValidator.is_valid(options))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             BaseBundleOptionsValidator.validate(None)  # type: ignore
+        self.assertFalse(BaseBundleOptionsValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             BaseBundleOptionsValidator.validate("not_a_mapping")  # type: ignore
+        self.assertFalse(BaseBundleOptionsValidator.is_valid("not_a_mapping"))
 
     def test_validate_invalid_option_types(self) -> None:
         options = BaseBundleOptions(
@@ -70,6 +73,7 @@ class BaseOptionsValidatorTest(unittest.TestCase):
         )
         with self.assertRaises(ATSTypeError):
             BaseBundleOptionsValidator.validate(options)
+        self.assertFalse(BaseBundleOptionsValidator.is_valid(options))
 
 
 if __name__ == "__main__":

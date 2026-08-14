@@ -66,5 +66,15 @@ class RegistryTest(unittest.TestCase):
         self.assertIs(bundle.message_processor, mock_message_processor)
 
 
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = LoggerBundleRegistry.get_version()
+        self.assertIsInstance(version, str)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -46,6 +46,7 @@ class TestContextOptionsValidator(unittest.TestCase):
             ContextBundleOptionsValidator.validate(self.valid_options)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised unexpected error: {e}")
+        self.assertTrue(ContextBundleOptionsValidator.is_valid(self.valid_options))
 
     def test_successful_validation_with_missing_optional_keys(self) -> None:
         """Test successful validation when some options keys are omitted."""
@@ -56,11 +57,13 @@ class TestContextOptionsValidator(unittest.TestCase):
             ContextBundleOptionsValidator.validate(partial_opts)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised unexpected error with partial options: {e}")
+        self.assertTrue(ContextBundleOptionsValidator.is_valid(partial_opts))
 
     def test_missing_options_raises_value_error(self) -> None:
         """Test that validation fails with ATSValueError when options dict is None."""
         with self.assertRaises(ATSValueError):
             ContextBundleOptionsValidator.validate(None)  # type: ignore
+        self.assertFalse(ContextBundleOptionsValidator.is_valid(None))
 
     def test_invalid_type_raises_type_error(self) -> None:
         """Test that validation fails with ATSTypeError when options have incorrect types."""
@@ -75,6 +78,7 @@ class TestContextOptionsValidator(unittest.TestCase):
         invalid_opts2['verbose'] = "not_a_bool"  # type: ignore
         with self.assertRaises(ATSTypeError):
             ContextBundleOptionsValidator.validate(invalid_opts2)
+        self.assertFalse(ContextBundleOptionsValidator.is_valid(invalid_opts2))
 
 
 if __name__ == '__main__':

@@ -29,7 +29,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -57,7 +57,7 @@ class IOptionCommand[MetaOption](Protocol):
 
             :return: The command name.
         '''
-        ...
+
 
     @property
     def help_text(self) -> str:
@@ -66,7 +66,7 @@ class IOptionCommand[MetaOption](Protocol):
 
             :return: The command help text.
         '''
-        ...
+
 
     @property
     def options(self) -> Sequence[MetaOption]:
@@ -75,7 +75,7 @@ class IOptionCommand[MetaOption](Protocol):
 
             :return: The sequence of options for the command.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -83,4 +83,3 @@ class IOptionCommand[MetaOption](Protocol):
 
             :return: The string representation of option command.
         '''
-        ...

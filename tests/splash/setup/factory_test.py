@@ -94,5 +94,15 @@ class SplashFactoryTest(unittest.TestCase):
             SplashBundleFactory.create_bundle(SplashBundleOptions(prop=prop, context_bundle=object()))  # type: ignore
 
 
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = SplashBundleFactory.get_version()
+        self.assertIsInstance(version, str)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -56,16 +56,19 @@ class StrategyDataValidatorTest(unittest.TestCase):
         )
         # Should not raise any error
         StrategyDataValidator.validate(data)
+        self.assertTrue(StrategyDataValidator.is_valid(data))
 
     def test_validate_none(self) -> None:
         with self.assertRaises(ATSValueError) as context:
             StrategyDataValidator.validate(None)  # type: ignore
         self.assertEqual(str(context.exception), "strategy_data_validator::validate(...) - the strategy data must be provided")
+        self.assertFalse(StrategyDataValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError) as context:
             StrategyDataValidator.validate(object())  # type: ignore
         self.assertEqual(str(context.exception), "strategy_data_validator::validate(...) - the strategy data must be an instance of StrategyData")
+        self.assertFalse(StrategyDataValidator.is_valid(object()))
 
     def test_validate_missing_fields(self) -> None:
         with self.assertRaises(ATSValueError) as context:
@@ -77,6 +80,7 @@ class StrategyDataValidatorTest(unittest.TestCase):
             data = StrategyData(context_bundle=self.mock_context, parser=None)  # type: ignore
             StrategyDataValidator.validate(data)
         self.assertEqual(str(context.exception), "strategy_data_validator::validate(...) - the parser must be provided")
+        self.assertFalse(StrategyDataValidator.is_valid(data))
 
     def test_validate_invalid_field_types(self) -> None:
         with self.assertRaises(ATSTypeError) as context:
@@ -88,6 +92,7 @@ class StrategyDataValidatorTest(unittest.TestCase):
             data = StrategyData(context_bundle=self.mock_context, parser="not a parser")  # type: ignore
             StrategyDataValidator.validate(data)
         self.assertEqual(str(context.exception), "strategy_data_validator::validate(...) - the parser must be an instance of IUnderlyingParser")
+        self.assertFalse(StrategyDataValidator.is_valid(data))
 
 
 if __name__ == "__main__":

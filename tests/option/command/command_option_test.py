@@ -31,7 +31,7 @@ __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.6'
+__version__: str = '3.4.7'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -75,6 +75,7 @@ class CommandOptionTest(unittest.TestCase):
             OptionDataValidator.validate(opt)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised exception: {e}")
+        self.assertTrue(OptionDataValidator.is_valid(opt))
 
     def test_validate_failures(self) -> None:
         '''
@@ -132,6 +133,7 @@ class CommandOptionTest(unittest.TestCase):
         )
         with self.assertRaises(ATSTypeError):
             OptionDataValidator.validate(opt_required)
+        self.assertFalse(OptionDataValidator.is_valid(opt_required))
 
     def test_validate_none_fields(self) -> None:
         opt = OptionData(
@@ -147,6 +149,7 @@ class CommandOptionTest(unittest.TestCase):
             OptionDataValidator.validate(opt)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised exception: {e}")
+        self.assertTrue(OptionDataValidator.is_valid(opt))
 
     def test_to_dict(self) -> None:
         '''

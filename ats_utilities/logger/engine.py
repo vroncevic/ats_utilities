@@ -169,7 +169,7 @@ class Logger:
             :exceptions: None.
         '''
         if self._has_file_handler and self._buffer.is_enabled:
-            self._buffer.flush(lambda level, message: self._logger.log(level, message))
+            self._buffer.flush(self._logger.log)
 
     def set_log_file(self, log_file: str) -> bool:
         '''

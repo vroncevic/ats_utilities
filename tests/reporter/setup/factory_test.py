@@ -33,7 +33,7 @@ __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.6'
+__version__: str = '3.4.7'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -61,6 +61,16 @@ class FactoryTest(unittest.TestCase):
         }
         bundle = ReporterBundleFactory.create_bundle(options)
         self.assertIsInstance(bundle, ReporterBundle)
+
+
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = ReporterBundleFactory.get_version()
+        self.assertIsInstance(version, str)
 
 
 if __name__ == "__main__":

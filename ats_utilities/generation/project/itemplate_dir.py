@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -55,7 +55,7 @@ class ITemplateDir(Protocol):
 
             :return: Formatted template dir in string format | None.
         '''
-        ...
+
 
     @template_dir.setter
     def template_dir(self, dir_path: str) -> None:
@@ -64,7 +64,7 @@ class ITemplateDir(Protocol):
 
             :param dir_path: Project template dir path in string format | None.
         '''
-        ...
+
 
     def not_none(self) -> bool:
         '''
@@ -72,7 +72,7 @@ class ITemplateDir(Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -80,4 +80,3 @@ class ITemplateDir(Protocol):
 
             :return: The ATS project template directory as a string representation.
         '''
-        ...

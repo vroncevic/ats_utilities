@@ -54,6 +54,7 @@ class TestContextDependenciesValidator(unittest.TestCase):
             ContextBundleDependenciesValidator.validate(self.valid_dependencies)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised unexpected error: {e}")
+        self.assertTrue(ContextBundleDependenciesValidator.is_valid(self.valid_dependencies))
 
     def test_missing_dependencies_raises_value_error(self) -> None:
         """Test that validation fails with ATSValueError when dependencies dict is None or missing keys."""
@@ -65,6 +66,7 @@ class TestContextDependenciesValidator(unittest.TestCase):
         del invalid_deps['checker']
         with self.assertRaises(ATSValueError):
             ContextBundleDependenciesValidator.validate(invalid_deps)
+        self.assertFalse(ContextBundleDependenciesValidator.is_valid(invalid_deps))
 
     def test_invalid_type_raises_type_error(self) -> None:
         """Test that validation fails with ATSTypeError when attributes have incorrect types."""
@@ -79,6 +81,7 @@ class TestContextDependenciesValidator(unittest.TestCase):
         invalid_deps2['verbose'] = "not_a_bool"  # type: ignore
         with self.assertRaises(ATSTypeError):
             ContextBundleDependenciesValidator.validate(invalid_deps2)
+        self.assertFalse(ContextBundleDependenciesValidator.is_valid(invalid_deps2))
 
 
 if __name__ == '__main__':

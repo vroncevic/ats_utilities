@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.reporter.setup.dependencies import ReporterBundleDependencies
 from ats_utilities.reporter.setup.keys import ReporterBundleKeys
@@ -32,7 +32,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -46,6 +46,7 @@ class ReporterBundleDependenciesValidator:
 
             :methods:
                 | validate - Validates the reporter bundle dependencies.
+                | is_valid - Checks if the reporter bundle dependencies is valid.
     '''
 
     @classmethod
@@ -72,3 +73,17 @@ class ReporterBundleDependenciesValidator:
             attribute = dependencies.get(attr_name)
 
             istype(attribute, expected_type, ctx, msg_attr_istype)
+
+    @classmethod
+    def is_valid(cls, dependencies: ReporterBundleDependencies) -> bool:
+        '''
+            Checks if the reporter bundle dependencies is valid.
+
+            :param dependencies: The reporter bundle dependencies to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(dependencies)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

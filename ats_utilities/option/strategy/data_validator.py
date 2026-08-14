@@ -20,6 +20,7 @@ Info
 '''
 
 from __future__ import annotations
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.context.validator import ContextBundleValidator
@@ -32,7 +33,7 @@ __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.6'
+__version__: str = '3.4.7'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -77,3 +78,17 @@ class StrategyDataValidator:
         istype(data.parser, IUnderlyingParser, ctx, msg_parser_istype)
 
         ContextBundleValidator.validate(data.context_bundle)
+
+    @classmethod
+    def is_valid(cls, data: StrategyData) -> bool:
+        '''
+            Checks if the data is valid.
+
+            :param data: The data to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(data)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

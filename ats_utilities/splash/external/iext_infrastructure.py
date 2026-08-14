@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -59,7 +59,7 @@ class IExtInfrastructure[PropertyType, InfoTextType, IssueTextType, AuthorTextTy
 
             :return: The formatted infrastructure property in PropertyType format (read only data).
         '''
-        ...
+
 
     @infrastructure_property.setter
     def infrastructure_property(self, setup: PropertyType) -> None:
@@ -69,7 +69,7 @@ class IExtInfrastructure[PropertyType, InfoTextType, IssueTextType, AuthorTextTy
 
             :param setup: The project infrastructure property in PropertyType format (read only data).
         '''
-        ...
+
 
     def get_info_text(self) -> InfoTextType:
         '''
@@ -78,7 +78,7 @@ class IExtInfrastructure[PropertyType, InfoTextType, IssueTextType, AuthorTextTy
 
             :return: The formatted info text in InfoTextType format (read only data).
         '''
-        ...
+
 
     def get_issue_text(self) -> IssueTextType:
         '''
@@ -87,7 +87,7 @@ class IExtInfrastructure[PropertyType, InfoTextType, IssueTextType, AuthorTextTy
 
             :return: The formatted issue text in IssueTextType format (read only data).
         '''
-        ...
+
 
     def get_author_text(self) -> AuthorTextType:
         '''
@@ -96,7 +96,7 @@ class IExtInfrastructure[PropertyType, InfoTextType, IssueTextType, AuthorTextTy
 
             :return: The formatted author text in AuthorTextType format (read only data).
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -104,4 +104,3 @@ class IExtInfrastructure[PropertyType, InfoTextType, IssueTextType, AuthorTextTy
 
             :return: The External infrastructure as a string representation.
         '''
-        ...

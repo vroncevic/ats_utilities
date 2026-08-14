@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -55,7 +55,7 @@ class ILogHandlerManager[LogFileType, ResultType](Protocol):
             :param log_file: The log file.
             :return: The result of the log file handler setup.
         '''
-        ...
+
 
     def set_stdout(self) -> ResultType:
         '''
@@ -63,7 +63,7 @@ class ILogHandlerManager[LogFileType, ResultType](Protocol):
 
             :return: The result of the stdout handler setup.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -71,4 +71,3 @@ class ILogHandlerManager[LogFileType, ResultType](Protocol):
 
             :return: The log handler manager as a string representation.
         '''
-        ...

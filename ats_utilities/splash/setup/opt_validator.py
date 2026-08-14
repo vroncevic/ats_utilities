@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.splash.setup.options import SplashBundleOptions
 from ats_utilities.splash.setup.keys import SplashKeys
@@ -33,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -47,6 +47,7 @@ class SplashBundleOptionsValidator:
 
             :methods:
                 | validate - Validates the splash bundle options.
+                | is_valid - Checks if the splash bundle options is valid.
     '''
 
     @classmethod
@@ -75,3 +76,17 @@ class SplashBundleOptionsValidator:
 
             if attribute_name == SplashKeys.OPTION_CONTEXT_BUNDLE:
                 ContextBundleValidator.validate(attribute)
+
+    @classmethod
+    def is_valid(cls, options: SplashBundleOptions) -> bool:
+        '''
+            Checks if the splash bundle options is valid.
+
+            :param options: The splash bundle options to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(options)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

@@ -113,7 +113,7 @@ class TestTarProcessor(unittest.TestCase):
         mock_makedirs.assert_called_once_with("/target/path", exist_ok=True)
 
     @patch("ats_utilities.generation.tar.engine.TarMemberData")
-    @patch("ats_utilities.generation.tar.engine.open")
+    @patch("ats_utilities.generation.tar.engine.tar_open")
     @patch("ats_utilities.generation.tar.engine.normalize_path")
     @patch("ats_utilities.generation.tar.engine.resolve_relative_path")
     @patch("ats_utilities.generation.tar.engine.is_excluded_path")
@@ -147,7 +147,7 @@ class TestTarProcessor(unittest.TestCase):
             mock_tar_open.assert_called_once_with("/archive.tgz", "r:gz")
             mock_process_member.assert_called_once_with(mock_member_bundle_instance)
 
-    @patch("ats_utilities.generation.tar.engine.open")
+    @patch("ats_utilities.generation.tar.engine.tar_open")
     @patch("ats_utilities.generation.tar.engine.makedirs")
     def test_process_skips_out_of_scope_or_excluded_paths(
         self, mock_makedirs: MagicMock, mock_tar_open: MagicMock
@@ -173,7 +173,7 @@ class TestTarProcessor(unittest.TestCase):
             mock_process_member.assert_not_called()
 
     @patch("ats_utilities.generation.tar.engine.format_error_raw")
-    @patch("ats_utilities.generation.tar.engine.open")
+    @patch("ats_utilities.generation.tar.engine.tar_open")
     def test_process_wraps_exceptions_safely(
         self, mock_tar_open: MagicMock, mock_format_error: MagicMock
     ) -> None:

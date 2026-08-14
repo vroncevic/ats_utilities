@@ -42,14 +42,17 @@ class CheckReporterValidatorTest(unittest.TestCase):
             is_fmt_err=True
         )
         CheckReporterDataValidator.validate(data)
+        self.assertTrue(CheckReporterDataValidator.is_valid(data))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             CheckReporterDataValidator.validate(None)  # type: ignore
+        self.assertFalse(CheckReporterDataValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             CheckReporterDataValidator.validate("invalid")  # type: ignore
+        self.assertFalse(CheckReporterDataValidator.is_valid("invalid"))
 
     def test_init_invalid_none_attributes(self) -> None:
         with self.assertRaises(ATSValueError):
@@ -87,6 +90,7 @@ class CheckReporterValidatorTest(unittest.TestCase):
                 is_fmt_err=None  # type: ignore
             )
             CheckReporterDataValidator.validate(data)
+        self.assertFalse(CheckReporterDataValidator.is_valid(data))
 
     def test_init_invalid_type_attributes(self) -> None:
         with self.assertRaises(ATSTypeError):
@@ -124,6 +128,7 @@ class CheckReporterValidatorTest(unittest.TestCase):
                 is_fmt_err="invalid"  # type: ignore
             )
             CheckReporterDataValidator.validate(data)
+        self.assertFalse(CheckReporterDataValidator.is_valid(data))
 
 
 if __name__ == "__main__":

@@ -35,7 +35,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -77,7 +77,7 @@ def has_attrs(*attr_names: str) -> Callable[[Callable[..., object]], Callable[..
             for attr in attr_names:
                 value: object | None = getattr(self, attr, None)
 
-                if not bool(value) and value != 0 and value != False:
+                if not bool(value) and value != 0 and value is not False:
                     raise_error(
                         fallback_context=context,
                         fallback_msg=f'missing or empty attribute {attr}',

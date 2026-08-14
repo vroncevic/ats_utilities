@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -55,7 +55,7 @@ class IProgressBar(Protocol):
 
             :param level: The level of progress.
         '''
-        ...
+
 
     def plot_progress(self, columns: int) -> None:
         '''
@@ -63,7 +63,7 @@ class IProgressBar(Protocol):
 
             :param columns: The columns for open console session.
         '''
-        ...
+
 
     def set_and_plot(self, level: int, columns: int) -> None:
         '''
@@ -72,7 +72,7 @@ class IProgressBar(Protocol):
             :param level: The level of progress.
             :param columns: The columns for open console session.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -80,4 +80,3 @@ class IProgressBar(Protocol):
 
             :return: The Progress bar as a string representation.
         '''
-        ...

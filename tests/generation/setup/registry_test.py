@@ -64,5 +64,15 @@ class TestGeneratorRegistry(unittest.TestCase):
         self.assertEqual(result.tar_processor, tar_proc)
 
 
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = GeneratorBundleRegistry.get_version()
+        self.assertIsInstance(version, str)
+
+
 if __name__ == '__main__':
     unittest.main()

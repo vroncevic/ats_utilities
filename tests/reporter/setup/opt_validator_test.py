@@ -52,16 +52,19 @@ class OptValidatorTest(unittest.TestCase):
         }
         # Should not raise any error
         ReporterBundleOptionsValidator.validate(opts)
+        self.assertTrue(ReporterBundleOptionsValidator.is_valid(opts))
 
     def test_validate_none(self) -> None:
         with self.assertRaises(ATSValueError) as context:
             ReporterBundleOptionsValidator.validate(None)  # type: ignore
         self.assertEqual(str(context.exception), "reporter_bundle_options_validator::validate(...) - the reporter bundle options must be provided")
+        self.assertFalse(ReporterBundleOptionsValidator.is_valid(None))
 
     def test_validate_not_mapping(self) -> None:
         with self.assertRaises(ATSTypeError) as context:
             ReporterBundleOptionsValidator.validate("invalid")  # type: ignore
         self.assertEqual(str(context.exception), "reporter_bundle_options_validator::validate(...) - the reporter bundle options must be a Mapping")
+        self.assertFalse(ReporterBundleOptionsValidator.is_valid("invalid"))
 
     def test_validate_invalid_option_type(self) -> None:
         opts: ReporterBundleOptions = {
@@ -70,6 +73,7 @@ class OptValidatorTest(unittest.TestCase):
         with self.assertRaises(ATSTypeError) as context:
             ReporterBundleOptionsValidator.validate(opts)
         self.assertEqual(str(context.exception), "reporter_bundle_options_validator::validate(...) - the checker must be an instance of CheckerBundleOptions")
+        self.assertFalse(ReporterBundleOptionsValidator.is_valid(opts))
 
     def test_validate_none_fields(self) -> None:
         opts: ReporterBundleOptions = {
@@ -79,6 +83,7 @@ class OptValidatorTest(unittest.TestCase):
         }
         # Should not raise error
         ReporterBundleOptionsValidator.validate(opts)
+        self.assertTrue(ReporterBundleOptionsValidator.is_valid(opts))
 
 
 if __name__ == "__main__":

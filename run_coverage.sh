@@ -7,7 +7,6 @@
 # @author  Vladimir Roncevic <elektron.ronca@gmail.com>
 #
 
-python3 ats_coverage.py -n ats_utilities
+python3 ats_coverage.py
 pylint ats_utilities > ats_utilities.report
-
 echo "Done"

@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -57,7 +57,6 @@ class IBase[ConfigType, ContextEnvironment](Protocol):
 
             :return: The configuration bundle.
         '''
-        ...
 
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
@@ -66,7 +65,6 @@ class IBase[ConfigType, ContextEnvironment](Protocol):
             :param bundle: The configuration bundle.
             :return: True if the configuration bundle is updated successfully.
         '''
-        ...
 
     def get_context(self) -> ContextEnvironment:
         '''
@@ -74,7 +72,6 @@ class IBase[ConfigType, ContextEnvironment](Protocol):
 
             :return: The context.
         '''
-        ...
 
     def is_initialized(self) -> bool:
         '''
@@ -82,7 +79,6 @@ class IBase[ConfigType, ContextEnvironment](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
 
     def process(self, verbose: bool = False) -> bool:
         '''
@@ -91,7 +87,6 @@ class IBase[ConfigType, ContextEnvironment](Protocol):
             :param verbose: The Enable/Disable the verbose option (default: False).
             :return: True if successful, otherwise False.
         '''
-        ...
 
     def __str__(self) -> str:
         '''
@@ -99,4 +94,3 @@ class IBase[ConfigType, ContextEnvironment](Protocol):
 
             :return: The App/Tool/Script base as a string representation.
         '''
-        ...

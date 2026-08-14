@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.generation.setup.options import GeneratorBundleOptions
 from ats_utilities.generation.setup.keys import GeneratorBundleKeys
@@ -33,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -47,6 +47,7 @@ class GeneratorBundleOptionsValidator:
 
             :methods:
                 | validate - Validates the generator bundle options.
+                | is_valid - Checks if the generator bundle options is valid.
     '''
 
     @classmethod
@@ -79,3 +80,17 @@ class GeneratorBundleOptionsValidator:
 
             if attribute is not None:
                 istype(attribute, expected_type, ctx, msg_attr_name_istype)
+
+    @classmethod
+    def is_valid(cls, options: GeneratorBundleOptions) -> bool:
+        '''
+            Checks if the generator bundle options is valid.
+
+            :param options: The generator bundle options to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(options)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

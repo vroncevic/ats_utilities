@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -57,7 +57,7 @@ class ISplashProperty[PropertyType](Protocol):
 
             :return: The formatted splash screen property in PropertyType format (read only data).
         '''
-        ...
+
 
     @settings.setter
     def settings(self, setup: PropertyType) -> None:
@@ -67,7 +67,7 @@ class ISplashProperty[PropertyType](Protocol):
 
             :param setup: The project splash screen property in PropertyType format (read only data).
         '''
-        ...
+
 
     def is_settings_enabled(self) -> bool:
         '''
@@ -75,7 +75,7 @@ class ISplashProperty[PropertyType](Protocol):
 
             :return: True if settings are enabled, False otherwise.
         '''
-        ...
+
 
     def get_name(self) -> str | None:
         '''
@@ -83,7 +83,7 @@ class ISplashProperty[PropertyType](Protocol):
 
             :return: Application/tool/script name | None.
         '''
-        ...
+
 
     def get_repository(self) -> str | None:
         '''
@@ -91,7 +91,7 @@ class ISplashProperty[PropertyType](Protocol):
 
             :return: Application/tool/script repository | None.
         '''
-        ...
+
 
     def get_organization(self) -> str | None:
         '''
@@ -99,7 +99,7 @@ class ISplashProperty[PropertyType](Protocol):
 
             :return: Application/tool/script organization | None.
         '''
-        ...
+
 
     def get_logo(self) -> str | None:
         '''
@@ -107,7 +107,7 @@ class ISplashProperty[PropertyType](Protocol):
 
             :return: Application/tool/script logo path | None.
         '''
-        ...
+
 
     def get_use_github_infrastructure(self) -> bool:
         '''
@@ -115,7 +115,7 @@ class ISplashProperty[PropertyType](Protocol):
 
             :return: True if application/tool/script uses github infrastructure, False otherwise.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -123,4 +123,3 @@ class ISplashProperty[PropertyType](Protocol):
 
             :return: The splash keys as a string representation.
         '''
-        ...

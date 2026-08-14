@@ -58,20 +58,24 @@ class GeneratorDependenciesValidatorTest(unittest.TestCase):
     def test_validate_valid(self) -> None:
         deps = self._get_valid_deps()
         GeneratorBundleDependenciesValidator.validate(deps)
+        self.assertTrue(GeneratorBundleDependenciesValidator.is_valid(deps))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             GeneratorBundleDependenciesValidator.validate(None)  # type: ignore
+        self.assertFalse(GeneratorBundleDependenciesValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             GeneratorBundleDependenciesValidator.validate("invalid")  # type: ignore
+        self.assertFalse(GeneratorBundleDependenciesValidator.is_valid("invalid"))
 
     def test_validate_missing_attributes(self) -> None:
         deps = self._get_valid_deps()
         del deps['scheme_loader']  # type: ignore
         with self.assertRaises(ATSValueError):
             GeneratorBundleDependenciesValidator.validate(deps)
+        self.assertFalse(GeneratorBundleDependenciesValidator.is_valid(deps))
 
 
 if __name__ == "__main__":

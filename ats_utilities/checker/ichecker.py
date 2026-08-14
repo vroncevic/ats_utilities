@@ -33,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -65,7 +65,7 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
 
             :return: The checker configuration bundle.
         '''
-        ...
+
 
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
@@ -73,7 +73,7 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
 
             :param bundle: The checker configuration bundle.
         '''
-        ...
+
 
     def get_format_validator(self) -> IFormatValidator:
         '''
@@ -81,7 +81,7 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
 
             :return: The format validator that is used in the validation of parameters.
         '''
-        ...
+
 
     def get_type_validator(self) -> ITypeValidator:
         '''
@@ -89,7 +89,7 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
 
             :return: The type validator that is used in the validation of parameters.
         '''
-        ...
+
 
     def get_context_provider(self) -> IContextProvider:
         '''
@@ -97,7 +97,7 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
 
             :return: The context provider that is used in the validation of parameters.
         '''
-        ...
+
 
     def get_check_reporter(self) -> ICheckReporter:
         '''
@@ -105,7 +105,7 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
 
             :return: The check reporter that is used in the validation of parameters.
         '''
-        ...
+
 
     def validates_parameters(self, parameters: ParametersSpecification) -> ValidationResult:
         '''
@@ -114,7 +114,7 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
             :param parameters: The specification of the parameters that are to be validated.
             :return: The result of the validation.
         '''
-        ...
+
 
     def is_initialized(self) -> bool:
         '''
@@ -122,7 +122,7 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -130,4 +130,3 @@ class IChecker[ConfigType, ParametersSpecification, ValidationResult](Protocol):
 
             :return: The checker as a string representation.
         '''
-        ...

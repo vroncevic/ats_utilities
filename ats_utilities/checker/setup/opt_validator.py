@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.checker.setup.options import CheckerBundleOptions
 from ats_utilities.checker.setup.keys import CheckerBundleKeys
@@ -32,7 +32,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -46,6 +46,7 @@ class CheckerBundleOptionsValidator:
 
             :methods:
                 | validate - Validates the checker bundle options.
+                | is_valid - Checks if the checker bundle options is valid.
     '''
 
     @classmethod
@@ -73,3 +74,17 @@ class CheckerBundleOptionsValidator:
 
             if attribute is not None:
                 istype(attribute, expected_type, ctx, msg_attribute_istype)
+
+    @classmethod
+    def is_valid(cls, options: CheckerBundleOptions) -> bool:
+        '''
+            Checks if the checker bundle options is valid.
+
+            :param options: The checker bundle options to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(options)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -57,7 +57,7 @@ class IInfoOk[InfoOkType](Protocol):
 
             :return: The information status in InfoOkType format | None.
         '''
-        ...
+
 
     @info_ok.setter
     def info_ok(self, info_ok: InfoOkType) -> None:
@@ -67,7 +67,7 @@ class IInfoOk[InfoOkType](Protocol):
 
             :param info_ok: The information status in InfoOkType format
         '''
-        ...
+
 
     def not_none(self) -> bool:
         '''
@@ -76,7 +76,7 @@ class IInfoOk[InfoOkType](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -84,4 +84,3 @@ class IInfoOk[InfoOkType](Protocol):
 
             :return: The info status as a string representation.
         '''
-        ...

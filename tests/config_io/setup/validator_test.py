@@ -57,6 +57,7 @@ class ConfigIOValidatorTest(unittest.TestCase):
     def test_validate_valid(self) -> None:
         bundle = ConfigIOBundle(**self.valid_params)
         ConfigIOBundleValidator.validate(bundle)
+        self.assertTrue(ConfigIOBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_bundle(self) -> None:
         with self.assertRaises(ATSValueError):
@@ -64,6 +65,7 @@ class ConfigIOValidatorTest(unittest.TestCase):
 
         with self.assertRaises(ATSTypeError):
             ConfigIOBundleValidator.validate(object())  # type: ignore
+        self.assertFalse(ConfigIOBundleValidator.is_valid(object()))
 
     def test_validate_invalid_none(self) -> None:
         fields = ["file_path", "processor", "context_bundle"]
@@ -76,6 +78,7 @@ class ConfigIOValidatorTest(unittest.TestCase):
                 bundle = ConfigIOBundle(**invalid_params)
                 with self.assertRaises(ATSValueError):
                     ConfigIOBundleValidator.validate(bundle)
+        self.assertFalse(ConfigIOBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_type(self) -> None:
         type_mismatches = {
@@ -91,6 +94,7 @@ class ConfigIOValidatorTest(unittest.TestCase):
                 bundle = ConfigIOBundle(**invalid_params)
                 with self.assertRaises(ATSTypeError):
                     ConfigIOBundleValidator.validate(bundle)
+        self.assertFalse(ConfigIOBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":

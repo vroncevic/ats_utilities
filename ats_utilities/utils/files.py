@@ -24,7 +24,7 @@ from __future__ import annotations
 from collections.abc import Sequence, Mapping
 from fnmatch import fnmatch
 from pathlib import Path, PurePosixPath
-from re import compile, escape, Match, IGNORECASE
+from re import compile as re_compile, escape, Match, IGNORECASE
 
 from ats_utilities.exceptions import ATSValueError
 from ats_utilities.validation.context_error import raise_error
@@ -34,7 +34,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -167,7 +167,7 @@ def resolve_relative_path(
     try:
         target = PurePosixPath(normalized_name)
         base = PurePosixPath(source_dir_clean)
-        
+
         return target.relative_to(base).as_posix()
 
     except ValueError:
@@ -306,12 +306,14 @@ def format_casing_by_match(
 
     if clean_str.isupper():
         return upper_val
-    elif clean_str and clean_str[0].isupper():
+
+    if clean_str and clean_str[0].isupper():
         return camel_val
-    elif '-' in clean_str:
+
+    if '-' in clean_str:
         return dashed_val
-    else:
-        return default_val
+
+    return default_val
 
 
 def write_content(
@@ -431,17 +433,17 @@ def apply_path_replacements(
             continue
 
         pattern_str = r'[-_]?'.join(escape(w) for w in words)
-        pattern = compile(rf'(?<![a-zA-Z0-9]){pattern_str}(?![a-zA-Z0-9])', IGNORECASE)
+        pattern = re_compile(rf'(?<![a-zA-Z0-9]){pattern_str}(?![a-zA-Z0-9])', IGNORECASE)
 
-        def replace_match(match: Match) -> str:
+        def replace_match(match: Match, val: str = replacement_val, name: str = var_name) -> str:
             clean_str = match.group(0).lstrip('-_')
 
             return format_casing_by_match(
                 clean_str=clean_str,
-                default_val=replacement_val,
-                upper_val=vals.get(f'{var_name}_upper', replacement_val.upper()),
-                camel_val=vals.get(f'{var_name}_camel', replacement_val),
-                dashed_val=vals.get(f'{var_name}_dashed', replacement_val.replace('_', '-')),
+                default_val=val,
+                upper_val=vals.get(f'{name}_upper', val.upper()),
+                camel_val=vals.get(f'{name}_camel', val),
+                dashed_val=vals.get(f'{name}_dashed', val.replace('_', '-')),
                 exc_context=exc_context
             )
 

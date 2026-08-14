@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -60,7 +60,7 @@ class IReporter[ConfigType, MessageType](Protocol):
 
             :return: The reporter configuration bundle.
         '''
-        ...
+
 
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
@@ -69,7 +69,7 @@ class IReporter[ConfigType, MessageType](Protocol):
             :param bundle: The reporter configuration bundle to be updated with.
             :return: True if the update was successful, otherwise False.
         '''
-        ...
+
 
     def verbose(self, is_verbose: bool, message: MessageType) -> None:
         '''
@@ -78,7 +78,7 @@ class IReporter[ConfigType, MessageType](Protocol):
             :param is_verbose: The Enable/Disable the verbose option.
             :param message: The message content.
         '''
-        ...
+
 
     def success(self, message: MessageType) -> None:
         '''
@@ -86,7 +86,7 @@ class IReporter[ConfigType, MessageType](Protocol):
 
             :param message: The message content.
         '''
-        ...
+
 
     def warning(self, message: MessageType) -> None:
         '''
@@ -94,7 +94,7 @@ class IReporter[ConfigType, MessageType](Protocol):
 
             :param message: The message content.
         '''
-        ...
+
 
     def error(self, message: MessageType) -> None:
         '''
@@ -102,7 +102,7 @@ class IReporter[ConfigType, MessageType](Protocol):
 
             :param message: The message content.
         '''
-        ...
+
 
     def set_level(self, level: int) -> None:
         '''
@@ -110,7 +110,7 @@ class IReporter[ConfigType, MessageType](Protocol):
 
             :param level: The message reporting level.
         '''
-        ...
+
 
     def is_initialized(self) -> bool:
         '''
@@ -118,7 +118,7 @@ class IReporter[ConfigType, MessageType](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -126,4 +126,3 @@ class IReporter[ConfigType, MessageType](Protocol):
 
             :return: The reporter as a string representation.
         '''
-        ...

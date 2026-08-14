@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.logger.setup.options import LoggerBundleOptions
 from ats_utilities.logger.setup.keys import LoggerBundleKeys
@@ -32,7 +32,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -46,6 +46,7 @@ class LoggerBundleOptionsValidator:
 
             :methods:
                 | validate - Validates the logger bundle options.
+                | is_valid - Checks if the logger bundle options is valid.
     '''
 
     @classmethod
@@ -74,3 +75,17 @@ class LoggerBundleOptionsValidator:
 
             if attribute is not None:
                 istype(attribute, expected_type, ctx, msg_attribute_istype)
+
+    @classmethod
+    def is_valid(cls, options: LoggerBundleOptions) -> bool:
+        '''
+            Checks if the logger bundle options is valid.
+
+            :param options: The logger bundle options to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(options)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

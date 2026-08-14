@@ -29,7 +29,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -37,7 +37,7 @@ __status__ = 'Development'
 
 class OptionNamespace(Protocol):
     '''
-        Defines protocol OptionNamespace with attribute(s).
+        Defines protocol OptionNamespace with attribute(s) and method(s).
         Creates protocol representing a Namespace-like result from an option parser.
 
         Implementations only need to provide a `__dict__` mapping (e.g. argparse.Namespace,
@@ -47,9 +47,29 @@ class OptionNamespace(Protocol):
         It defines:
             :attributes:
                 | __dict__ - A dictionary mapping attribute names to their values.
+            :methods:
+                | to_dict - Returns the namespace attributes as a dictionary.
+                | has_option - Checks if the option exists in the namespace.
     '''
 
     __dict__: dict[str, object]
+
+    def to_dict(self) -> dict[str, object]:
+        '''
+            Returns the namespace attributes as a dictionary.
+
+            :return: The namespace attributes as a dictionary.
+        '''
+        return dict(self.__dict__)
+
+    def has_option(self, name: str) -> bool:
+        '''
+            Checks if the option exists in the namespace.
+
+            :param name: The name of the option.
+            :return: True if option exists, False otherwise.
+        '''
+        return name in self.__dict__
 
 
 # Type alias for optional sequence of strings representing command-line arguments

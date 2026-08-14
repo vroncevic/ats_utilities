@@ -157,13 +157,12 @@ class TestGenerator(unittest.TestCase):
             generator.generate(self.mock_gen_params)
 
     def test_generate_handles_processing_exceptions_gracefully(self) -> None:
-        """Test that exceptions encountered in lower execution layers raise unified validation failures."""
+        """Test that exceptions encountered in lower execution layers return False gracefully."""
         generator = GeneratorManager(self.mock_component_bundle)
         self.mock_scheme_loader.load.return_value = {"python_pkg": {"source_dir": "templates"}}
         self.mock_tar_processor.process.side_effect = RuntimeError("Disk full or archive bad")
 
-        with self.assertRaises(Exception):
-            generator.generate(self.mock_gen_params)
+        self.assertFalse(generator.generate(self.mock_gen_params))
 
     def test_is_initialized_propagation(self) -> None:
         """Test that initialization checks accurately propagate sub-component readiness flags."""

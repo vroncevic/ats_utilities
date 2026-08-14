@@ -48,9 +48,9 @@ class CenterDataTest(unittest.TestCase):
             additional_shifter=2
         )
         with self.assertRaises(FrozenInstanceError):
-            data.columns = 100  # type: ignore
+            data.columns = 100
         with self.assertRaises(FrozenInstanceError):
-            data.additional_shifter = 5  # type: ignore
+            data.additional_shifter = 5
 
     def test_to_dict(self) -> None:
         """Tests CenterData to_dict method."""
@@ -72,13 +72,22 @@ class CenterDataTest(unittest.TestCase):
         )
         # Should not raise any exception
         CenterDataValidator.validate(data)
+        self.assertTrue(CenterDataValidator.is_valid(data))
+
+    def test_is_valid_failure(self) -> None:
+        """Tests CenterDataValidator.is_valid with invalid input data."""
+        self.assertFalse(CenterDataValidator.is_valid(None))
+        self.assertFalse(CenterDataValidator.is_valid("invalid"))
+        self.assertFalse(CenterDataValidator.is_valid(
+            CenterData(columns=None, additional_shifter=2)
+        ))
 
     def test_validation_invalid_none(self) -> None:
         """Tests CenterDataValidator with None values."""
         with self.assertRaises(ATSValueError):
             CenterDataValidator.validate(
                 CenterData(
-                    columns=None,  # type: ignore
+                    columns=None,
                     additional_shifter=2
                 )
             )
@@ -86,7 +95,7 @@ class CenterDataTest(unittest.TestCase):
             CenterDataValidator.validate(
                 CenterData(
                     columns=80,
-                    additional_shifter=None  # type: ignore
+                    additional_shifter=None
                 )
             )
 
@@ -95,7 +104,7 @@ class CenterDataTest(unittest.TestCase):
         with self.assertRaises(ATSTypeError):
             CenterDataValidator.validate(
                 CenterData(
-                    columns="80",  # type: ignore
+                    columns="80",
                     additional_shifter=2
                 )
             )
@@ -103,7 +112,7 @@ class CenterDataTest(unittest.TestCase):
             CenterDataValidator.validate(
                 CenterData(
                     columns=80,
-                    additional_shifter="2"  # type: ignore
+                    additional_shifter="2"
                 )
             )
 

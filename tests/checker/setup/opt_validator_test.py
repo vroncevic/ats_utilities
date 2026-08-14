@@ -38,6 +38,7 @@ class CheckerOptionsValidatorTest(unittest.TestCase):
     def test_validate_valid_empty(self) -> None:
         options = CheckerBundleOptions()
         CheckerBundleOptionsValidator.validate(options)
+        self.assertTrue(CheckerBundleOptionsValidator.is_valid(options))
 
     def test_validate_valid_full(self) -> None:
         options = CheckerBundleOptions(
@@ -47,14 +48,17 @@ class CheckerOptionsValidatorTest(unittest.TestCase):
             messages_provider={"err": "text"}
         )
         CheckerBundleOptionsValidator.validate(options)
+        self.assertTrue(CheckerBundleOptionsValidator.is_valid(options))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             CheckerBundleOptionsValidator.validate(None)  # type: ignore
+        self.assertFalse(CheckerBundleOptionsValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             CheckerBundleOptionsValidator.validate("not_a_mapping")  # type: ignore
+        self.assertFalse(CheckerBundleOptionsValidator.is_valid("not_a_mapping"))
 
     def test_validate_invalid_option_types(self) -> None:
         with self.assertRaises(ATSTypeError):
@@ -62,6 +66,7 @@ class CheckerOptionsValidatorTest(unittest.TestCase):
 
         with self.assertRaises(ATSTypeError):
             CheckerBundleOptionsValidator.validate(CheckerBundleOptions(stack_index_caller="invalid"))  # type: ignore
+        self.assertFalse(CheckerBundleOptionsValidator.is_valid(CheckerBundleOptions(stack_index_caller="invalid")))
 
 
 if __name__ == "__main__":

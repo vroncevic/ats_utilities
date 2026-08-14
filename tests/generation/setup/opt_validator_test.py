@@ -49,19 +49,23 @@ class GeneratorOptionsValidatorTest(unittest.TestCase):
     def test_validate_valid(self) -> None:
         options = GeneratorBundleOptions(context_bundle=self.mock_context)
         GeneratorBundleOptionsValidator.validate(options)
+        self.assertTrue(GeneratorBundleOptionsValidator.is_valid(options))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             GeneratorBundleOptionsValidator.validate(None)  # type: ignore
+        self.assertFalse(GeneratorBundleOptionsValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             GeneratorBundleOptionsValidator.validate("invalid")  # type: ignore
+        self.assertFalse(GeneratorBundleOptionsValidator.is_valid("invalid"))
 
     def test_validate_invalid_option_types(self) -> None:
         options = GeneratorBundleOptions(context_bundle="invalid")  # type: ignore
         with self.assertRaises(ATSTypeError):
             GeneratorBundleOptionsValidator.validate(options)
+        self.assertFalse(GeneratorBundleOptionsValidator.is_valid(options))
 
     @patch("ats_utilities.generation.setup.opt_validator.GeneratorBundleKeys.get_option_to_type")
     def test_validate_additional_options(self, mock_get_opt_to_type: MagicMock) -> None:
@@ -86,6 +90,7 @@ class GeneratorOptionsValidatorTest(unittest.TestCase):
         options_bad["dummy_opt"] = 123  # type: ignore
         with self.assertRaises(ATSTypeError):
             GeneratorBundleOptionsValidator.validate(options_bad)
+        self.assertFalse(GeneratorBundleOptionsValidator.is_valid(options_bad))
 
 
 if __name__ == "__main__":

@@ -53,14 +53,17 @@ class FileDataValidatorTest(unittest.TestCase):
             context_bundle=self.mock_context
         )
         FileDataValidator.validate(data)
+        self.assertTrue(FileDataValidator.is_valid(data))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             FileDataValidator.validate(None)  # type: ignore
+        self.assertFalse(FileDataValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             FileDataValidator.validate("invalid")  # type: ignore
+        self.assertFalse(FileDataValidator.is_valid("invalid"))
 
     def test_validate_missing_attributes(self) -> None:
         with self.assertRaises(ATSValueError):
@@ -86,6 +89,7 @@ class FileDataValidatorTest(unittest.TestCase):
                 context_bundle=None  # type: ignore
             )
             FileDataValidator.validate(data)
+        self.assertFalse(FileDataValidator.is_valid(data))
 
     def test_validate_invalid_attribute_types(self) -> None:
         with self.assertRaises(ATSTypeError):
@@ -111,6 +115,7 @@ class FileDataValidatorTest(unittest.TestCase):
                 context_bundle="invalid"  # type: ignore
             )
             FileDataValidator.validate(data)
+        self.assertFalse(FileDataValidator.is_valid(data))
 
     def test_validate_empty_attributes(self) -> None:
         with self.assertRaises(ATSValueError):
@@ -128,6 +133,7 @@ class FileDataValidatorTest(unittest.TestCase):
                 context_bundle=self.mock_context
             )
             FileDataValidator.validate(data)
+        self.assertFalse(FileDataValidator.is_valid(data))
 
 
 if __name__ == "__main__":

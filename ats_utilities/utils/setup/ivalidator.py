@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -44,6 +44,7 @@ class IValidator[BundleType](Protocol):
 
             :methods:
                 | validate - Validates the a bundle.
+                | is_valid - Checks if the bundle is valid.
     '''
 
     @classmethod
@@ -53,4 +54,12 @@ class IValidator[BundleType](Protocol):
 
             :param bundle: The bundle to be validated.
         '''
-        ...
+
+    @classmethod
+    def is_valid(cls, bundle: BundleType) -> bool:
+        '''
+            Checks if the bundle is valid.
+
+            :param bundle: The bundle to be checked.
+            :return: True if valid, False otherwise.
+        '''

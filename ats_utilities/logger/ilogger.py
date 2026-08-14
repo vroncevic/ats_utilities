@@ -60,7 +60,7 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
 
             :return: The logger configuration bundle.
         '''
-        ...
+
 
     def is_initialized(self) -> bool:
         '''
@@ -68,7 +68,7 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
@@ -77,7 +77,7 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
             :param bundle: The logger configuration bundle.
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def set_level(self, level: LogLevelType) -> None:
         '''
@@ -85,7 +85,7 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
 
             :param level: The log level.
         '''
-        ...
+
 
     def set_log_file(self, log_file: LogFileType) -> bool:
         '''
@@ -94,7 +94,7 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
             :param log_file: The log file.
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def set_stdout(self) -> bool:
         '''
@@ -102,13 +102,13 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def stop_buffering(self) -> None:
         '''
             Stops log buffering.
         '''
-        ...
+
 
     def write_log(self, level: LogLevelType, message: MesssageType) -> None:
         '''
@@ -117,7 +117,7 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
             :param level: The log message level.
             :param message: The message to be logged.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -125,4 +125,3 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
 
             :return: The logger as a string representation.
         '''
-        ...

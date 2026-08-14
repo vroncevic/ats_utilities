@@ -29,7 +29,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -61,7 +61,7 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
             :param args: The arguments in string format.
             :param kwargs: Arguments in object form
         '''
-        ...
+
 
     def add_version(self, version: str | None) -> None:
         '''
@@ -69,7 +69,7 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
 
             :param version: The ATS version in string format | None.
         '''
-        ...
+
 
     def parse(self, arguments: ArgsType, known_only: bool = False) -> NamespaceType:
         '''
@@ -79,7 +79,7 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
             :param known_only: The parse only known arguments.
             :return: The option namespace object.
         '''
-        ...
+
 
     def register_commands(self, commands: Sequence[CommandType]) -> None:
         '''
@@ -87,7 +87,7 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
 
             :param commands: The sequence of commands to register.
         '''
-        ...
+
 
     def parse_command(self, arguments: ArgsType = ...) -> ParsedCommandType:
         '''
@@ -96,7 +96,7 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
             :param arguments: The sequence of arguments.
             :return: The parsed command result.
         '''
-        ...
+
 
     def is_initialized(self) -> bool:
         '''
@@ -104,7 +104,7 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -112,4 +112,3 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
 
             :return: The ATS parser strategy as a string representation.
         '''
-        ...

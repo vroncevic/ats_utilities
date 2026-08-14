@@ -182,13 +182,13 @@ def update_readme(coverage: dict[str, object], readme_path: str = 'README.md') -
     cover: str = 'percent_covered_display'
 
     for line in lines:
-        if '### Code coverage' in line:
+        if '###' in line and 'Code coverage' in line:
             inside_coverage = True
             new_lines.append(line)
             continue
 
         if inside_coverage:
-            if '### Docs' in line:
+            if '###' in line and 'Docs' in line:
                 inside_coverage = False
                 inside_table = False
                 new_lines.append(line)
@@ -346,12 +346,12 @@ def update_structure(pro_name: str, section: str, file_path: str = 'README.md') 
 
     for line in lines:
         if is_rst:
-            if line == rst_heading:
+            if section in line:
                 inside_tool_structure = True
                 new_lines.append(line)
                 continue
         else:
-            if markdown_heading in line:
+            if '###' in line and section in line:
                 inside_tool_structure = True
                 new_lines.append(line)
                 continue
@@ -374,7 +374,7 @@ def update_structure(pro_name: str, section: str, file_path: str = 'README.md') 
                     new_lines.append(line)
                     continue
             else:
-                if '### Code coverage' in line:
+                if '###' in line and 'Code coverage' in line:
                     inside_tool_structure = False
                     replace_mode = False
                     new_lines.append(line)
@@ -457,7 +457,8 @@ def update_index_coverage(coverage: dict[str, object], csv_path: str = 'docs/sou
 
     try:
         with open(csv_path, 'w', encoding='utf-8') as csv_file:
-            csv_file.write("\n".join(csv_lines) + "\n")
+            csv_file.write('\n'.join(csv_lines) + '\n')
+
     except OSError as exc:
         stderr.write(f'{exc}\n')
 

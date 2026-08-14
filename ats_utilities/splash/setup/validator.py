@@ -20,6 +20,7 @@ Info
 '''
 
 from __future__ import annotations
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.context.validator import ContextBundleValidator
@@ -36,7 +37,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -50,6 +51,7 @@ class SplashBundleValidator:
 
             :methods:
                 | validate - Validates the splash bundle.
+                | is_valid - Checks if the splash bundle is valid.
     '''
 
     @classmethod
@@ -97,3 +99,17 @@ class SplashBundleValidator:
 
         if bundle.splash_property.is_settings_enabled():
             check_file_exists(bundle.splash_property.get_logo(), ctx, msg_logo_path)
+
+    @classmethod
+    def is_valid(cls, bundle: SplashBundle) -> bool:
+        '''
+            Checks if the splash bundle is valid.
+
+            :param bundle: The splash bundle to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(bundle)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

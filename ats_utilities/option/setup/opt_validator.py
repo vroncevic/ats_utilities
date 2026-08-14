@@ -20,12 +20,12 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.option.setup.options import OptionBundleOptions
 from ats_utilities.option.setup.keys import OptionBundleKeys
-from ats_utilities.context.validator import ContextBundleValidator 
+from ats_utilities.context.validator import ContextBundleValidator
 from ats_utilities.validation.check_type import istype
 from ats_utilities.validation.check_value import not_none, not_satisfied
 
@@ -33,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -47,6 +47,7 @@ class OptionBundleOptionsValidator:
 
             :methods:
                 | validate - Validates the option bundle options.
+                | is_valid - Checks if the option bundle options is valid.
     '''
 
     @classmethod
@@ -83,3 +84,17 @@ class OptionBundleOptionsValidator:
 
             if attr_name == OptionBundleKeys.OPTION_CONTEXT_BUNDLE:
                 ContextBundleValidator.validate(attribute)
+
+    @classmethod
+    def is_valid(cls, options: OptionBundleOptions) -> bool:
+        '''
+            Checks if the option bundle options is valid.
+
+            :param options: The option bundle options to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(options)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

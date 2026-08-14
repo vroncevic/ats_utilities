@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -58,7 +58,7 @@ class IGeneratorManager[ConfigType, GeneratorTemplatesType, GeneratorDataType, C
 
             :return: The generator configuration bundle.
         '''
-        ...
+
 
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
@@ -67,7 +67,7 @@ class IGeneratorManager[ConfigType, GeneratorTemplatesType, GeneratorDataType, C
             :param bundle: The generator configuration bundle.
             :return: True if generator configuration bundle is updated successfully.
         '''
-        ...
+
 
     def get_context(self) -> ContextEnvironment:
         '''
@@ -75,7 +75,7 @@ class IGeneratorManager[ConfigType, GeneratorTemplatesType, GeneratorDataType, C
 
             :return: The context.
         '''
-        ...
+
 
     def prepare_template_values(self, template_values: GeneratorTemplatesType) -> GeneratorTemplatesType:
         '''
@@ -84,7 +84,7 @@ class IGeneratorManager[ConfigType, GeneratorTemplatesType, GeneratorDataType, C
             :param template_values: The input replacement values.
             :return: The updated template values dictionary.
         '''
-        ...
+
 
     def generate(self, data: GeneratorDataType) -> bool:
         '''
@@ -93,7 +93,7 @@ class IGeneratorManager[ConfigType, GeneratorTemplatesType, GeneratorDataType, C
             :param data: The GeneratorManager data containing template generation parameters.
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def is_initialized(self) -> bool:
         '''
@@ -101,7 +101,7 @@ class IGeneratorManager[ConfigType, GeneratorTemplatesType, GeneratorDataType, C
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -109,4 +109,3 @@ class IGeneratorManager[ConfigType, GeneratorTemplatesType, GeneratorDataType, C
 
             :return: The GeneratorManager manager as a string representation.
         '''
-        ...

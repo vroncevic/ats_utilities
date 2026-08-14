@@ -53,14 +53,17 @@ class ConfigIOOptionsValidatorTest(unittest.TestCase):
             context_bundle=self.mock_context
         )
         ConfigIOBundleOptionsValidator.validate(options)
+        self.assertTrue(ConfigIOBundleOptionsValidator.is_valid(options))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             ConfigIOBundleOptionsValidator.validate(None)  # type: ignore
+        self.assertFalse(ConfigIOBundleOptionsValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             ConfigIOBundleOptionsValidator.validate("not_a_mapping")  # type: ignore
+        self.assertFalse(ConfigIOBundleOptionsValidator.is_valid("not_a_mapping"))
 
     def test_validate_invalid_option_types(self) -> None:
         options = ConfigIOBundleOptions(
@@ -70,6 +73,7 @@ class ConfigIOOptionsValidatorTest(unittest.TestCase):
         )
         with self.assertRaises(ATSTypeError):
             ConfigIOBundleOptionsValidator.validate(options)
+        self.assertFalse(ConfigIOBundleOptionsValidator.is_valid(options))
 
     def test_validate_none_fields(self) -> None:
         options = ConfigIOBundleOptions(
@@ -78,6 +82,7 @@ class ConfigIOOptionsValidatorTest(unittest.TestCase):
             context_bundle=self.mock_context
         )
         ConfigIOBundleOptionsValidator.validate(options)
+        self.assertTrue(ConfigIOBundleOptionsValidator.is_valid(options))
 
 
 if __name__ == "__main__":

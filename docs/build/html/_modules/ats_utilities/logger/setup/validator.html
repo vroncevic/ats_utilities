@@ -58,6 +58,7 @@
 <span class="sd">&#39;&#39;&#39;</span>
 
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span> <span class="nn">ats_utilities.exceptions</span> <span class="kn">import</span> <span class="n">ATSValueError</span><span class="p">,</span> <span class="n">ATSTypeError</span>
 
 <span class="kn">from</span> <span class="nn">ats_utilities.logger.setup.bundle</span> <span class="kn">import</span> <span class="n">LoggerBundle</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.logger.underlying.iunderlying</span> <span class="kn">import</span> <span class="n">IUnderlyingLogger</span>
@@ -72,7 +73,7 @@
 <span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.6&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -88,6 +89,7 @@
 
 <span class="sd">            :methods:</span>
 <span class="sd">                | validate - Validates the logger bundle.</span>
+<span class="sd">                | is_valid - Checks if the logger bundle is valid.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
 
 <div class="viewcode-block" id="LoggerBundleValidator.validate">
@@ -135,6 +137,23 @@
         <span class="n">istype</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">buffer</span><span class="p">,</span> <span class="n">ILogBuffer</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_buffer_istype</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">handler_manager</span><span class="p">,</span> <span class="n">ILogHandlerManager</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_handler_manager_istype</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">bundle</span><span class="o">.</span><span class="n">message_processor</span><span class="p">,</span> <span class="n">IMessageProcessor</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_message_processor_istype</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="LoggerBundleValidator.is_valid">
+<a class="viewcode-back" href="../../../../ats_utilities.logger.setup.validator.html#ats_utilities.logger.setup.validator.LoggerBundleValidator.is_valid">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span> <span class="nf">is_valid</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">bundle</span><span class="p">:</span> <span class="n">LoggerBundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">            Checks if the logger bundle is valid.</span>
+
+<span class="sd">            :param bundle: The logger bundle to be checked.</span>
+<span class="sd">            :return: True if valid, False otherwise.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">bundle</span><span class="p">)</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">except</span> <span class="p">(</span><span class="n">ATSValueError</span><span class="p">,</span> <span class="n">ATSTypeError</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
 </div>
 
 </pre></div>

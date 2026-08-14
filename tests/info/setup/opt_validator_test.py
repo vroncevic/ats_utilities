@@ -39,7 +39,7 @@ class TestInfoOptionsValidator(unittest.TestCase):
         self.mock_context_bundle = MagicMock(spec=ContextBundle)
         self.valid_info = {
             InfoBundleKeys.ATS_NAME: "ats_utilities",
-            InfoBundleKeys.ATS_VERSION: "3.4.6",
+            InfoBundleKeys.ATS_VERSION: "3.4.7",
             InfoBundleKeys.ATS_BUILD_DATE: "2026-08-01",
             InfoBundleKeys.ATS_LICENCE: "GPL-3.0",
             InfoBundleKeys.ATS_INFO_OK: "OK"
@@ -56,11 +56,13 @@ class TestInfoOptionsValidator(unittest.TestCase):
             InfoBundleOptionsValidator.validate(self.valid_options)
         except (ATSValueError, ATSTypeError) as e:
             self.fail(f"validate raised unexpected error: {e}")
+        self.assertTrue(InfoBundleOptionsValidator.is_valid(self.valid_options))
 
     def test_missing_options_raises_value_error(self) -> None:
         """Test that validation fails with ATSValueError when options dict is None."""
         with self.assertRaises(ATSValueError):
             InfoBundleOptionsValidator.validate(None)  # type: ignore
+        self.assertFalse(InfoBundleOptionsValidator.is_valid(None))
 
     def test_invalid_type_raises_type_error(self) -> None:
         """Test that validation fails with ATSTypeError when options have incorrect types."""
@@ -75,6 +77,7 @@ class TestInfoOptionsValidator(unittest.TestCase):
         invalid_opts2['context_bundle'] = "not_a_context_bundle"  # type: ignore
         with self.assertRaises(ATSTypeError):
             InfoBundleOptionsValidator.validate(invalid_opts2)
+        self.assertFalse(InfoBundleOptionsValidator.is_valid(invalid_opts2))
 
     def test_info_structure_missing_required_keys_raises_value_error(self) -> None:
         """Test that validation fails when info dictionary is missing required keys."""
@@ -87,6 +90,7 @@ class TestInfoOptionsValidator(unittest.TestCase):
         )
         with self.assertRaises(ATSValueError):
             InfoBundleOptionsValidator.validate(invalid_opts)
+        self.assertFalse(InfoBundleOptionsValidator.is_valid(invalid_opts))
 
     def test_info_structure_contains_invalid_keys_raises_value_error(self) -> None:
         """Test that validation fails when info dictionary contains invalid keys."""
@@ -99,6 +103,7 @@ class TestInfoOptionsValidator(unittest.TestCase):
         )
         with self.assertRaises(ATSValueError):
             InfoBundleOptionsValidator.validate(invalid_opts)
+        self.assertFalse(InfoBundleOptionsValidator.is_valid(invalid_opts))
 
 
 if __name__ == '__main__':

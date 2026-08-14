@@ -37,19 +37,23 @@ class LoggerOptionsValidatorTest(unittest.TestCase):
     def test_validate_valid(self) -> None:
         options = LoggerBundleOptions(log_file="test.log", log_level=10)
         LoggerBundleOptionsValidator.validate(options)
+        self.assertTrue(LoggerBundleOptionsValidator.is_valid(options))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             LoggerBundleOptionsValidator.validate(None)  # type: ignore
+        self.assertFalse(LoggerBundleOptionsValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             LoggerBundleOptionsValidator.validate("invalid")  # type: ignore
+        self.assertFalse(LoggerBundleOptionsValidator.is_valid("invalid"))
 
     def test_validate_invalid_option_types(self) -> None:
         options = LoggerBundleOptions(log_file=123)  # type: ignore
         with self.assertRaises(ATSTypeError):
             LoggerBundleOptionsValidator.validate(options)
+        self.assertFalse(LoggerBundleOptionsValidator.is_valid(options))
 
 
 if __name__ == "__main__":

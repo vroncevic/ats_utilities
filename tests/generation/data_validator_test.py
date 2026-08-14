@@ -53,6 +53,7 @@ class GeneratorDataValidatorTest(unittest.TestCase):
             "generator_data_validator::validate(...)",
             "the archive file does not exist"
         )
+        self.assertTrue(GeneratorDataValidator.is_valid(data))
 
     @patch("ats_utilities.generation.data_validator.check_file_exists")
     def test_validate_valid_str_scheme(self, mock_check_exists: MagicMock) -> None:
@@ -61,14 +62,17 @@ class GeneratorDataValidatorTest(unittest.TestCase):
         data = GeneratorData(**params)
         GeneratorDataValidator.validate(data)
         self.assertEqual(mock_check_exists.call_count, 2)
+        self.assertTrue(GeneratorDataValidator.is_valid(data))
 
     def test_validate_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             GeneratorDataValidator.validate(None)
+        self.assertFalse(GeneratorDataValidator.is_valid(None))
 
     def test_validate_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             GeneratorDataValidator.validate("not_generator_data")
+        self.assertFalse(GeneratorDataValidator.is_valid("not_generator_data"))
 
     @patch("ats_utilities.generation.data_validator.check_file_exists")
     def test_validate_missing_attributes(self, mock_check_exists: MagicMock) -> None:
@@ -80,6 +84,7 @@ class GeneratorDataValidatorTest(unittest.TestCase):
                 data = GeneratorData(**invalid_params)
                 with self.assertRaises(ATSValueError):
                     GeneratorDataValidator.validate(data)
+        self.assertFalse(GeneratorDataValidator.is_valid(data))
 
     @patch("ats_utilities.generation.data_validator.check_file_exists")
     def test_validate_invalid_types(self, mock_check_exists: MagicMock) -> None:
@@ -97,6 +102,7 @@ class GeneratorDataValidatorTest(unittest.TestCase):
                 data = GeneratorData(**invalid_params)
                 with self.assertRaises(ATSTypeError):
                     GeneratorDataValidator.validate(data)
+        self.assertFalse(GeneratorDataValidator.is_valid(data))
 
 
 if __name__ == "__main__":

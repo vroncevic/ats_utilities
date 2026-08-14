@@ -63,5 +63,15 @@ class GeneratorFactoryTest(unittest.TestCase):
         self.assertIs(bundle.context_bundle, mock_context)
 
 
+    def test_get_version(self, *args: object) -> None:
+        '''
+            Tests get_version method.
+
+            :exceptions: None.
+        '''
+        version = GeneratorBundleFactory.get_version()
+        self.assertIsInstance(version, str)
+
+
 if __name__ == "__main__":
     unittest.main()

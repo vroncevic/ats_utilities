@@ -20,8 +20,8 @@ Info
 '''
 
 from __future__ import annotations
-
 from collections.abc import Mapping
+from ats_utilities.exceptions import ATSValueError, ATSTypeError
 
 from ats_utilities.base.setup.dependencies import BaseBundleDependencies
 from ats_utilities.base.setup.keys import BaseBundleKeys
@@ -33,7 +33,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -47,6 +47,7 @@ class BaseBundleDependenciesValidator:
 
             :methods:
                 | validate - Validates the base bundle dependencies.
+                | is_valid - Checks if the base bundle dependencies is valid.
     '''
 
     @classmethod
@@ -81,3 +82,17 @@ class BaseBundleDependenciesValidator:
 
             if attr_name == BaseBundleKeys.DEPENDENCY_CONTEXT_BUNDLE:
                 ContextBundleValidator.validate(attribute)
+
+    @classmethod
+    def is_valid(cls, dependencies: BaseBundleDependencies) -> bool:
+        '''
+            Checks if the base bundle dependencies is valid.
+
+            :param dependencies: The base bundle dependencies to be checked.
+            :return: True if valid, False otherwise.
+        '''
+        try:
+            cls.validate(dependencies)
+            return True
+        except (ATSValueError, ATSTypeError):
+            return False

@@ -86,8 +86,8 @@ class TestIParserStrategy(unittest.TestCase):
 
     def test_add_version(self) -> None:
         '''Tests the add_version method for setting version information.'''
-        self.strategy.add_version("3.4.6")
-        self.assertEqual(self.strategy.version, "3.4.6")
+        self.strategy.add_version("3.4.7")
+        self.assertEqual(self.strategy.version, "3.4.7")
 
         self.strategy.add_version(None)
         self.assertIsNone(self.strategy.version)

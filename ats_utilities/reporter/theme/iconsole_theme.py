@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -54,7 +54,7 @@ class IConsoleTheme(Protocol):
             :param color_type: The type of the console message (e.g. error, success).
             :return: The color code.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -62,4 +62,3 @@ class IConsoleTheme(Protocol):
 
             :return: The console theme as a string representation.
         '''
-        ...

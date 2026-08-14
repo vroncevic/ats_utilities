@@ -28,7 +28,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -55,7 +55,7 @@ class IProConfig[ConfigType](Protocol):
 
             :return: The formatted project configuration.
         '''
-        ...
+
 
     @config.setter
     def config(self, pro_config: ConfigType) -> None:
@@ -64,7 +64,7 @@ class IProConfig[ConfigType](Protocol):
 
             :param pro_config: The project configuration.
         '''
-        ...
+
 
     def not_none(self) -> bool:
         '''
@@ -72,7 +72,7 @@ class IProConfig[ConfigType](Protocol):
 
             :return: True if successful, otherwise False.
         '''
-        ...
+
 
     def __str__(self) -> str:
         '''
@@ -80,4 +80,3 @@ class IProConfig[ConfigType](Protocol):
 
             :return: The ATS project configuration as a string representation.
         '''
-        ...

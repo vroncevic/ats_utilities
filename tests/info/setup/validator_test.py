@@ -68,6 +68,7 @@ class ValidatorTest(unittest.TestCase):
         mock_ctx_val.validate.side_effect = None
         # Should not raise any exception
         InfoBundleValidator.validate(bundle)
+        self.assertTrue(InfoBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_none(self, mock_ctx_val: MagicMock) -> None:
         for key in self._get_mocks().keys():
@@ -85,6 +86,7 @@ class ValidatorTest(unittest.TestCase):
                 
                 with self.assertRaises(ATSValueError):
                     InfoBundleValidator.validate(bundle)
+        self.assertFalse(InfoBundleValidator.is_valid(bundle))
 
     def test_validate_invalid_type(self, mock_ctx_val: MagicMock) -> None:
         for key in self._get_mocks().keys():
@@ -102,6 +104,7 @@ class ValidatorTest(unittest.TestCase):
 
                 with self.assertRaises(ATSTypeError):
                     InfoBundleValidator.validate(bundle)
+        self.assertFalse(InfoBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":

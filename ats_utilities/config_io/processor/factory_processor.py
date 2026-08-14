@@ -41,7 +41,7 @@ __author__ = 'Vladimir Roncevic'
 __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.6'
+__version__ = '3.4.7'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -98,14 +98,14 @@ class ConfigProcessorFactory:
             formatted_ext = f'.{formatted_ext}'
 
         not_satisfied(
-            formatted_ext not in cls._PROCESSOR_MAP.keys(), ctx, msg_ext_unsupported
+            formatted_ext not in cls._PROCESSOR_MAP, ctx, msg_ext_unsupported
         )
 
         return cls._PROCESSOR_MAP[formatted_ext]
 
     @classmethod
     def create_from_extension(
-        cls, 
+        cls,
         extension: str | None = None,
         scheme: Mapping[str, str] | None = None,
         processor: IConfigProcessor | None = None
@@ -150,7 +150,7 @@ class ConfigProcessorFactory:
         validate_component(
             instance=resolved_processor,
             expected_class=IConfigProcessor,
-            exc_context=ctx, 
+            exc_context=ctx,
             exc_message=msg_processor_istype
         )
 
@@ -158,7 +158,7 @@ class ConfigProcessorFactory:
 
     @classmethod
     def create_from_file_path(
-        cls, 
+        cls,
         file_path: str | None = None,
         scheme: Mapping[str, str] | None = None,
         processor: IConfigProcessor | None = None

@@ -53,14 +53,17 @@ class ValidatorTest(unittest.TestCase):
     def test_validation_valid(self) -> None:
         bundle = LoggerBundle(**self._get_bundle_args())
         LoggerBundleValidator.validate(bundle)
+        self.assertTrue(LoggerBundleValidator.is_valid(bundle))
 
     def test_validation_invalid_none(self) -> None:
         with self.assertRaises(ATSValueError):
             LoggerBundleValidator.validate(None)  # type: ignore
+        self.assertFalse(LoggerBundleValidator.is_valid(None))
 
     def test_validation_invalid_type(self) -> None:
         with self.assertRaises(ATSTypeError):
             LoggerBundleValidator.validate("invalid")  # type: ignore
+        self.assertFalse(LoggerBundleValidator.is_valid("invalid"))
 
     def test_validation_missing_attributes(self) -> None:
         fields = ["logger", "has_file_handler", "formatter", "buffer", "handler_manager", "message_processor"]
@@ -71,6 +74,7 @@ class ValidatorTest(unittest.TestCase):
                 bundle = LoggerBundle(**invalid_params)
                 with self.assertRaises(ATSValueError):
                     LoggerBundleValidator.validate(bundle)
+        self.assertFalse(LoggerBundleValidator.is_valid(bundle))
 
     def test_validation_invalid_types(self) -> None:
         type_mismatches = {
@@ -88,6 +92,7 @@ class ValidatorTest(unittest.TestCase):
                 bundle = LoggerBundle(**invalid_params)
                 with self.assertRaises(ATSTypeError):
                     LoggerBundleValidator.validate(bundle)
+        self.assertFalse(LoggerBundleValidator.is_valid(bundle))
 
 
 if __name__ == "__main__":
