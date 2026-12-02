@@ -21,7 +21,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Framework structure](#-framework-structure)
@@ -43,10 +42,9 @@ Used next development environment
 [![ats_utilities_python3_build](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_python3_build.yml/badge.svg)](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_python3_build.yml)
 [![ats_utilities_interface_checker](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_interface_checker.yml/badge.svg)](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_interface_checker.yml) [![ats_utilities_isp_checker](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_isp_checker.yml/badge.svg)](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_isp_checker.yml) [![ats_utilities_srp_checker](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_srp_checker.yml/badge.svg)](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_srp_checker.yml) [![ats_utilities_toc](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_toc.yml/badge.svg)](https://github.com/vroncevic/ats_utilities/actions/workflows/ats_utilities_toc.yml)
 
-Currently there are four ways to install framework
+Currently there are three ways to install framework
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -67,38 +65,15 @@ Navigate to **[release page](https://github.com/vroncevic/ats_utilities/releases
 To install **ats-utilities**, run
 
 ```bash
-tar xvzf ats-utilities-x.y.z.tar.gz
-cd ats-utilities-x.y.z
-# python3
-wget https://bootstrap.pypa.io/get-pip.py
-python3 get-pip.py 
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
-pip3 install -r requirements.txt
-python3 -m build --no-isolation --wheel
-pip3 install dist/ats-utilities-x.y.z-py3-none-any.whl
-rm -f get-pip.py
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/ats_utilities/releases)** download and extract release archive.
-
-To install **ats-utilities**, locate and run setup.py with arguments
-
-```bash
-tar xvzf ats-utilities-x.y.z.tar.gz
-cd ats-utilities-x.y.z
+tar xvzf ats_utilities-x.y.z.tar.gz
+cd ats_utilities-x.y.z
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
 python3 get-pip.py
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
+python3 -m build --no-isolation --wheel
+pip3 install dist/ats_utilities-x.y.z-py3-none-any.whl
 rm -f get-pip.py
 ```
 
