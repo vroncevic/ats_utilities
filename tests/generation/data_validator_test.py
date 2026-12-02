@@ -4,7 +4,7 @@
 Module
     data_validator_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -26,7 +26,8 @@ from unittest.mock import MagicMock, patch
 
 from ats_utilities.generation.data import GeneratorData
 from ats_utilities.generation.data_validator import GeneratorDataValidator
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 
 class GeneratorDataValidatorTest(unittest.TestCase):

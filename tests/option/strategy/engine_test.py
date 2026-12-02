@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,8 @@ from collections.abc import Sequence
 from unittest.mock import MagicMock
 
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.option.command.data import OptionData
 from ats_utilities.option.command.ioption_command import IOptionCommand
 from ats_utilities.option.underlying.engine import ParserAdapter
@@ -39,7 +40,7 @@ __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.7'
+__version__: str = '3.4.8'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -105,7 +106,7 @@ class EngineTest(unittest.TestCase):
         )
         strategy = ParserStrategy(bundle)
         self.assertIs(strategy._context, context_bundle)
-        self.assertTrue(strategy.is_initialized())
+        self.assertIs(strategy._parser, parser)
 
     def test_init_invalid(self) -> None:
         '''
@@ -138,26 +139,6 @@ class EngineTest(unittest.TestCase):
         # Test parsing it
         ns = strategy.parse(["-f", "test.txt"])
         self.assertEqual(getattr(ns, "file"), "test.txt")
-
-    def test_add_version(self) -> None:
-        '''
-            Tests add_version delegation.
-
-            :exceptions: None.
-        '''
-        context_bundle = ContextBundleFactory.create_bundle()
-        parser = ParserAdapter(ArgumentParser())
-
-        bundle = StrategyData(
-            context_bundle=context_bundle,
-            parser=parser
-        )
-        strategy = ParserStrategy(bundle)
-        strategy.add_version("1.2.3")
-
-        # When --version is parsed, it prints version and exits
-        with self.assertRaises(SystemExit):
-            strategy.parse(["--version"])
 
     def test_parse(self) -> None:
         '''
@@ -239,21 +220,6 @@ class EngineTest(unittest.TestCase):
             cmd_name, params = strategy.parse_command(None)
             self.assertEqual(cmd_name, "dummy")
             self.assertTrue(params["flag"])
-
-    def test_is_initialized(self) -> None:
-        '''
-            Tests is_initialized method.
-
-            :exceptions: None.
-        '''
-        context_bundle = ContextBundleFactory.create_bundle()
-        parser = ParserAdapter(ArgumentParser())
-        bundle = StrategyData(
-            context_bundle=context_bundle,
-            parser=parser
-        )
-        strategy = ParserStrategy(bundle)
-        self.assertTrue(strategy.is_initialized())
 
     def test_str(self) -> None:
         '''

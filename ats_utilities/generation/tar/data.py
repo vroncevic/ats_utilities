@@ -4,7 +4,7 @@
 Module
     data.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -21,17 +21,16 @@ Info
 
 from __future__ import annotations
 
-from collections.abc import Sequence, Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from tarfile import TarFile, TarInfo
 
 from ats_utilities.utils.reflection import instance_to_dict
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -67,37 +66,6 @@ class TarData:
             Converts the tar process data to a dictionary.
 
             :return: The dictionary representation of the tar process data.
-            :exceptions: None.
-        '''
-        return instance_to_dict(self)
-
-
-@dataclass(slots=True, frozen=True, kw_only=True)
-class TarMemberData:
-    '''
-        Encapsulates single tar archive member data.
-
-        It defines:
-
-            :attributes:
-                | tar - The open tar archive.
-                | member - The member info to process.
-                | dest_full_path - The absolute destination file path.
-                | vals - The computed template values for substitution.
-            :methods:
-                | to_dict - Converts the tar member data to a dictionary.
-    '''
-
-    tar: TarFile
-    member: TarInfo
-    dest_full_path: str
-    vals: Mapping[str, str]
-
-    def to_dict(self) -> dict[str, object]:
-        '''
-            Converts the tar member data to a dictionary.
-
-            :return: The dictionary representation of the tar member data.
             :exceptions: None.
         '''
         return instance_to_dict(self)

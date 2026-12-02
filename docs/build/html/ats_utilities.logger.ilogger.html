@@ -71,7 +71,7 @@ Provides an interface for the logger.</p>
 <dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.logger.ilogger.</span></span><span class="sig-name descname"><span class="pre">ILogger</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Generic</span></code></p>
-<p>Defines the abstract class ILogger with attribute(s) and method(s).
+<p>Defines the abstract class ILogger with method(s).
 Provides an interface for the logger.</p>
 <p>It defines:</p>
 <blockquote>
@@ -79,12 +79,8 @@ Provides an interface for the logger.</p>
 <dt class="field-odd">methods<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
 <div class="line">get_bundle - Gets the current logger configuration bundle.</div>
-<div class="line">is_initialized - Checks if the logger is initialized.</div>
 <div class="line">update_bundle - Updates the logger configuration bundle.</div>
-<div class="line">set_level - Sets the log level.</div>
-<div class="line">set_log_file - Configures the output handler to output to the log file.</div>
-<div class="line">set_stdout - Configures the output handler to output to the standard output.</div>
-<div class="line">stop_buffering - Stops the log buffering.</div>
+<div class="line">configure_output - Configures output handlers, log level, and buffering.</div>
 <div class="line">write_log - Writes the message to the log output.</div>
 <div class="line">__str__ - Returns the logger as a string representation.</div>
 </div>
@@ -107,6 +103,25 @@ Provides an interface for the logger.</p>
 <dd></dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger.configure_output">
+<span class="sig-name descname"><span class="pre">configure_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogFileType</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_stdout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogLevelType</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_buffering</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.configure_output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.configure_output" title="Link to this definition">¶</a></dt>
+<dd><p>Configures output handlers, log level, and buffering state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>log_file</strong> – Optional log file path to attach.</p></li>
+<li><p><strong>use_stdout</strong> – Whether to attach a stdout stream handler.</p></li>
+<li><p><strong>level</strong> – Optional logging level to set.</p></li>
+<li><p><strong>stop_buffering</strong> – Whether to flush and stop early log buffering.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if configuration succeeded, otherwise False.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger.get_bundle">
 <span class="sig-name descname"><span class="pre">get_bundle</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ConfigType</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.get_bundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.get_bundle" title="Link to this definition">¶</a></dt>
 <dd><p>Gets the current logger configuration bundle.</p>
@@ -115,59 +130,6 @@ Provides an interface for the logger.</p>
 <dd class="field-odd"><p>The logger configuration bundle.</p>
 </dd>
 </dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger.is_initialized">
-<span class="sig-name descname"><span class="pre">is_initialized</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.is_initialized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.is_initialized" title="Link to this definition">¶</a></dt>
-<dd><p>Checks if the logger is initialized.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if successful, otherwise False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger.set_level">
-<span class="sig-name descname"><span class="pre">set_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogLevelType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.set_level"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.set_level" title="Link to this definition">¶</a></dt>
-<dd><p>Sets the log level.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>level</strong> – The log level.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger.set_log_file">
-<span class="sig-name descname"><span class="pre">set_log_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogFileType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.set_log_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.set_log_file" title="Link to this definition">¶</a></dt>
-<dd><p>Configures the output handler to output to the log file.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>log_file</strong> – The log file.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if successful, otherwise False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger.set_stdout">
-<span class="sig-name descname"><span class="pre">set_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.set_stdout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.set_stdout" title="Link to this definition">¶</a></dt>
-<dd><p>Configures the output handler to output to the standard output.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if successful, otherwise False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger.stop_buffering">
-<span class="sig-name descname"><span class="pre">stop_buffering</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.stop_buffering"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.stop_buffering" title="Link to this definition">¶</a></dt>
-<dd><p>Stops log buffering.</p>
 </dd></dl>
 
 <dl class="py method">
@@ -186,7 +148,7 @@ Provides an interface for the logger.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.logger.ilogger.ILogger.write_log">
-<span class="sig-name descname"><span class="pre">write_log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogLevelType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">MesssageType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.write_log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.write_log" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">write_log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">LogLevelType</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">MessageType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/ilogger.html#ILogger.write_log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.ilogger.ILogger.write_log" title="Link to this definition">¶</a></dt>
 <dd><p>Writes the message to the log output.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -217,12 +179,8 @@ Provides an interface for the logger.</p>
 <li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger._abc_impl"><code class="docutils literal notranslate"><span class="pre">ILogger._abc_impl</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger._is_protocol"><code class="docutils literal notranslate"><span class="pre">ILogger._is_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger._is_runtime_protocol"><code class="docutils literal notranslate"><span class="pre">ILogger._is_runtime_protocol</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.configure_output"><code class="docutils literal notranslate"><span class="pre">ILogger.configure_output()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.get_bundle"><code class="docutils literal notranslate"><span class="pre">ILogger.get_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.is_initialized"><code class="docutils literal notranslate"><span class="pre">ILogger.is_initialized()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.set_level"><code class="docutils literal notranslate"><span class="pre">ILogger.set_level()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.set_log_file"><code class="docutils literal notranslate"><span class="pre">ILogger.set_log_file()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.set_stdout"><code class="docutils literal notranslate"><span class="pre">ILogger.set_stdout()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.stop_buffering"><code class="docutils literal notranslate"><span class="pre">ILogger.stop_buffering()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.update_bundle"><code class="docutils literal notranslate"><span class="pre">ILogger.update_bundle()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.ilogger.ILogger.write_log"><code class="docutils literal notranslate"><span class="pre">ILogger.write_log()</span></code></a></li>
 </ul>

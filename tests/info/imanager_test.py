@@ -2,128 +2,86 @@
 
 '''
 Module
-    test_iinfo_manager.py
+    imanager_test.py
+Copyright
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
+    ats_utilities is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published by the
+    Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+    ats_utilities is distributed in the hope that it will be useful, but
+    WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU General Public License for more details.
+    You should have received a copy of the GNU General Public License along
+    with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Unit tests for IInfoManager protocol interface using unittest.
+    Unit tests for IInfoManager protocol.
 '''
 
 from __future__ import annotations
 
-import unittest
-from typing import Any
+from unittest import TestCase, main
 
+from ats_utilities.context.factory import ContextBundleFactory
+from ats_utilities.info.data import InfoData
+from ats_utilities.info.engine import InfoManager
 from ats_utilities.info.imanager import IInfoManager
+from ats_utilities.info.setup.bundle import InfoBundle
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-class ConcreteInfoManager:
-    '''Mock implementation of IInfoManager protocol for testing purposes.'''
+class IInfoManagerTest(TestCase):
+    '''
+        Defines unit tests for IInfoManager protocol conformance.
 
-    def __init__(self, bundle: Any = None, context: Any = None, info: Any = None) -> None:
-        self._bundle: Any = bundle or {}
-        self._context: Any = context or {}
-        self._info: Any = info or {}
-        self.refreshed: bool = False
+        It defines:
 
-    def get_bundle(self) -> Any:
-        return self._bundle
-
-    def update_bundle(self, bundle: Any) -> bool:
-        if isinstance(bundle, dict):
-            self._bundle = bundle
-            return True
-        return False
-
-    def get_context(self) -> Any:
-        return self._context
-
-    def set_info(self, info: Any) -> None:
-        self._info = info
-
-    def get_info(self) -> Any:
-        return self._info
-
-    def is_initialized(self) -> bool:
-        return bool(self._bundle) and bool(self._context) and bool(self._info)
-
-    def refresh_status(self) -> None:
-        self.refreshed = True
-
-    def __str__(self) -> str:
-        return "ConcreteInfoManager"
-
-
-class IncompleteInfoManager:
-    '''Incomplete class that is missing key protocol methods.'''
-
-    def get_info(self) -> Any:
-        return {}
-
-
-class TestIInfoManager(unittest.TestCase):
-    '''Test suite for IInfoManager protocol using the unittest framework.'''
-
-    def setUp(self) -> None:
-        '''Prepares test environment and instance before each test.'''
-        self.mock_bundle = {"info_file": "config/info.yaml", "format": "yaml"}
-        self.mock_context = {"env": "production"}
-        self.mock_info = {"app_name": "ats_utilities", "version": "3.4.7"}
-
-        self.info_manager = ConcreteInfoManager(
-            bundle=self.mock_bundle,
-            context=self.mock_context,
-            info=self.mock_info
-        )
+            :methods:
+                | test_protocol_conformance - Verifies InfoManager satisfies IInfoManager.
+                | test_protocol_non_conformance - Verifies incomplete objects fail isinstance check.
+    '''
 
     def test_protocol_conformance(self) -> None:
-        '''Tests that the class with all methods passes the runtime_checkable check.'''
-        self.assertTrue(isinstance(self.info_manager, IInfoManager))
+        '''
+            Verifies InfoManager structurally satisfies IInfoManager.
+
+            :exceptions: None.
+        '''
+        bundle = InfoBundle(
+            data=InfoData(
+                name='app',
+                version='1.0',
+                licence='GPL',
+                build_date='2026',
+                repository=None,
+                organization=None,
+                use_github=False,
+                logo=None,
+                log_file=None,
+                info_ok=True
+            ),
+            context_bundle=ContextBundleFactory.create_bundle()
+        )
+        manager = InfoManager(bundle)
+        self.assertIsInstance(manager, IInfoManager)
 
     def test_protocol_non_conformance(self) -> None:
-        '''Tests that the incomplete class fails the isinstance check.'''
-        incomplete = IncompleteInfoManager()
-        self.assertFalse(isinstance(incomplete, IInfoManager))
+        '''
+            Verifies non-conforming objects fail IInfoManager isinstance check.
 
-    def test_get_bundle(self) -> None:
-        '''Tests the get_bundle method.'''
-        self.assertEqual(self.info_manager.get_bundle(), self.mock_bundle)
-
-    def test_update_bundle(self) -> None:
-        '''Tests the update_bundle method with valid and invalid input.'''
-        new_bundle = {"info_file": "config/new_info.yaml", "format": "yaml"}
-        self.assertTrue(self.info_manager.update_bundle(new_bundle))
-        self.assertEqual(self.info_manager.get_bundle(), new_bundle)
-
-        self.assertFalse(self.info_manager.update_bundle("invalid_bundle"))
-
-    def test_get_context(self) -> None:
-        '''Tests the get_context method.'''
-        self.assertEqual(self.info_manager.get_context(), self.mock_context)
-
-    def test_set_and_get_info(self) -> None:
-        '''Tests the set_info and get_info methods for handling the info structure.'''
-        self.assertEqual(self.info_manager.get_info(), self.mock_info)
-
-        updated_info = {"app_name": "ats_utilities", "version": "3.5.0"}
-        self.info_manager.set_info(updated_info)
-        self.assertEqual(self.info_manager.get_info(), updated_info)
-
-    def test_is_initialized(self) -> None:
-        '''Tests the is_initialized method.'''
-        self.assertTrue(self.info_manager.is_initialized())
-
-        uninit_manager = ConcreteInfoManager()
-        self.assertFalse(uninit_manager.is_initialized())
-
-    def test_refresh_status(self) -> None:
-        '''Tests the refresh_status method.'''
-        self.assertFalse(self.info_manager.refreshed)
-        self.info_manager.refresh_status()
-        self.assertTrue(self.info_manager.refreshed)
-
-    def test_string_representation(self) -> None:
-        '''Tests the __str__ method.'''
-        self.assertEqual(str(self.info_manager), "ConcreteInfoManager")
+            :exceptions: None.
+        '''
+        self.assertNotIsInstance(object(), IInfoManager)
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()

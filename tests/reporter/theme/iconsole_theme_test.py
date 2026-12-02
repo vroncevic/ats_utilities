@@ -28,6 +28,10 @@ class ConcreteConsoleTheme:
     def get_color(self, color_type: str) -> str:
         return self._colors.get(color_type.lower(), self._colors["reset"])
 
+    def format_message(self, message: list[object], color_type: str) -> str:
+        text = " ".join(str(item) for item in message)
+        return f"{self.get_color(color_type)}{text}{self._colors['reset']}" if text else ""
+
     def __str__(self) -> str:
         return "ConcreteConsoleTheme"
 

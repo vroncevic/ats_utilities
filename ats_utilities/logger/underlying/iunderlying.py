@@ -24,9 +24,18 @@ from __future__ import annotations
 
 from typing import Protocol, runtime_checkable
 
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
+
 
 @runtime_checkable
-class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
+class IUnderlyingLogger[MessageType, LogLevelType](Protocol):
     '''
         Defines the abstract class IUnderlyingLogger with method(s).
         Provides an interface for the underlying logger.
@@ -37,15 +46,13 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
                 | log - Logs a message with a specific level.
                 | set_level - Sets the logging level.
                 | has_handlers - Checks if the logger has any handlers.
-                | add_file_handler - Adds a file handler for logging.
-                | add_stdout_handler - Adds a stdout handler for logging.
                 | __str__ - Returns the logger adapter as a string representation.
     '''
 
     def log(self, level: LogLevelType, message: MessageType) -> None:
         '''
             Logs a message with a specific level.
-        
+
             :param level: The logging level.
             :param message: The message to log.
         '''
@@ -54,7 +61,7 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
     def set_level(self, level: LogLevelType) -> None:
         '''
             Sets the logging level.
-            
+
             :param level: The logging level.
         '''
 
@@ -62,25 +69,8 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
     def has_handlers(self) -> bool:
         '''
             Checks if the logger has any handlers.
-            
+
             :return: True if the logger has any handlers, otherwise False.
-        '''
-
-
-    def add_file_handler(self, log_file: LogFileType) -> bool:
-        '''
-            Adds a file handler for logging.
-            
-            :param log_file: The log file path.
-            :return: True if successful, otherwise False.
-        '''
-
-
-    def add_stdout_handler(self) -> bool:
-        '''
-            Adds a stdout handler for logging.
-            
-            :return: True if successful, otherwise False.
         '''
 
 
@@ -90,4 +80,3 @@ class IUnderlyingLogger[MessageType, LogFileType, LogLevelType](Protocol):
 
             :return: The logger adapter as a string representation.
         '''
-

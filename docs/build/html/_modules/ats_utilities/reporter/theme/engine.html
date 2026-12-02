@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -60,7 +60,7 @@
 
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">MappingProxyType</span>
 <span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Final</span>
 
@@ -70,10 +70,10 @@
 <span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -94,6 +94,7 @@
 <span class="sd">            :methods:</span>
 <span class="sd">                | __init__ - Initializes the ConsoleTheme.</span>
 <span class="sd">                | get_color - Returns the color code from the palette.</span>
+<span class="sd">                | format_message - Formats a sequence of message items with color and reset codes.</span>
 <span class="sd">                | __str__ - Returns the console theme as a string representation.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
 
@@ -107,24 +108,19 @@
 
     <span class="n">_palette</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">palette</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">palette</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">            Initializes the ConsoleTheme.</span>
 
-<span class="sd">            :param palette: The mapping with color codes or None.</span>
+<span class="sd">            :param palette: The mapping with color codes.</span>
 <span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSTypeError: The palette must be a mapping.</span>
+<span class="sd">                | ATSValueError: The palette must be provided.</span>
+<span class="sd">                | ATSTypeError:  The palette must be a mapping.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">if</span> <span class="n">palette</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;console_theme::init(...)&#39;</span>
-            <span class="n">msg_pallete_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the palette must be a mapping&#39;</span>
-
-            <span class="n">istype</span><span class="p">(</span><span class="n">palette</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_pallete_istype</span><span class="p">)</span>
-
-            <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">palette</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># No dependency injection then use default ones.</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_PALETTE_COLORS</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;console_theme::init(...)&#39;</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">palette</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the palette must be provided&#39;</span><span class="p">)</span>
+        <span class="n">istype</span><span class="p">(</span><span class="n">palette</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the palette must be a mapping&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">palette</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ConsoleTheme.get_color">
 <a class="viewcode-back" href="../../../../ats_utilities.reporter.theme.engine.html#ats_utilities.reporter.theme.engine.ConsoleTheme.get_color">[docs]</a>
@@ -150,6 +146,28 @@
         <span class="n">not_satisfied</span><span class="p">(</span><span class="n">color_type</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_color_type_not_found</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span><span class="p">[</span><span class="n">color_type</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="ConsoleTheme.format_message">
+<a class="viewcode-back" href="../../../../ats_utilities.reporter.theme.engine.html#ats_utilities.reporter.theme.engine.ConsoleTheme.format_message">[docs]</a>
+    <span class="k">def</span> <span class="nf">format_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">object</span><span class="p">],</span> <span class="n">color_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">            Formats a sequence of message items wrapped in color and reset codes.</span>
+
+<span class="sd">            :param message: The sequence of message components.</span>
+<span class="sd">            :param color_type: The palette key for the message color.</span>
+<span class="sd">            :return: The formatted message string, or empty string if message is empty.</span>
+<span class="sd">            :exceptions:</span>
+<span class="sd">                | ATSValueError: The color type must be provided and found in palette.</span>
+<span class="sd">                | ATSTypeError:  The color type must be a string.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="n">message_out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">message</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">message_out</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s1">&#39;&#39;</span>
+
+        <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_color</span><span class="p">(</span><span class="n">color_type</span><span class="p">)</span>
+        <span class="n">reset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_color</span><span class="p">(</span><span class="n">MessageKey</span><span class="o">.</span><span class="n">RESET</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">color</span><span class="si">}{</span><span class="n">message_out</span><span class="si">}{</span><span class="n">reset</span><span class="si">}</span><span class="s1">&#39;</span></div>
 
 
     <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>

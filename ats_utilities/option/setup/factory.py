@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -29,6 +29,7 @@ from ats_utilities.option.setup.options import OptionBundleOptions
 from ats_utilities.option.setup.dependencies import OptionBundleDependencies
 from ats_utilities.option.setup.keys import OptionBundleKeys
 from ats_utilities.info.setup.expose import InfoExpose
+from ats_utilities.info.setup.keys import InfoBundleKeys
 from ats_utilities.option.setup.opt_validator import OptionBundleOptionsValidator
 from ats_utilities.option.setup.registry import OptionBundleRegistry
 from ats_utilities.option.strategy.engine import ParserStrategy
@@ -37,10 +38,10 @@ from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.option.underlying.engine import ParserAdapter
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -79,11 +80,15 @@ class OptionBundleFactory:
 
         parameters: Mapping[str, str] = options.get(OptionBundleKeys.OPTION_PARAMETERS)
         context_bundle: ContextBundle = options.get(OptionBundleKeys.OPTION_CONTEXT_BUNDLE)
+        name: object = InfoExpose.get_required(parameters, InfoBundleKeys.ATS_NAME)
+        version: object = InfoExpose.get_required(parameters, InfoBundleKeys.ATS_VERSION)
+        licence: object = InfoExpose.get_required(parameters, InfoBundleKeys.ATS_LICENCE)
+        build_date: object = InfoExpose.get_required(parameters, InfoBundleKeys.ATS_BUILD_DATE)
         parser: ParserAdapter = ParserAdapter(
             parser=ArgumentParser(
-                prog=f'{InfoExpose.get_name(parameters)} {InfoExpose.get_version(parameters)}',
-                epilog=f'{InfoExpose.get_name(parameters)} copyright (c) {InfoExpose.get_licence(parameters)}',
-                description=f'{InfoExpose.get_name(parameters)} build date {InfoExpose.get_build_date(parameters)}'
+                prog=f'{name} {version}',
+                epilog=f'{name} copyright (c) {licence}',
+                description=f'{name} build date {build_date}'
             )
         )
 

@@ -4,7 +4,7 @@
 Module
     progress_bar_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -60,7 +60,7 @@ class ProgressBarTest(unittest.TestCase):
         self.assertEqual(pb._ratio, 0.5)
         self.assertEqual(pb._level_chars, int(ProgressBar.DEFAULT_BAR_LENGTH * 0.5))
 
-    @patch("sys.stdout")
+    @patch("ats_utilities.splash.progressbar.progress_bar.stdout")
     def test_plot_progress(self, mock_stdout: MagicMock) -> None:
         pb = ProgressBar(end=100, start=0)
         pb.set_level(50)
@@ -75,7 +75,7 @@ class ProgressBarTest(unittest.TestCase):
         self.assertIn("50%", printed_str)
         self.assertIn(ProgressBar.DEFAULT_CHAR_ON, printed_str)
 
-    @patch("sys.stdout")
+    @patch("ats_utilities.splash.progressbar.progress_bar.stdout")
     def test_set_and_plot(self, mock_stdout: MagicMock) -> None:
         pb = ProgressBar(end=100, start=0)
         pb.set_and_plot(50, 80)
@@ -92,12 +92,6 @@ class ProgressBarTest(unittest.TestCase):
         # Plotting a different level should trigger rewrite
         pb.set_and_plot(70, 80)
         self.assertEqual(get_bar_writes(), 2)
-
-    @patch("sys.stdout")
-    def test_del(self, mock_stdout: MagicMock) -> None:
-        pb = ProgressBar(end=100, start=0)
-        del pb
-        mock_stdout.write.assert_called_once_with('\n')
 
     def test_str(self) -> None:
         pb = ProgressBar(end=100, start=0)

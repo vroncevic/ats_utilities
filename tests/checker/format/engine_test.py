@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,7 +24,8 @@ from __future__ import annotations
 import unittest
 
 from ats_utilities.checker.format.engine import FormatValidator
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 
 class FormatValidatorTest(unittest.TestCase):
@@ -34,7 +35,7 @@ class FormatValidatorTest(unittest.TestCase):
     '''
 
     def test_is_valid(self) -> None:
-        validator = FormatValidator()
+        validator = FormatValidator(FormatValidator.EXPECTED_SEPARATOR)
         self.assertTrue(validator.is_valid("str:param"))
         with self.assertRaises(ATSValueError):
             validator.is_valid("invalid_format")
@@ -42,7 +43,7 @@ class FormatValidatorTest(unittest.TestCase):
             validator.is_valid(123)  # type: ignore
 
     def test_split(self) -> None:
-        validator = FormatValidator()
+        validator = FormatValidator(FormatValidator.EXPECTED_SEPARATOR)
         ptype, pname = validator.split("str:param")
         self.assertEqual(ptype, "str")
         self.assertEqual(pname, "param")
@@ -50,7 +51,7 @@ class FormatValidatorTest(unittest.TestCase):
             validator.split(123)  # type: ignore
 
     def test_str(self) -> None:
-        validator = FormatValidator()
+        validator = FormatValidator(FormatValidator.EXPECTED_SEPARATOR)
         self.assertIn("FormatValidator", str(validator))
 
     def test_custom_separator(self) -> None:
@@ -62,7 +63,7 @@ class FormatValidatorTest(unittest.TestCase):
         self.assertEqual(pname, "param")
 
     def test_set_and_get_separator(self) -> None:
-        validator = FormatValidator()
+        validator = FormatValidator(FormatValidator.EXPECTED_SEPARATOR)
         validator.set_separator("_")
         self.assertEqual(validator.get_separator(), "_")
         

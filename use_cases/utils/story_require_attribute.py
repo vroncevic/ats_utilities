@@ -4,7 +4,7 @@
 Module
     story_require_attribute.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -31,16 +31,18 @@ from ats_utilities.reporter.ireporter import IReporter
 from ats_utilities.reporter.engine import Reporter
 from ats_utilities.reporter.theme.iconsole_theme import IConsoleTheme
 from ats_utilities.reporter.theme.engine import ConsoleTheme
+from ats_utilities.reporter.theme.types import MessageKey
 from ats_utilities.reporter.setup.bundle import ReporterBundle
 from ats_utilities.utils.component import make_component, validate_component
 from ats_utilities.utils.reflection import has_attrs
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -58,7 +60,9 @@ class TestComponent:
         '''
         checker_bundle = CheckerBundleFactory.create_bundle()
         self._checker: IChecker = make_component(None, Checker, {'own': checker_bundle})
-        self._theme: IConsoleTheme = make_component(None, ConsoleTheme, None)
+        self._theme: IConsoleTheme = make_component(
+            None, ConsoleTheme, {'palette': ConsoleTheme.DEFAULT_PALETTE_COLORS}
+        )
         logger_bundle = LoggerBundleFactory.create_bundle()
         logger_instance = make_component(None, Logger, {'own': logger_bundle})
         reporter_bundle = ReporterBundle(theme=self._theme, checker=self._checker, logger=logger_instance)
@@ -83,7 +87,7 @@ class TestComponent:
         :param message: Messages to run.
         :exceptions: None.
         """
-        self._reporter.success(message)
+        self._reporter.report(MessageKey.SUCCESS, message)
 
     def __str__(self) -> str:
         return f'TestComponent({self._checker}, {self._theme}, {self._reporter})'

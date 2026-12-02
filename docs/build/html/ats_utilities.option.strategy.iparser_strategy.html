@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>iparser_strategy.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -81,11 +81,9 @@ Allows third-party parsers to be injected from the outside.</p>
 <dt class="field-odd">methods<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
 <div class="line">add_argument - Adds an operational argument/flag to the parser.</div>
-<div class="line">add_version - Adds a version display option to the parser.</div>
 <div class="line">parse - Parses the input arguments and returns an OptionNamespace.</div>
 <div class="line">register_commands - Registers a sequence of commands with the parser.</div>
-<div class="line">parse_command - Parses the input arguments and returns an OptionNamespace.</div>
-<div class="line">ok - Checks if parser strategy component is ok.</div>
+<div class="line">parse_command - Parses the input arguments and returns a ParsedCommandType.</div>
 <div class="line">__str__ - Returns the ATS parser strategy as a string representation.</div>
 </div>
 </dd>
@@ -116,28 +114,6 @@ Allows third-party parsers to be injected from the outside.</p>
 <li><p><strong>args</strong> – The arguments in string format.</p></li>
 <li><p><strong>kwargs</strong> – Arguments in object form</p></li>
 </ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.option.strategy.iparser_strategy.IParserStrategy.add_version">
-<span class="sig-name descname"><span class="pre">add_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">version</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/option/strategy/iparser_strategy.html#IParserStrategy.add_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy.add_version" title="Link to this definition">¶</a></dt>
-<dd><p>Adds a version display option to the parser.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>version</strong> – The ATS version in string format | None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.option.strategy.iparser_strategy.IParserStrategy.is_initialized">
-<span class="sig-name descname"><span class="pre">is_initialized</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/option/strategy/iparser_strategy.html#IParserStrategy.is_initialized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy.is_initialized" title="Link to this definition">¶</a></dt>
-<dd><p>Checks if parser strategy component is ok.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if successful, otherwise False.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -204,8 +180,6 @@ Allows third-party parsers to be injected from the outside.</p>
 <li><a class="reference internal" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy._is_protocol"><code class="docutils literal notranslate"><span class="pre">IParserStrategy._is_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy._is_runtime_protocol"><code class="docutils literal notranslate"><span class="pre">IParserStrategy._is_runtime_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy.add_argument"><code class="docutils literal notranslate"><span class="pre">IParserStrategy.add_argument()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy.add_version"><code class="docutils literal notranslate"><span class="pre">IParserStrategy.add_version()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy.is_initialized"><code class="docutils literal notranslate"><span class="pre">IParserStrategy.is_initialized()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy.parse"><code class="docutils literal notranslate"><span class="pre">IParserStrategy.parse()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy.parse_command"><code class="docutils literal notranslate"><span class="pre">IParserStrategy.parse_command()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.option.strategy.iparser_strategy.IParserStrategy.register_commands"><code class="docutils literal notranslate"><span class="pre">IParserStrategy.register_commands()</span></code></a></li>

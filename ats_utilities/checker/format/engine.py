@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -30,10 +30,10 @@ from ats_utilities.validation.check_type import istype
 from ats_utilities.validation.check_value import not_empty, not_none, not_satisfied
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -77,26 +77,20 @@ class FormatValidator:
     EXPECTED_FORMAT_PARTS: Final[int] = 2
     EXPECTED_SEPARATOR: Final[str] = ':'
 
-    def __init__(self, separator: str | None = None) -> None:
+    def __init__(self, separator: str) -> None:
         '''
             Initializes the format validator.
 
-            :param separator: The separator to use for splitting the format string | None.
+            :param separator: The separator to use for splitting the format string.
             :exceptions:
+                | ATSValueError: The separator must be provided and not empty.
                 | ATSTypeError:  The separator must be a string.
-                | ATSValueError: The separator must not be empty.
         '''
-        if separator is not None:
-            ctx: str = 'format_validator::init(...)'
-            msg_separator_istype: str = 'the separator must be a string'
-            msg_separator_empty: str = 'the separator must not be empty'
-
-            istype(separator, str, ctx, msg_separator_istype)
-            not_empty(separator, ctx, msg_separator_empty)
-
-            self._separator = separator
-        else:
-            self._separator = self.EXPECTED_SEPARATOR
+        ctx: str = 'format_validator::init(...)'
+        not_none(separator, ctx, 'the separator must be provided')
+        istype(separator, str, ctx, 'the separator must be a string')
+        not_empty(separator, ctx, 'the separator must not be empty')
+        self._separator = separator
 
     def set_separator(self, separator: str) -> None:
         '''

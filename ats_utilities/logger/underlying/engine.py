@@ -22,19 +22,17 @@ Info
 
 from __future__ import annotations
 
-from sys import stdout
-from logging import Logger as Logger, FileHandler, StreamHandler, Formatter
+from logging import Logger
 
-from ats_utilities.logger.formatter.iformatter import ILogFormatter
 from ats_utilities.validation.check_value import not_none
 from ats_utilities.validation.check_type import istype
 from ats_utilities.utils.reflection import to_str
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -53,43 +51,33 @@ class LoggerAdapter:
 
             :attributes:
                 | _logger - The underlying logger.
-                | _formatter - The formatter.
             :methods:
                 | __init__ - Initializes the logger adapter.
                 | log - Logs a message with a specific log level.
                 | set_level - Sets the logging level.
                 | has_handlers - Checks if the logger has any handler.
-                | add_file_handler - Adds a file handler for logging.
-                | add_stdout_handler - Adds a stdout handler for logging.
                 | __str__ - Returns the logger adapter as a string representation.
     '''
 
-    def __init__(self, logger: Logger, formatter: ILogFormatter) -> None:
+    _logger: Logger
+
+    def __init__(self, logger: Logger) -> None:
         '''
             Initializes the logger adapter.
 
             :param logger: The underlying logger.
-            :param formatter: The formatter.
             :exceptions:
                 | ATSValueError: The logger must be provided.
-                | ATSValueError: The formatter must be provided.
                 | ATSTypeError:  The logger must be an instance of Logger.
-                | ATSTypeError:  The formatter must be an instance of ILogFormatter.
         '''
         ctx: str = 'logger_adapter::init(...)'
         msg_logger_none: str = 'the logger must be provided'
-        msg_formatter_none: str = 'the formatter must be provided'
         msg_logger_istype: str = 'the logger must be an instance of Logger'
-        msg_formatter_istype: str = 'the formatter must be an instance of ILogFormatter'
 
         not_none(logger, ctx, msg_logger_none)
-        not_none(formatter, ctx, msg_formatter_none)
-
         istype(logger, Logger, ctx, msg_logger_istype)
-        istype(formatter, ILogFormatter, ctx, msg_formatter_istype)
 
         self._logger = logger
-        self._formatter = formatter
 
     def log(self, level: int, message: str) -> None:
         '''
@@ -118,51 +106,6 @@ class LoggerAdapter:
             :exceptions: None.
         '''
         return self._logger.hasHandlers()
-
-    def add_file_handler(self, log_file: str) -> bool:
-        '''
-            Adds a file handler for logging.
-
-            :param log_file: The log file path.
-            :return: True if successful, otherwise False.
-            :exceptions: None.
-        '''
-        try:
-            file_handler = FileHandler(log_file)
-            file_handler.setFormatter(
-                fmt=Formatter(
-                    fmt=self._formatter.get_format(),
-                    datefmt=self._formatter.get_date_format()
-                )
-            )
-            self._logger.addHandler(file_handler)
-
-            return True
-
-        except Exception:
-            return False
-
-    def add_stdout_handler(self) -> bool:
-        '''
-            Adds a stdout handler for logging.
-
-            :return: True if successful, otherwise False.
-            :exceptions: None.
-        '''
-        try:
-            stdout_handler = StreamHandler(stdout)
-            stdout_handler.setFormatter(
-                fmt=Formatter(
-                    fmt=self._formatter.get_format(),
-                    datefmt=self._formatter.get_date_format()
-                )
-            )
-            self._logger.addHandler(stdout_handler)
-
-            return True
-
-        except Exception:
-            return False
 
     def __str__(self) -> str:
         '''

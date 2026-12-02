@@ -4,7 +4,7 @@
 Module
     proxy_reporter_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,14 +24,16 @@ from __future__ import annotations
 import unittest
 from unittest.mock import MagicMock
 
-from ats_utilities.exceptions import ATSAttributeError, ATSRuntimeError, ATSValueError
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.reporter.proxy_reporter import vreport
+from ats_utilities.reporter.theme.types import MessageKey
 
 __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.7'
+__version__: str = '3.4.8'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -77,14 +79,12 @@ class ProxyReporterTest(unittest.TestCase):
 
     def test_decorator_success_formatting(self) -> None:
         mock_reporter = MagicMock()
-        mock_reporter.verbose = MagicMock()
+        mock_reporter.report = MagicMock()
 
         class MyClass:
             def __init__(self) -> None:
                 self._reporter = mock_reporter
                 self._verbose = True
-                # Mangled private attribute
-                self.__private_val = "private"
                 # Protected attribute
                 self._protected_val = "protected"
                 # Public attribute in __dict__
@@ -97,7 +97,6 @@ class ProxyReporterTest(unittest.TestCase):
                 return self._prop_val
 
             @vreport([
-                "Private: {private_val}",
                 "Protected: {protected_val}",
                 "Public: {public_val}",
                 "Prop: {prop_val}",
@@ -112,23 +111,22 @@ class ProxyReporterTest(unittest.TestCase):
         self.assertEqual(res, "result_value")
 
         expected_messages = [
-            "Private: private",
             "Protected: protected",
             "Public: public",
             "Prop: property",
             "Result: result_value",
             "Missing: None"
         ]
-        mock_reporter.verbose.assert_called_once_with(True, expected_messages)
+        mock_reporter.report.assert_called_once_with(MessageKey.VERBOSE, expected_messages)
 
     def test_decorator_formatting_error_fallback(self) -> None:
         mock_reporter = MagicMock()
-        mock_reporter.verbose = MagicMock()
+        mock_reporter.report = MagicMock()
 
         class ErrorClass:
             def __init__(self) -> None:
                 self._reporter = mock_reporter
-                self._verbose = False
+                self._verbose = True
 
             # Template referencing index or invalid key that causes formatting error
             @vreport("Invalid: {0} {non_existent}")
@@ -137,8 +135,63 @@ class ProxyReporterTest(unittest.TestCase):
 
         obj = ErrorClass()
         obj.call_me()
-        # Should fallback to passing the unformatted template
-        mock_reporter.verbose.assert_called_once_with(False, ["Invalid: {0} {non_existent}"])
+        mock_reporter.report.assert_called_once_with(
+            MessageKey.VERBOSE, ["Invalid: {0} {non_existent}"]
+        )
+
+        mock_reporter.report.reset_mock()
+        obj._verbose = False
+        obj.call_me()
+        mock_reporter.report.assert_not_called()
+
+    def test_decorator_method_arguments_formatting(self) -> None:
+        '''
+            Verifies @vreport resolves bound method arguments and defaults.
+
+            :exceptions: None.
+        '''
+        mock_reporter = MagicMock()
+        mock_reporter.report = MagicMock()
+
+        class ArgClass:
+            def __init__(self) -> None:
+                self._reporter = mock_reporter
+                self._verbose = True
+
+            @vreport("version={version}, mode={mode}")
+            def configure(self, version: str, mode: str = "fast") -> None:
+                ...
+
+        obj = ArgClass()
+        obj.configure("1.2.3")
+        mock_reporter.report.assert_called_once_with(MessageKey.VERBOSE, ["version=1.2.3, mode=fast"])
+
+    def test_decorator_slotted_class(self) -> None:
+        '''
+            Verifies @vreport works on classes using __slots__ without __dict__.
+
+            :exceptions: None.
+        '''
+        mock_reporter = MagicMock()
+        mock_reporter.report = MagicMock()
+
+        class SlottedClass:
+            __slots__ = ('_reporter', '_verbose', 'label')
+
+            def __init__(self) -> None:
+                self._reporter = mock_reporter
+                self._verbose = True
+                self.label = 'slot-ok'
+
+            @vreport('label={label}, value={value}')
+            def run(self, value: int) -> int:
+                return value
+
+        obj = SlottedClass()
+        self.assertEqual(obj.run(7), 7)
+        mock_reporter.report.assert_called_once_with(
+            MessageKey.VERBOSE, ['label=slot-ok, value=7']
+        )
 
 
 if __name__ == "__main__":

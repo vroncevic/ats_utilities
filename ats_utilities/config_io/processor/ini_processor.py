@@ -1,11 +1,10 @@
-
 # -*- coding: UTF-8 -*-
 
 '''
 Module
     ini_processor.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -28,14 +27,18 @@ from copy import deepcopy
 from collections.abc import Mapping
 from configparser import ConfigParser, Error as ConfigParserError
 from io import StringIO
+from types import MappingProxyType
 
+from ats_utilities.config_io.processor.scheme_validator import SchemeValidator
 from ats_utilities.utils.reflection import to_str
+from ats_utilities.validation.check_type import istype
+from ats_utilities.validation.check_value import not_none
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -58,7 +61,6 @@ class INIProcessor:
                 | serialize - Converts the internal configuration structure back to a formatted string representation.
                 | update_data - Updates the internal configuration data and Validates the it against the scheme.
                 | to_dict - Returns the parsed configuration as a flat or structured dictionary.
-                | validate_by_scheme - Validates the internal parsed data structure against the provided scheme.
                 | __str__ - Returns the INIProcessor instance as a string representation.
 
         INI Format Config Scheme
@@ -77,16 +79,22 @@ class INIProcessor:
     '''
 
     _config: ConfigParser
-    _scheme: Mapping[str, str] | None
+    _scheme: Mapping[str, str]
 
-    def __init__(self, scheme: Mapping[str, str] | None = None) -> None:
+    def __init__(self, scheme: Mapping[str, str]) -> None:
         '''
             Initializes the INIProcessor.
 
-            :param scheme: Mapping with configuration scheme | None.
+            :param scheme: Mapping with configuration scheme.
+            :exceptions:
+                | ATSValueError: The scheme must be provided.
+                | ATSTypeError:  The scheme must be a Mapping.
         '''
+        ctx: str = 'ini_processor::init(...)'
+        not_none(scheme, ctx, 'the scheme must be provided')
+        istype(scheme, Mapping, ctx, 'the scheme must be a Mapping')
         self._config = ConfigParser()
-        self._scheme = scheme
+        self._scheme = MappingProxyType(scheme)
 
     def deserialize(self, content: object) -> bool:
         '''
@@ -101,7 +109,7 @@ class INIProcessor:
             else:
                 self._config.read_file(content)
 
-            return self.validate_by_scheme()
+            return SchemeValidator.validate_ini(self._config, self._scheme)
 
         except (OSError, ConfigParserError):
             return False
@@ -128,7 +136,7 @@ class INIProcessor:
             :param new_data: The mapping containing configuration keys and values.
             :return: True if successful, otherwise False.
         '''
-        if self._scheme is None:
+        if not self._scheme:
             return False
 
         old_config = deepcopy(self._config)
@@ -145,7 +153,7 @@ class INIProcessor:
                 if self._config.sections():
                     self._config.set(self._config.sections()[0], key, str(value))
 
-        if not self.validate_by_scheme():
+        if not SchemeValidator.validate_ini(self._config, self._scheme):
             self._config = old_config
 
             return False
@@ -161,55 +169,30 @@ class INIProcessor:
         if not self._config.sections():
             return {}
 
-        if self._scheme is not None:
-            result: dict[str, str] = {}
+        if not self._scheme:
+            first_section = self._config.sections()[0]
+            return {k: str(v) for k, v in self._config.items(first_section)}
 
-            for key, section in self._scheme.items():
-                if section and self._config.has_section(section):
-                    if self._config.has_option(section, key):
-                        result[key] = str(self._config.get(section, key))
-                    else:
-                        result[key] = ''
-                else:
-                    found = False
-
-                    for s in self._config.sections():
-                        if self._config.has_option(s, key):
-                            result[key] = str(self._config.get(s, key))
-                            found = True
-                            break
-
-                    if not found:
-                        result[key] = ''
-
-            return result
-
-        first_section = self._config.sections()[0]
-
-        return {k: str(v) for k, v in self._config.items(first_section)}
-
-    def validate_by_scheme(self) -> bool:
-        '''
-            Validates the internal parsed data structure against the provided scheme.
-
-            :return: True if successful, otherwise False.
-        '''
-        if self._scheme is None:
-            return True
-
+        result: dict[str, str] = {}
         for key, section in self._scheme.items():
-            if section:
-                if not self._config.has_section(section):
-                    return False
+            if section and self._config.has_section(section):
+                result[key] = (
+                    str(self._config.get(section, key))
+                    if self._config.has_option(section, key)
+                    else ''
+                )
+                continue
 
-                if not self._config.has_option(section, key):
-                    return False
+            result[key] = next(
+                (
+                    str(self._config.get(sec, key))
+                    for sec in self._config.sections()
+                    if self._config.has_option(sec, key)
+                ),
+                ''
+            )
 
-            else:
-                if not any(self._config.has_option(s, key) for s in self._config.sections()):
-                    return False
-
-        return True
+        return result
 
     def __str__(self) -> str:
         '''

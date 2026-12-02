@@ -4,7 +4,7 @@
 Module
     dep_validator_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -16,75 +16,77 @@ Copyright
     You should have received a copy of the GNU General Public License along
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Unit tests for InfoBundleDependenciesValidator class.
+    Unit tests for InfoBundleDependenciesValidator.
 '''
 
 from __future__ import annotations
 
-import unittest
-from unittest.mock import MagicMock
+from unittest import TestCase, main
 
+from ats_utilities.context.factory import ContextBundleFactory
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.info.data import InfoData
 from ats_utilities.info.setup.dep_validator import InfoBundleDependenciesValidator
 from ats_utilities.info.setup.dependencies import InfoBundleDependencies
-from ats_utilities.info.name.iname import IName
-from ats_utilities.info.version.iversion import IVersion
-from ats_utilities.info.licence.ilicence import ILicence
-from ats_utilities.info.build_date.ibuild_date import IBuildDate
-from ats_utilities.info.info_ok.iinfo_ok import IInfoOk
-from ats_utilities.context.bundle import ContextBundle
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-class TestInfoDependenciesValidator(unittest.TestCase):
-    """Unit tests for the InfoBundleDependenciesValidator class."""
+class InfoBundleDependenciesValidatorTest(TestCase):
+    '''
+        Defines unit tests for InfoBundleDependenciesValidator.
 
-    def setUp(self) -> None:
-        """Set up valid mock objects and parameters for dependencies validation."""
-        self.mock_name = MagicMock(spec=IName)
-        self.mock_version = MagicMock(spec=IVersion)
-        self.mock_licence = MagicMock(spec=ILicence)
-        self.mock_build_date = MagicMock(spec=IBuildDate)
-        self.mock_info_ok = MagicMock(spec=IInfoOk)
-        self.mock_context_bundle = MagicMock(spec=ContextBundle)
+        It defines:
 
-        self.valid_dependencies = InfoBundleDependencies(
-            name=self.mock_name,
-            version=self.mock_version,
-            licence=self.mock_licence,
-            build_date=self.mock_build_date,
-            info_ok=self.mock_info_ok,
-            context_bundle=self.mock_context_bundle
+            :methods:
+                | test_valid_dependencies - Verifies valid dependencies pass validation.
+                | test_invalid_dependencies - Verifies invalid dependencies raise expected errors.
+    '''
+
+    def test_valid_dependencies(self) -> None:
+        '''
+            Verifies valid InfoBundleDependencies passes validation.
+
+            :exceptions: None.
+        '''
+        deps = InfoBundleDependencies(
+            data=InfoData(
+                name='app',
+                version='1.0',
+                licence='GPL',
+                build_date='2026',
+                repository=None,
+                organization=None,
+                use_github=False,
+                logo=None,
+                log_file=None,
+                info_ok=True
+            ),
+            context_bundle=ContextBundleFactory.create_bundle()
         )
+        InfoBundleDependenciesValidator.validate(deps)
+        self.assertTrue(InfoBundleDependenciesValidator.is_valid(deps))
 
-    def test_successful_validation(self) -> None:
-        """Test successful validation with all dependencies present and valid."""
-        try:
-            InfoBundleDependenciesValidator.validate(self.valid_dependencies)
-        except (ATSValueError, ATSTypeError) as e:
-            self.fail(f"validate raised unexpected error: {e}")
-        self.assertTrue(InfoBundleDependenciesValidator.is_valid(self.valid_dependencies))
+    def test_invalid_dependencies(self) -> None:
+        '''
+            Verifies missing or mistyped dependencies fail validation.
 
-    def test_missing_dependencies_raises_value_error(self) -> None:
-        """Test that validation fails with ATSValueError when dependencies dict is None or missing keys."""
+            :exceptions: None.
+        '''
         with self.assertRaises(ATSValueError):
-            InfoBundleDependenciesValidator.validate(None)  # type: ignore
-
-        # Test missing name
-        invalid_deps = self.valid_dependencies.copy()
-        del invalid_deps['name']
-        with self.assertRaises(ATSValueError):
-            InfoBundleDependenciesValidator.validate(invalid_deps)
-        self.assertFalse(InfoBundleDependenciesValidator.is_valid(invalid_deps))
-
-    def test_invalid_type_raises_type_error(self) -> None:
-        """Test that validation fails with ATSTypeError when attributes have incorrect types."""
-        # Test invalid type for name
-        invalid_deps = self.valid_dependencies.copy()
-        invalid_deps['name'] = "not_a_name"  # type: ignore
+            InfoBundleDependenciesValidator.validate(None)  # type: ignore[arg-type]
         with self.assertRaises(ATSTypeError):
-            InfoBundleDependenciesValidator.validate(invalid_deps)
-        self.assertFalse(InfoBundleDependenciesValidator.is_valid(invalid_deps))
+            InfoBundleDependenciesValidator.validate('bad')  # type: ignore[arg-type]
+        self.assertFalse(InfoBundleDependenciesValidator.is_valid({}))  # type: ignore[arg-type]
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()

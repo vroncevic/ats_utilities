@@ -4,7 +4,7 @@
 Module
     iparser_strategy.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -26,10 +26,10 @@ from typing import Protocol, runtime_checkable
 from collections.abc import Sequence
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -46,11 +46,9 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
 
             :methods:
                 | add_argument - Adds an operational argument/flag to the parser.
-                | add_version - Adds a version display option to the parser.
                 | parse - Parses the input arguments and returns an OptionNamespace.
                 | register_commands - Registers a sequence of commands with the parser.
-                | parse_command - Parses the input arguments and returns an OptionNamespace.
-                | ok - Checks if parser strategy component is ok.
+                | parse_command - Parses the input arguments and returns a ParsedCommandType.
                 | __str__ - Returns the ATS parser strategy as a string representation.
     '''
 
@@ -60,14 +58,6 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
 
             :param args: The arguments in string format.
             :param kwargs: Arguments in object form
-        '''
-
-
-    def add_version(self, version: str | None) -> None:
-        '''
-            Adds a version display option to the parser.
-
-            :param version: The ATS version in string format | None.
         '''
 
 
@@ -95,14 +85,6 @@ class IParserStrategy[CommandType, NamespaceType, ArgsType, ParsedCommandType](P
 
             :param arguments: The sequence of arguments.
             :return: The parsed command result.
-        '''
-
-
-    def is_initialized(self) -> bool:
-        '''
-            Checks if parser strategy component is ok.
-
-            :return: True if successful, otherwise False.
         '''
 
 

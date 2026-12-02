@@ -51,7 +51,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>engine.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -78,13 +78,9 @@ Provides an API for splash screen with hyperlinks.</p>
 <div><dl class="field-list">
 <dt class="field-odd">attributes<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">_is_initialized - The indicates if splasher component is initialized.</div>
-<div class="line">_show_splash - The indicates if splasher should be shown.</div>
-<div class="line">_splash_property - The splash screen property component.</div>
-<div class="line">_terminal_property - The terminal properties component.</div>
-<div class="line">_ext - The external infrastructure component.</div>
-<div class="line">_pb - The progress bar component.</div>
-<div class="line">_context - The context bundle with core components.</div>
+<div class="line">_is_initialized - Indicates if splasher component is initialized.</div>
+<div class="line">_show_splash - Indicates if splasher should be shown.</div>
+<div class="line">_bundle - The immutable SplashBundle containing splash components.</div>
 </div>
 </dd>
 <dt class="field-even">methods<span class="colon">:</span></dt>
@@ -92,38 +88,16 @@ Provides an API for splash screen with hyperlinks.</p>
 <div class="line">__init__ - Initializes splash manager.</div>
 <div class="line">get_bundle - Returns the current splash manager configuration bundle.</div>
 <div class="line">update_bundle - Updates splash manager configuration bundle.</div>
-<div class="line">_apply_bundle - Applies bundle configuration to instance attributes.</div>
-<div class="line">get_context - Returns context bundle.</div>
 <div class="line">show - Shows the splash screen.</div>
-<div class="line">center - Centers console line and places text.</div>
 <div class="line">is_initialized - Checks if splash manager is initialized.</div>
 <div class="line">__str__ - Returns the splash manager as a string representation.</div>
 </div>
 </dd>
 </dl>
 </div></blockquote>
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager._apply_bundle">
-<span class="sig-name descname"><span class="pre">_apply_bundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bundle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.splash.setup.bundle.html#ats_utilities.splash.setup.bundle.SplashBundle" title="ats_utilities.splash.setup.bundle.SplashBundle"><span class="pre">SplashBundle</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/engine.html#SplashManager._apply_bundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager._apply_bundle" title="Link to this definition">¶</a></dt>
-<dd><p>Applies bundle to instance attributes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>bundle</strong> – The splash manager bundle.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager._context">
-<span class="sig-name descname"><span class="pre">_context</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.context.bundle.html#ats_utilities.context.bundle.ContextBundle" title="ats_utilities.context.bundle.ContextBundle"><span class="pre">ContextBundle</span></a></em><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager._context" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager._ext">
-<span class="sig-name descname"><span class="pre">_ext</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.splash.external.iext_infrastructure.html#ats_utilities.splash.external.iext_infrastructure.IExtInfrastructure" title="ats_utilities.splash.external.iext_infrastructure.IExtInfrastructure"><span class="pre">IExtInfrastructure</span></a></em><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager._ext" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager._bundle">
+<span class="sig-name descname"><span class="pre">_bundle</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.splash.setup.bundle.html#ats_utilities.splash.setup.bundle.SplashBundle" title="ats_utilities.splash.setup.bundle.SplashBundle"><span class="pre">SplashBundle</span></a></em><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager._bundle" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -132,41 +106,9 @@ Provides an API for splash screen with hyperlinks.</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager._pb">
-<span class="sig-name descname"><span class="pre">_pb</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.splash.progressbar.iprogress_bar.html#ats_utilities.splash.progressbar.iprogress_bar.IProgressBar" title="ats_utilities.splash.progressbar.iprogress_bar.IProgressBar"><span class="pre">IProgressBar</span></a></em><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager._pb" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager._show_splash">
 <span class="sig-name descname"><span class="pre">_show_splash</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager._show_splash" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager._splash_property">
-<span class="sig-name descname"><span class="pre">_splash_property</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.splash.property.isplash_property.html#ats_utilities.splash.property.isplash_property.ISplashProperty" title="ats_utilities.splash.property.isplash_property.ISplashProperty"><span class="pre">ISplashProperty</span></a></em><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager._splash_property" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager._terminal_property">
-<span class="sig-name descname"><span class="pre">_terminal_property</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.splash.terminal.iterminal_properties.html#ats_utilities.splash.terminal.iterminal_properties.ITerminalProperties" title="ats_utilities.splash.terminal.iterminal_properties.ITerminalProperties"><span class="pre">ITerminalProperties</span></a></em><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager._terminal_property" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager.center">
-<span class="sig-name descname"><span class="pre">center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.splash.data.html#ats_utilities.splash.data.CenterData" title="ats_utilities.splash.data.CenterData"><span class="pre">CenterData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/engine.html#SplashManager.center"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager.center" title="Link to this definition">¶</a></dt>
-<dd><p>Centers console line and places text.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>position</strong> – The position data for console output.</p></li>
-<li><p><strong>text</strong> – Text to be centered | None.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager.get_bundle">
@@ -175,20 +117,6 @@ Provides an API for splash screen with hyperlinks.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The splash manager bundle.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.engine.SplashManager.get_context">
-<span class="sig-name descname"><span class="pre">get_context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="ats_utilities.context.bundle.html#ats_utilities.context.bundle.ContextBundle" title="ats_utilities.context.bundle.ContextBundle"><span class="pre">ContextBundle</span></a></span></span><a class="reference internal" href="_modules/ats_utilities/splash/engine.html#SplashManager.get_context"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.engine.SplashManager.get_context" title="Link to this definition">¶</a></dt>
-<dd><p>Returns context bundle.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The context bundle.</p>
 </dd>
 <dt class="field-even">Exceptions<span class="colon">:</span></dt>
 <dd class="field-even"><p>None.</p>
@@ -256,17 +184,10 @@ Provides an API for splash screen with hyperlinks.</p>
     <ul>
 <li><a class="reference internal" href="#">ats_utilities.splash.engine module</a><ul>
 <li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager"><code class="docutils literal notranslate"><span class="pre">SplashManager</span></code></a><ul>
-<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._apply_bundle"><code class="docutils literal notranslate"><span class="pre">SplashManager._apply_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._context"><code class="docutils literal notranslate"><span class="pre">SplashManager._context</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._ext"><code class="docutils literal notranslate"><span class="pre">SplashManager._ext</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._bundle"><code class="docutils literal notranslate"><span class="pre">SplashManager._bundle</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._is_initialized"><code class="docutils literal notranslate"><span class="pre">SplashManager._is_initialized</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._pb"><code class="docutils literal notranslate"><span class="pre">SplashManager._pb</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._show_splash"><code class="docutils literal notranslate"><span class="pre">SplashManager._show_splash</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._splash_property"><code class="docutils literal notranslate"><span class="pre">SplashManager._splash_property</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager._terminal_property"><code class="docutils literal notranslate"><span class="pre">SplashManager._terminal_property</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager.center"><code class="docutils literal notranslate"><span class="pre">SplashManager.center()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager.get_bundle"><code class="docutils literal notranslate"><span class="pre">SplashManager.get_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager.get_context"><code class="docutils literal notranslate"><span class="pre">SplashManager.get_context()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager.is_initialized"><code class="docutils literal notranslate"><span class="pre">SplashManager.is_initialized()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager.show"><code class="docutils literal notranslate"><span class="pre">SplashManager.show()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.engine.SplashManager.update_bundle"><code class="docutils literal notranslate"><span class="pre">SplashManager.update_bundle()</span></code></a></li>

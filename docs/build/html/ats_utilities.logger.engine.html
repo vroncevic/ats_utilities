@@ -51,7 +51,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>engine.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -78,76 +78,26 @@ Provides an API for the logging functionality.</p>
 <div><dl class="field-list">
 <dt class="field-odd">attributes<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">_logger - The logger.</div>
-<div class="line">_formatter - The formatter for log messages.</div>
-<div class="line">_buffer - The buffer for early logs.</div>
-<div class="line">_handler_manager - The manager for log output handlers.</div>
-<div class="line">_message_processor - The message processor.</div>
-<div class="line">_has_file_handler - The flag indicating if the logger has a file handler.</div>
-<div class="line">_is_initialized - The flag indicating if the logger is initialized.</div>
+<div class="line">_bundle - The immutable LoggerBundle containing logger collaborators.</div>
+<div class="line">_is_output_ready - Indicates if an output handler is active or buffering stopped.</div>
+<div class="line">_is_initialized - Indicates if the logger is initialized.</div>
 </div>
 </dd>
 <dt class="field-even">methods<span class="colon">:</span></dt>
 <dd class="field-even"><div class="line-block">
 <div class="line">__init__ - Initializes the logger.</div>
 <div class="line">get_bundle - Gets the current logger configuration bundle.</div>
-<div class="line">is_initialized - Checks if the logger is initialized.</div>
 <div class="line">update_bundle - Updates the logger configuration bundle.</div>
-<div class="line">_apply_bundle - Applies bundle configuration to instance attributes.</div>
-<div class="line">set_level - Sets the log level.</div>
-<div class="line">_flush_buffer - Flushes the log buffer.</div>
-<div class="line">set_log_file - Configures the output handler to output to the log file.</div>
-<div class="line">set_stdout - Configures the output handler to output to the standard output.</div>
-<div class="line">stop_buffering - Stops the log buffering.</div>
+<div class="line">configure_output - Configures output handlers, log level, and buffering.</div>
 <div class="line">write_log - Writes the message to the log output.</div>
 <div class="line">__str__ - Returns the logger as a string representation.</div>
 </div>
 </dd>
 </dl>
 </div></blockquote>
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._apply_bundle">
-<span class="sig-name descname"><span class="pre">_apply_bundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bundle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.logger.setup.bundle.html#ats_utilities.logger.setup.bundle.LoggerBundle" title="ats_utilities.logger.setup.bundle.LoggerBundle"><span class="pre">LoggerBundle</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/engine.html#Logger._apply_bundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.engine.Logger._apply_bundle" title="Link to this definition">¶</a></dt>
-<dd><p>Applies bundle configuration to instance attributes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>bundle</strong> – The logger bundle with logger and logging parameters.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._buffer">
-<span class="sig-name descname"><span class="pre">_buffer</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.logger.buffer.ibuffer.html#ats_utilities.logger.buffer.ibuffer.ILogBuffer" title="ats_utilities.logger.buffer.ibuffer.ILogBuffer"><span class="pre">ILogBuffer</span></a></em><a class="headerlink" href="#ats_utilities.logger.engine.Logger._buffer" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._flush_buffer">
-<span class="sig-name descname"><span class="pre">_flush_buffer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/engine.html#Logger._flush_buffer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.engine.Logger._flush_buffer" title="Link to this definition">¶</a></dt>
-<dd><p>Flushes buffered messages to the logger.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._formatter">
-<span class="sig-name descname"><span class="pre">_formatter</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.logger.formatter.iformatter.html#ats_utilities.logger.formatter.iformatter.ILogFormatter" title="ats_utilities.logger.formatter.iformatter.ILogFormatter"><span class="pre">ILogFormatter</span></a></em><a class="headerlink" href="#ats_utilities.logger.engine.Logger._formatter" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._handler_manager">
-<span class="sig-name descname"><span class="pre">_handler_manager</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.logger.handler.ihandler_manager.html#ats_utilities.logger.handler.ihandler_manager.ILogHandlerManager" title="ats_utilities.logger.handler.ihandler_manager.ILogHandlerManager"><span class="pre">ILogHandlerManager</span></a></em><a class="headerlink" href="#ats_utilities.logger.engine.Logger._handler_manager" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._has_file_handler">
-<span class="sig-name descname"><span class="pre">_has_file_handler</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ats_utilities.logger.engine.Logger._has_file_handler" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._bundle">
+<span class="sig-name descname"><span class="pre">_bundle</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.logger.setup.bundle.html#ats_utilities.logger.setup.bundle.LoggerBundle" title="ats_utilities.logger.setup.bundle.LoggerBundle"><span class="pre">LoggerBundle</span></a></em><a class="headerlink" href="#ats_utilities.logger.engine.Logger._bundle" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -156,14 +106,31 @@ Provides an API for the logging functionality.</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._logger">
-<span class="sig-name descname"><span class="pre">_logger</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">IUnderlyingLogger</span></em><a class="headerlink" href="#ats_utilities.logger.engine.Logger._logger" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._is_output_ready">
+<span class="sig-name descname"><span class="pre">_is_output_ready</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ats_utilities.logger.engine.Logger._is_output_ready" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger._message_processor">
-<span class="sig-name descname"><span class="pre">_message_processor</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">IMessageProcessor</span></em><a class="headerlink" href="#ats_utilities.logger.engine.Logger._message_processor" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger.configure_output">
+<span class="sig-name descname"><span class="pre">configure_output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">use_stdout</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_buffering</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/engine.html#Logger.configure_output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.engine.Logger.configure_output" title="Link to this definition">¶</a></dt>
+<dd><p>Configures output handlers, log level, and buffering state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>log_file</strong> – Optional log file path to attach.</p></li>
+<li><p><strong>use_stdout</strong> – Whether to attach a stdout stream handler.</p></li>
+<li><p><strong>level</strong> – Optional logging level to set.</p></li>
+<li><p><strong>stop_buffering</strong> – Whether to flush and stop early log buffering.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if configuration succeeded, otherwise False.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger.get_bundle">
@@ -175,76 +142,6 @@ Provides an API for the logging functionality.</p>
 </dd>
 <dt class="field-even">Exceptions<span class="colon">:</span></dt>
 <dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger.is_initialized">
-<span class="sig-name descname"><span class="pre">is_initialized</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/engine.html#Logger.is_initialized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.engine.Logger.is_initialized" title="Link to this definition">¶</a></dt>
-<dd><p>Checks if the logger is initialized.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if successful, otherwise False.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger.set_level">
-<span class="sig-name descname"><span class="pre">set_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/engine.html#Logger.set_level"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.engine.Logger.set_level" title="Link to this definition">¶</a></dt>
-<dd><p>Sets the log level.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>level</strong> – The log level.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger.set_log_file">
-<span class="sig-name descname"><span class="pre">set_log_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/engine.html#Logger.set_log_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.engine.Logger.set_log_file" title="Link to this definition">¶</a></dt>
-<dd><p>Sets the log file.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>log_file</strong> – The log file path.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if successful, otherwise False.</p>
-</dd>
-<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger.set_stdout">
-<span class="sig-name descname"><span class="pre">set_stdout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/engine.html#Logger.set_stdout"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.engine.Logger.set_stdout" title="Link to this definition">¶</a></dt>
-<dd><p>Configures the output handler to output to the standard output.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if successful, otherwise False.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.logger.engine.Logger.stop_buffering">
-<span class="sig-name descname"><span class="pre">stop_buffering</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/logger/engine.html#Logger.stop_buffering"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.engine.Logger.stop_buffering" title="Link to this definition">¶</a></dt>
-<dd><p>Stops the log buffering.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
-<dd class="field-odd"><p>None.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -299,21 +196,11 @@ Provides an API for the logging functionality.</p>
     <ul>
 <li><a class="reference internal" href="#">ats_utilities.logger.engine module</a><ul>
 <li><a class="reference internal" href="#ats_utilities.logger.engine.Logger"><code class="docutils literal notranslate"><span class="pre">Logger</span></code></a><ul>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._apply_bundle"><code class="docutils literal notranslate"><span class="pre">Logger._apply_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._buffer"><code class="docutils literal notranslate"><span class="pre">Logger._buffer</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._flush_buffer"><code class="docutils literal notranslate"><span class="pre">Logger._flush_buffer()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._formatter"><code class="docutils literal notranslate"><span class="pre">Logger._formatter</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._handler_manager"><code class="docutils literal notranslate"><span class="pre">Logger._handler_manager</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._has_file_handler"><code class="docutils literal notranslate"><span class="pre">Logger._has_file_handler</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._bundle"><code class="docutils literal notranslate"><span class="pre">Logger._bundle</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._is_initialized"><code class="docutils literal notranslate"><span class="pre">Logger._is_initialized</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._logger"><code class="docutils literal notranslate"><span class="pre">Logger._logger</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._message_processor"><code class="docutils literal notranslate"><span class="pre">Logger._message_processor</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger._is_output_ready"><code class="docutils literal notranslate"><span class="pre">Logger._is_output_ready</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.configure_output"><code class="docutils literal notranslate"><span class="pre">Logger.configure_output()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.get_bundle"><code class="docutils literal notranslate"><span class="pre">Logger.get_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.is_initialized"><code class="docutils literal notranslate"><span class="pre">Logger.is_initialized()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.set_level"><code class="docutils literal notranslate"><span class="pre">Logger.set_level()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.set_log_file"><code class="docutils literal notranslate"><span class="pre">Logger.set_log_file()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.set_stdout"><code class="docutils literal notranslate"><span class="pre">Logger.set_stdout()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.stop_buffering"><code class="docutils literal notranslate"><span class="pre">Logger.stop_buffering()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.update_bundle"><code class="docutils literal notranslate"><span class="pre">Logger.update_bundle()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.engine.Logger.write_log"><code class="docutils literal notranslate"><span class="pre">Logger.write_log()</span></code></a></li>
 </ul>

@@ -4,7 +4,7 @@
 Module
     xml_processor.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,15 +25,21 @@ from __future__ import annotations
 
 from copy import deepcopy
 from collections.abc import Mapping
-import xml.etree.ElementTree as ET
+from types import MappingProxyType
+from xml.etree.ElementTree import (
+    Element, ParseError, SubElement, fromstring, tostring
+)
 
+from ats_utilities.config_io.processor.scheme_validator import SchemeValidator
 from ats_utilities.utils.reflection import to_str
+from ats_utilities.validation.check_type import istype
+from ats_utilities.validation.check_value import not_none
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -57,7 +63,6 @@ class XMLProcessor:
                 | serialize - Converts the internal configuration structure back to a formatted string representation.
                 | update_data - Updates the internal configuration data and Validates the it against the scheme.
                 | to_dict - Returns the parsed configuration as a flat or structured dictionary.
-                | validate_by_scheme - Validates the internal parsed data structure against the provided scheme.
                 | __str__ - Returns the XMLProcessor instance as a string representation.
 
         XML Format Config Scheme
@@ -80,23 +85,25 @@ class XMLProcessor:
             }
     '''
 
-    _root: ET.Element | None
-    _scheme: Mapping[str, str] | None
+    _root: Element
+    _scheme: Mapping[str, str]
     _root_tag: str
 
-    def __init__(self, scheme: Mapping[str, str] | None = None) -> None:
+    def __init__(self, scheme: Mapping[str, str]) -> None:
         '''
             Initializes the XMLProcessor.
 
-            :param scheme: Mapping with configuration scheme | None.
-            :exceptions: None.
+            :param scheme: Mapping with configuration scheme.
+            :exceptions:
+                | ATSValueError: The scheme must be provided.
+                | ATSTypeError:  The scheme must be a Mapping.
         '''
-        self._root = None
-        self._scheme = scheme
-        self._root_tag = 'configuration'
-
-        if scheme is not None and '__root__' in scheme:
-            self._root_tag = scheme['__root__']
+        ctx: str = 'xml_processor::init(...)'
+        not_none(scheme, ctx, 'the scheme must be provided')
+        istype(scheme, Mapping, ctx, 'the scheme must be a Mapping')
+        self._scheme = MappingProxyType(scheme)
+        self._root_tag = scheme.get('__root__', 'configuration')
+        self._root = Element(self._root_tag)
 
     def deserialize(self, content: object) -> bool:
         '''
@@ -107,11 +114,11 @@ class XMLProcessor:
             :exceptions: None.
         '''
         try:
-            self._root = ET.fromstring(str(content))
+            self._root = fromstring(str(content))
 
-            return self.validate_by_scheme()
+            return SchemeValidator.validate_xml(self._root, self._scheme)
 
-        except ET.ParseError:
+        except ParseError:
             return False
 
     def serialize(self) -> str:
@@ -121,8 +128,8 @@ class XMLProcessor:
             :return: The configuration content as a string.
             :exceptions: None.
         '''
-        if self._root is not None:
-            return ET.tostring(self._root, encoding='utf-8').decode('utf-8')
+        if len(self._root) > 0 or self._root.text or self._root.attrib:
+            return tostring(self._root, encoding='utf-8').decode('utf-8')
 
         return ''
 
@@ -134,35 +141,29 @@ class XMLProcessor:
             :return: True if successful, otherwise False.
             :exceptions: None.
         '''
-        old_root = deepcopy(self._root) if self._root is not None else None
-
-        if self._root is None:
-            self._root = ET.Element(self._root_tag)
+        old_root = deepcopy(self._root)
 
         for key, value in new_data.items():
             if key == '__root__':
                 continue
 
-            parent_tag = self._scheme.get(key) if self._scheme is not None else None
-
+            parent_tag = self._scheme.get(key)
             xpath_query = f'./{parent_tag}/{key}' if parent_tag else f'./{key}'
             node = self._root.find(xpath_query)
 
             if node is not None:
                 node.text = str(value)
-            else:
-                if parent_tag:
-                    parent_node = self._root.find(f'./{parent_tag}')
-                    if parent_node is None:
-                        parent_node = ET.SubElement(self._root, parent_tag)
+                continue
 
-                    child_node = ET.SubElement(parent_node, key)
-                    child_node.text = str(value)
-                else:
-                    child_node = ET.SubElement(self._root, key)
-                    child_node.text = str(value)
+            container = self._root
+            if parent_tag:
+                found_parent = self._root.find(f'./{parent_tag}')
+                container = found_parent if found_parent is not None else SubElement(self._root, parent_tag)
 
-        if not self.validate_by_scheme():
+            child_node = SubElement(container, key)
+            child_node.text = str(value)
+
+        if not SchemeValidator.validate_xml(self._root, self._scheme):
             self._root = old_root
 
             return False
@@ -176,10 +177,7 @@ class XMLProcessor:
             :return: The dictionary with configuration information.
             :exceptions: None.
         '''
-        if self._root is None:
-            return {}
-
-        if self._scheme is not None:
+        if self._scheme:
             result: dict[str, str] = {}
 
             for key, parent in self._scheme.items():
@@ -197,30 +195,6 @@ class XMLProcessor:
             return result
 
         return {child.tag: child.text.strip() for child in self._root if child.text is not None}
-
-    def validate_by_scheme(self) -> bool:
-        '''
-            Validates the internal parsed data structure against the provided scheme.
-
-            :return: True if successful, otherwise False.
-            :exceptions: None.
-        '''
-        if self._root is None:
-            return False
-
-        if self._scheme is None:
-            return True
-
-        for key, parent in self._scheme.items():
-            if key == '__root__':
-                continue
-
-            xpath_query = f'./{parent}/{key}' if parent else f'./{key}'
-
-            if self._root.find(xpath_query) is None:
-                return False
-
-        return True
 
     def __str__(self) -> str:
         '''

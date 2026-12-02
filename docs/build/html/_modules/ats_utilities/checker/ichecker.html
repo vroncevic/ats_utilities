@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    ichecker.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -62,16 +62,11 @@
 
 <span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.format.iformat_validator</span> <span class="kn">import</span> <span class="n">IFormatValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.type.itype_validator</span> <span class="kn">import</span> <span class="n">ITypeValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.context.icontext_provider</span> <span class="kn">import</span> <span class="n">IContextProvider</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.reporter.icheck_reporter</span> <span class="kn">import</span> <span class="n">ICheckReporter</span>
-
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -90,10 +85,6 @@
 <span class="sd">            :methods:</span>
 <span class="sd">                | get_bundle - Gets the current checker configuration bundle.</span>
 <span class="sd">                | update_bundle - Updates the checker configuration bundle.</span>
-<span class="sd">                | get_format_validator - Returns the format validator that is used in the validation of parameters.</span>
-<span class="sd">                | get_type_validator - Returns the type validator that is used in the validation of parameters.</span>
-<span class="sd">                | get_context_provider - Returns the context provider that is used in the validation of parameters.</span>
-<span class="sd">                | get_check_reporter - Returns the check reporter that is used in the validation of parameters.</span>
 <span class="sd">                | validates_parameters - Validates the parameters that are used by method(s) or function(s).</span>
 <span class="sd">                | is_initialized - Checks if the checker is initialized.</span>
 <span class="sd">                | __str__ - Returns the checker as a string representation.</span>
@@ -117,50 +108,6 @@
 <span class="sd">            Updates the checker configuration bundle.</span>
 
 <span class="sd">            :param bundle: The checker configuration bundle.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IChecker.get_format_validator">
-<a class="viewcode-back" href="../../../ats_utilities.checker.ichecker.html#ats_utilities.checker.ichecker.IChecker.get_format_validator">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_format_validator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IFormatValidator</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the format validator that is used in the validation of parameters.</span>
-
-<span class="sd">            :return: The format validator that is used in the validation of parameters.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IChecker.get_type_validator">
-<a class="viewcode-back" href="../../../ats_utilities.checker.ichecker.html#ats_utilities.checker.ichecker.IChecker.get_type_validator">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_type_validator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ITypeValidator</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the type validator that is used in the validation of parameters.</span>
-
-<span class="sd">            :return: The type validator that is used in the validation of parameters.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IChecker.get_context_provider">
-<a class="viewcode-back" href="../../../ats_utilities.checker.ichecker.html#ats_utilities.checker.ichecker.IChecker.get_context_provider">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_context_provider</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IContextProvider</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the context provider that is used in the validation of parameters.</span>
-
-<span class="sd">            :return: The context provider that is used in the validation of parameters.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IChecker.get_check_reporter">
-<a class="viewcode-back" href="../../../ats_utilities.checker.ichecker.html#ats_utilities.checker.ichecker.IChecker.get_check_reporter">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_check_reporter</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ICheckReporter</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the check reporter that is used in the validation of parameters.</span>
-
-<span class="sd">            :return: The check reporter that is used in the validation of parameters.</span>
 <span class="sd">        &#39;&#39;&#39;</span></div>
 
 

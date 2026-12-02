@@ -4,7 +4,7 @@
 Module
     opt_validator_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,8 @@ import unittest
 
 from ats_utilities.logger.setup.options import LoggerBundleOptions
 from ats_utilities.logger.setup.opt_validator import LoggerBundleOptionsValidator
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 
 class LoggerOptionsValidatorTest(unittest.TestCase):

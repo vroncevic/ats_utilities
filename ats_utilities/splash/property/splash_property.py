@@ -4,7 +4,7 @@
 Module
     splash_property.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -29,16 +29,15 @@ from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.context.validator import ContextBundleValidator
 from ats_utilities.info.setup.keys import InfoBundleKeys
 from ats_utilities.info.setup.expose import InfoExpose
-from ats_utilities.utils.dicts import is_present_key
 from ats_utilities.utils.reflection import to_str
 from ats_utilities.checker.proxy_validator import mcheck
 from ats_utilities.reporter.proxy_reporter import vreport
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -63,6 +62,7 @@ class SplashProperty:
                 | __init__ - Initializes the SplashProperty.
                 | settings - Property method for get/set splash keys.
                 | is_settings_enabled - Checks if settings are enabled.
+                | get_logo - Returns application/tool/script logo path.
                 | __str__ - Returns the splash property as a string representation.
     '''
 
@@ -130,20 +130,15 @@ class SplashProperty:
                 | ATSRuntimeError:   The decorator is used on a non-class method.
                 | ATSAttributeError: The class does not provide a '_checker' object.
         '''
-        is_name_present: bool = is_present_key(settings, InfoBundleKeys.ATS_NAME)
-        is_repository_present: bool = is_present_key(settings, InfoBundleKeys.ATS_REPOSITORY)
-        is_organization_present: bool = is_present_key(settings, InfoBundleKeys.ATS_ORGANIZATION)
-        is_logo_present: bool = is_present_key(settings, InfoBundleKeys.ATS_LOGO_PATH)
-        is_github_present: bool = is_present_key(settings, InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE)
+        self._settings[SplashProperty.NAME_SETTING] = InfoExpose.get_optional(settings, InfoBundleKeys.ATS_NAME)
+        self._settings[SplashProperty.REPOSITORY_SETTING] = InfoExpose.get_optional(settings, InfoBundleKeys.ATS_REPOSITORY)
+        self._settings[SplashProperty.ORGANIZATION_SETTING] = InfoExpose.get_optional(settings, InfoBundleKeys.ATS_ORGANIZATION)
+        self._settings[SplashProperty.LOGO_SETTING] = InfoExpose.get_optional(settings, InfoBundleKeys.ATS_LOGO_PATH)
+        self._settings[SplashProperty.GITHUB_SETTING] = InfoExpose.get_optional(settings, InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE)
 
-        self._settings[SplashProperty.NAME_SETTING] = InfoExpose.get_name(settings) if is_name_present else None
-        self._settings[SplashProperty.REPOSITORY_SETTING] = InfoExpose.get_repository(settings) if is_repository_present else None
-        self._settings[SplashProperty.ORGANIZATION_SETTING] = InfoExpose.get_organization(settings) if is_organization_present else None
-        self._settings[SplashProperty.LOGO_SETTING] = InfoExpose.get_logo_path(settings) if is_logo_present else None
-        self._settings[SplashProperty.GITHUB_SETTING] = InfoExpose.get_use_github_infrastructure(settings) if is_github_present else None
-
-        if self._settings[SplashProperty.NAME_SETTING] is not None:
-            self._settings[SplashProperty.ENABLED_SETTING] = True
+        self._settings[SplashProperty.ENABLED_SETTING] = (
+            self._settings[SplashProperty.NAME_SETTING] is not None
+        )
 
     def is_settings_enabled(self) -> bool:
         '''
@@ -154,33 +149,6 @@ class SplashProperty:
         '''
         return self._settings[SplashProperty.ENABLED_SETTING]
 
-    def get_name(self) -> str | None:
-        '''
-            Returns application/tool/script name.
-
-            :return: Application/tool/script name | None.
-            :exceptions: None.
-        '''
-        return self._settings[SplashProperty.NAME_SETTING]
-
-    def get_repository(self) -> str | None:
-        '''
-            Returns application/tool/script repository.
-
-            :return: Application/tool/script repository | None.
-            :exceptions: None.
-        '''
-        return self._settings[SplashProperty.REPOSITORY_SETTING]
-
-    def get_organization(self) -> str | None:
-        '''
-            Returns application/tool/script organization.
-
-            :return: Application/tool/script organization | None.
-            :exceptions: None.
-        '''
-        return self._settings[SplashProperty.ORGANIZATION_SETTING]
-
     def get_logo(self) -> str | None:
         '''
             Returns application/tool/script logo path.
@@ -189,15 +157,6 @@ class SplashProperty:
             :exceptions: None.
         '''
         return self._settings[SplashProperty.LOGO_SETTING]
-
-    def get_use_github_infrastructure(self) -> bool:
-        '''
-            Returns True if application/tool/script uses github infrastructure.
-
-            :return: True if application/tool/script uses github infrastructure, False otherwise.
-            :exceptions: None.
-        '''
-        return self._settings[SplashProperty.GITHUB_SETTING]
 
     def __str__(self) -> str:
         '''

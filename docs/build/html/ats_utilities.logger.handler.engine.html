@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>engine.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -70,7 +70,7 @@ Provides an API for managing the logger output handlers.</p>
 </dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="ats_utilities.logger.handler.engine.LogHandlerManager">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.logger.handler.engine.</span></span><span class="sig-name descname"><span class="pre">LogHandlerManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">IUnderlyingLogger</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/logger/handler/engine.html#LogHandlerManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.handler.engine.LogHandlerManager" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.logger.handler.engine.</span></span><span class="sig-name descname"><span class="pre">LogHandlerManager</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">logger</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Logger</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">formatter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.logger.formatter.iformatter.html#ats_utilities.logger.formatter.iformatter.ILogFormatter" title="ats_utilities.logger.formatter.iformatter.ILogFormatter"><span class="pre">ILogFormatter</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/logger/handler/engine.html#LogHandlerManager"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.logger.handler.engine.LogHandlerManager" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Defines the LogHandlerManager class with attribute(s) and method(s).
 Provides an API for managing the logger output handlers.</p>
@@ -79,7 +79,8 @@ Provides an API for managing the logger output handlers.</p>
 <div><dl class="field-list">
 <dt class="field-odd">attributes<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">_logger - The logger to be managed.</div>
+<div class="line">_logger - The underlying standard logger to be managed.</div>
+<div class="line">_formatter - The log formatter for attached handlers.</div>
 </div>
 </dd>
 <dt class="field-even">methods<span class="colon">:</span></dt>
@@ -93,8 +94,13 @@ Provides an API for managing the logger output handlers.</p>
 </dl>
 </div></blockquote>
 <dl class="py attribute">
+<dt class="sig sig-object py" id="ats_utilities.logger.handler.engine.LogHandlerManager._formatter">
+<span class="sig-name descname"><span class="pre">_formatter</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.logger.formatter.iformatter.html#ats_utilities.logger.formatter.iformatter.ILogFormatter" title="ats_utilities.logger.formatter.iformatter.ILogFormatter"><span class="pre">ILogFormatter</span></a></em><a class="headerlink" href="#ats_utilities.logger.handler.engine.LogHandlerManager._formatter" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="ats_utilities.logger.handler.engine.LogHandlerManager._logger">
-<span class="sig-name descname"><span class="pre">_logger</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">IUnderlyingLogger</span></em><a class="headerlink" href="#ats_utilities.logger.handler.engine.LogHandlerManager._logger" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">_logger</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Logger</span></em><a class="headerlink" href="#ats_utilities.logger.handler.engine.LogHandlerManager._logger" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -144,6 +150,7 @@ Provides an API for managing the logger output handlers.</p>
     <ul>
 <li><a class="reference internal" href="#">ats_utilities.logger.handler.engine module</a><ul>
 <li><a class="reference internal" href="#ats_utilities.logger.handler.engine.LogHandlerManager"><code class="docutils literal notranslate"><span class="pre">LogHandlerManager</span></code></a><ul>
+<li><a class="reference internal" href="#ats_utilities.logger.handler.engine.LogHandlerManager._formatter"><code class="docutils literal notranslate"><span class="pre">LogHandlerManager._formatter</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.handler.engine.LogHandlerManager._logger"><code class="docutils literal notranslate"><span class="pre">LogHandlerManager._logger</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.handler.engine.LogHandlerManager.set_log_file"><code class="docutils literal notranslate"><span class="pre">LogHandlerManager.set_log_file()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.logger.handler.engine.LogHandlerManager.set_stdout"><code class="docutils literal notranslate"><span class="pre">LogHandlerManager.set_stdout()</span></code></a></li>

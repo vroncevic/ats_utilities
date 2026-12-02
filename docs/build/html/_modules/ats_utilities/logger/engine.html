@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -60,21 +60,19 @@
 
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">replace</span>
+
 <span class="kn">from</span> <span class="nn">ats_utilities.logger.setup.bundle</span> <span class="kn">import</span> <span class="n">LoggerBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.logger.underlying.iunderlying</span> <span class="kn">import</span> <span class="n">IUnderlyingLogger</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.logger.setup.validator</span> <span class="kn">import</span> <span class="n">LoggerBundleValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.logger.formatter.iformatter</span> <span class="kn">import</span> <span class="n">ILogFormatter</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.logger.buffer.ibuffer</span> <span class="kn">import</span> <span class="n">ILogBuffer</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.logger.handler.ihandler_manager</span> <span class="kn">import</span> <span class="n">ILogHandlerManager</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.logger.processor.imessage_processor</span> <span class="kn">import</span> <span class="n">IMessageProcessor</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions</span> <span class="kn">import</span> <span class="n">ATSValueError</span><span class="p">,</span> <span class="n">ATSTypeError</span>
+<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_value_error</span> <span class="kn">import</span> <span class="n">ATSValueError</span>
+<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_type_error</span> <span class="kn">import</span> <span class="n">ATSTypeError</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.0.0&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -90,34 +88,20 @@
 <span class="sd">        It defines:</span>
 
 <span class="sd">            :attributes:</span>
-<span class="sd">                | _logger - The logger.</span>
-<span class="sd">                | _formatter - The formatter for log messages.</span>
-<span class="sd">                | _buffer - The buffer for early logs.</span>
-<span class="sd">                | _handler_manager - The manager for log output handlers.</span>
-<span class="sd">                | _message_processor - The message processor.</span>
-<span class="sd">                | _has_file_handler - The flag indicating if the logger has a file handler.</span>
-<span class="sd">                | _is_initialized - The flag indicating if the logger is initialized.</span>
+<span class="sd">                | _bundle - The immutable LoggerBundle containing logger collaborators.</span>
+<span class="sd">                | _is_output_ready - Indicates if an output handler is active or buffering stopped.</span>
+<span class="sd">                | _is_initialized - Indicates if the logger is initialized.</span>
 <span class="sd">            :methods:</span>
 <span class="sd">                | __init__ - Initializes the logger.</span>
 <span class="sd">                | get_bundle - Gets the current logger configuration bundle.</span>
-<span class="sd">                | is_initialized - Checks if the logger is initialized.</span>
 <span class="sd">                | update_bundle - Updates the logger configuration bundle.</span>
-<span class="sd">                | _apply_bundle - Applies bundle configuration to instance attributes.</span>
-<span class="sd">                | set_level - Sets the log level.</span>
-<span class="sd">                | _flush_buffer - Flushes the log buffer.</span>
-<span class="sd">                | set_log_file - Configures the output handler to output to the log file.</span>
-<span class="sd">                | set_stdout - Configures the output handler to output to the standard output.</span>
-<span class="sd">                | stop_buffering - Stops the log buffering.</span>
+<span class="sd">                | configure_output - Configures output handlers, log level, and buffering.</span>
 <span class="sd">                | write_log - Writes the message to the log output.</span>
 <span class="sd">                | __str__ - Returns the logger as a string representation.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
 
-    <span class="n">_logger</span><span class="p">:</span> <span class="n">IUnderlyingLogger</span>
-    <span class="n">_formatter</span><span class="p">:</span> <span class="n">ILogFormatter</span>
-    <span class="n">_buffer</span><span class="p">:</span> <span class="n">ILogBuffer</span>
-    <span class="n">_handler_manager</span><span class="p">:</span> <span class="n">ILogHandlerManager</span>
-    <span class="n">_message_processor</span><span class="p">:</span> <span class="n">IMessageProcessor</span>
-    <span class="n">_has_file_handler</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">_bundle</span><span class="p">:</span> <span class="n">LoggerBundle</span>
+    <span class="n">_is_output_ready</span><span class="p">:</span> <span class="nb">bool</span>
     <span class="n">_is_initialized</span><span class="p">:</span> <span class="nb">bool</span>
 
     <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">own</span><span class="p">:</span> <span class="n">LoggerBundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -133,8 +117,9 @@
 <span class="sd">        &#39;&#39;&#39;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_is_initialized</span> <span class="o">=</span> <span class="kc">False</span>
         <span class="n">LoggerBundleValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">own</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_apply_bundle</span><span class="p">(</span><span class="n">own</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_is_initialized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">has_handlers</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span> <span class="o">=</span> <span class="n">own</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_is_output_ready</span> <span class="o">=</span> <span class="n">own</span><span class="o">.</span><span class="n">has_file_handler</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_is_initialized</span> <span class="o">=</span> <span class="n">own</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">has_handlers</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Logger.get_bundle">
 <a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger.get_bundle">[docs]</a>
@@ -145,26 +130,7 @@
 <span class="sd">            :return: The LoggerBundle containing the current logger setup.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="n">LoggerBundle</span><span class="p">(</span>
-            <span class="n">logger</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="p">,</span>
-            <span class="n">formatter</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_formatter</span><span class="p">,</span>
-            <span class="n">buffer</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="p">,</span>
-            <span class="n">handler_manager</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_handler_manager</span><span class="p">,</span>
-            <span class="n">message_processor</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_message_processor</span><span class="p">,</span>
-            <span class="n">has_file_handler</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_has_file_handler</span>
-        <span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Logger.is_initialized">
-<a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger.is_initialized">[docs]</a>
-    <span class="k">def</span> <span class="nf">is_initialized</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Checks if the logger is initialized.</span>
-
-<span class="sd">            :return: True if successful, otherwise False.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_initialized</span></div>
+        <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="p">,</span> <span class="n">has_file_handler</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_is_output_ready</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Logger.update_bundle">
@@ -179,8 +145,9 @@
 <span class="sd">        &#39;&#39;&#39;</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">LoggerBundleValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">bundle</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_apply_bundle</span><span class="p">(</span><span class="n">bundle</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_is_initialized</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">has_handlers</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span> <span class="o">=</span> <span class="n">bundle</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_is_output_ready</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">has_file_handler</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_is_initialized</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">has_handlers</span><span class="p">()</span>
 
             <span class="k">return</span> <span class="kc">True</span>
 
@@ -188,95 +155,50 @@
             <span class="k">return</span> <span class="kc">False</span></div>
 
 
-<div class="viewcode-block" id="Logger._apply_bundle">
-<a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger._apply_bundle">[docs]</a>
-    <span class="k">def</span> <span class="nf">_apply_bundle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">bundle</span><span class="p">:</span> <span class="n">LoggerBundle</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="viewcode-block" id="Logger.configure_output">
+<a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger.configure_output">[docs]</a>
+    <span class="k">def</span> <span class="nf">configure_output</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">log_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">use_stdout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">stop_buffering</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Applies bundle configuration to instance attributes.</span>
+<span class="sd">            Configures output handlers, log level, and buffering state.</span>
 
-<span class="sd">            :param bundle: The logger bundle with logger and logging parameters.</span>
+<span class="sd">            :param log_file: Optional log file path to attach.</span>
+<span class="sd">            :param use_stdout: Whether to attach a stdout stream handler.</span>
+<span class="sd">            :param level: Optional logging level to set.</span>
+<span class="sd">            :param stop_buffering: Whether to flush and stop early log buffering.</span>
+<span class="sd">            :return: True if configuration succeeded, otherwise False.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">logger</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_formatter</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">formatter</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">buffer</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_handler_manager</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">handler_manager</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_message_processor</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">message_processor</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_has_file_handler</span> <span class="o">=</span> <span class="n">bundle</span><span class="o">.</span><span class="n">has_file_handler</span></div>
+        <span class="k">if</span> <span class="n">level</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">set_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span>
 
+        <span class="k">if</span> <span class="n">log_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">handler_manager</span><span class="o">.</span><span class="n">set_log_file</span><span class="p">(</span><span class="n">log_file</span><span class="p">):</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_is_output_ready</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">is_enabled</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">flush</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
 
-<div class="viewcode-block" id="Logger.set_level">
-<a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger.set_level">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Sets the log level.</span>
+        <span class="k">if</span> <span class="n">use_stdout</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">handler_manager</span><span class="o">.</span><span class="n">set_stdout</span><span class="p">():</span>
+                <span class="k">return</span> <span class="kc">False</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_is_output_ready</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">is_enabled</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">flush</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
 
-<span class="sd">            :param level: The log level.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">set_level</span><span class="p">(</span><span class="n">level</span><span class="p">)</span></div>
+        <span class="k">if</span> <span class="n">stop_buffering</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_output_ready</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">is_enabled</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">flush</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">logger</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_is_output_ready</span> <span class="o">=</span> <span class="kc">True</span>
 
-
-<div class="viewcode-block" id="Logger._flush_buffer">
-<a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger._flush_buffer">[docs]</a>
-    <span class="k">def</span> <span class="nf">_flush_buffer</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Flushes buffered messages to the logger.</span>
-
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_file_handler</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="o">.</span><span class="n">is_enabled</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="o">.</span><span class="n">flush</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">log</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Logger.set_log_file">
-<a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger.set_log_file">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_log_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Sets the log file.</span>
-
-<span class="sd">            :param log_file: The log file path.</span>
-<span class="sd">            :return: True if successful, otherwise False.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handler_manager</span><span class="o">.</span><span class="n">set_log_file</span><span class="p">(</span><span class="n">log_file</span><span class="p">):</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_has_file_handler</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_flush_buffer</span><span class="p">()</span>
-
-            <span class="k">return</span> <span class="kc">True</span>
-
-        <span class="k">return</span> <span class="kc">False</span></div>
-
-
-<div class="viewcode-block" id="Logger.set_stdout">
-<a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger.set_stdout">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_stdout</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Configures the output handler to output to the standard output.</span>
-
-<span class="sd">            :return: True if successful, otherwise False.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_handler_manager</span><span class="o">.</span><span class="n">set_stdout</span><span class="p">():</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_has_file_handler</span> <span class="o">=</span> <span class="kc">True</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_flush_buffer</span><span class="p">()</span>
-
-            <span class="k">return</span> <span class="kc">True</span>
-
-        <span class="k">return</span> <span class="kc">False</span></div>
-
-
-<div class="viewcode-block" id="Logger.stop_buffering">
-<a class="viewcode-back" href="../../../ats_utilities.logger.engine.html#ats_utilities.logger.engine.Logger.stop_buffering">[docs]</a>
-    <span class="k">def</span> <span class="nf">stop_buffering</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Stops the log buffering.</span>
-
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_flush_buffer</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_has_file_handler</span> <span class="o">=</span> <span class="kc">True</span></div>
+        <span class="k">return</span> <span class="kc">True</span></div>
 
 
 <div class="viewcode-block" id="Logger.write_log">
@@ -292,12 +214,12 @@
         <span class="k">if</span> <span class="ow">not</span> <span class="n">message</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="k">return</span>
 
-        <span class="n">processed_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_message_processor</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+        <span class="n">processed_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">message_processor</span><span class="o">.</span><span class="n">process</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_has_file_handler</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="o">.</span><span class="n">is_enabled</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_buffer</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">processed_message</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_is_output_ready</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">is_enabled</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">buffer</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">processed_message</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">processed_message</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_bundle</span><span class="o">.</span><span class="n">logger</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">level</span><span class="p">,</span> <span class="n">processed_message</span><span class="p">)</span></div>
 
 
     <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>

@@ -4,7 +4,7 @@
 Module
     registry_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -30,7 +30,8 @@ from ats_utilities.checker.context.engine import ContextProvider
 from ats_utilities.checker.format.engine import FormatValidator
 from ats_utilities.checker.reporter.engine import CheckReporter
 from ats_utilities.checker.type.engine import TypeValidator
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 
 class RegistryTest(unittest.TestCase):
@@ -40,10 +41,10 @@ class RegistryTest(unittest.TestCase):
     '''
 
     def test_create_bundle_with_args(self) -> None:
-        format_validator = FormatValidator()
-        type_validator = TypeValidator()
-        context_provider = ContextProvider()
-        check_reporter = CheckReporter()
+        format_validator = FormatValidator(FormatValidator.EXPECTED_SEPARATOR)
+        type_validator = TypeValidator(TypeValidator.DEFAULT_TYPES)
+        context_provider = ContextProvider(ContextProvider.DEFAULT_STACK_INDEX_CALLER)
+        check_reporter = CheckReporter(CheckReporter.DEFAULT_MESSAGES)
 
         bundle = CheckerBundleRegistry.create_bundle(
             dependencies=CheckerBundleDependencies(

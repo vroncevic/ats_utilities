@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,33 +24,34 @@ from __future__ import annotations
 
 from os import makedirs
 from os.path import dirname, join
-from tarfile import open as tar_open
+from pathlib import Path
+from tarfile import TarError, open as tar_open
 
-from ats_utilities.generation.tar.data import TarData, TarMemberData
-from ats_utilities.generation.tar.data_validator import (
-    TarDataValidator, TarMemberDataValidator
-)
+from ats_utilities.generation.tar.data import TarData
+from ats_utilities.generation.tar.member_data import TarMemberData
+from ats_utilities.generation.tar.data_validator import TarDataValidator
+from ats_utilities.generation.tar.member_data_validator import TarMemberDataValidator
 from ats_utilities.generation.template.itemplate_processor import ITemplateProcessor
 from ats_utilities.utils.reflection import to_str
-from ats_utilities.utils.files import (
-    normalize_path,
-    resolve_relative_path,
-    is_excluded_path,
-    apply_path_replacements,
-    write_content
+from ats_utilities.utils.files import write_content
+from ats_utilities.utils.paths import (
+    is_excluded_path, normalize_path, resolve_relative_path
 )
+from ats_utilities.utils.path_replacer import apply_path_replacements
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.context.validator import ContextBundleValidator
-from ats_utilities.exceptions import ATSGeneratorError
+from ats_utilities.exceptions.ats_generator_error import ATSGeneratorError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.validation.check_value import not_satisfied, not_none
 from ats_utilities.validation.check_type import istype
 from ats_utilities.exceptions.format_error import format_error_raw
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -129,6 +130,60 @@ class TarProcessor:
                     f'the error writing to file {data.dest_full_path}'
                 )
 
+    def resolve_member_destination(
+        self,
+        member_name: str,
+        data: TarData,
+        source_dir_clean: str,
+        target_root: Path
+    ) -> str | None:
+        '''
+            Resolves and validates the destination path for a single archive member.
+
+            :param member_name: Raw member path inside the archive.
+            :param data: The TarData configuration.
+            :param source_dir_clean: Normalized source directory prefix.
+            :param target_root: Resolved absolute target root directory.
+            :return: Validated destination path, or None if member should be skipped.
+            :exceptions:
+                | ATSGeneratorError: If path traversal is detected.
+        '''
+        ctx: str = 'tar_processor::process(...)'
+        msg_path_err: str = f'the error normalizing path {member_name} in tar {data.archive_path}'
+        normalized_name = normalize_path(member_name, ctx, msg_path_err)
+
+        msg_resolve_err: str = (
+            f'the error resolving relative path {normalized_name} with source dir {source_dir_clean}'
+        )
+        rel_path = resolve_relative_path(normalized_name, source_dir_clean, ctx, msg_resolve_err)
+
+        if not rel_path:
+            return None
+
+        msg_exclude_err: str = (
+            f'the error checking for excluded path {rel_path} with patterns {data.exclude_patterns}'
+        )
+        if is_excluded_path(rel_path, data.exclude_patterns, ctx, msg_exclude_err):
+            return None
+
+        msg_replace_err: str = (
+            f'the error applying path replacements to {rel_path} with patterns {data.path_replacements}'
+        )
+        dest_rel_path = apply_path_replacements(
+            rel_path, data.path_replacements, data.vals, ctx, msg_replace_err
+        )
+
+        dest_full_path = join(data.target_dir, dest_rel_path)
+        if not Path(dest_full_path).resolve().is_relative_to(target_root):
+            not_satisfied(
+                True,
+                ctx,
+                f'path traversal detected in archive member: {member_name}',
+                ATSGeneratorError
+            )
+
+        return dest_full_path
+
     def process(self, data: TarData) -> None:
         '''
             Processes the tar archive members.
@@ -140,48 +195,27 @@ class TarProcessor:
                 |                its attributes must be instances of their respective types.
         '''
         ctx: str = 'tar_processor::process(...)'
+        TarDataValidator.validate(data)
+        target_root: Path = Path(data.target_dir).resolve()
+
         try:
-            TarDataValidator.validate(data)
             makedirs(data.target_dir, exist_ok=True)
 
             with tar_open(data.archive_path, 'r:gz') as tar:
                 source_dir_clean = normalize_path(data.source_dir, ctx)
-
-                for member in tar.getmembers():
-                    msg_path_err: str = f'the error normalizing path {member.name} in tar {data.archive_path}'
-                    normalized_name = normalize_path(member.name, ctx, msg_path_err)
-
-                    msg_resolve_path_err: str = f'the error resolving relative path {normalized_name}'
-                    msg_resolve_path_err_with_source: str = f'{msg_resolve_path_err} with source dir {source_dir_clean}'
-                    rel_path = resolve_relative_path(
-                        normalized_name, source_dir_clean, ctx, msg_resolve_path_err_with_source
-                    )
-
-                    if rel_path is None or not rel_path:
-                        continue
-
-                    msg_exclude_path_err: str = f'the error checking for excluded path {rel_path}'
-                    msg_exclude_path_err_with_patterns: str = f'{msg_exclude_path_err} with patterns {data.exclude_patterns}'
-
-                    if is_excluded_path(rel_path, data.exclude_patterns, ctx, msg_exclude_path_err_with_patterns):
-                        continue
-
-                    msg_path_replace_err: str = f'the error applying path replacements to {rel_path}'
-                    msg_path_replace_err_with_patterns: str = f'{msg_path_replace_err} with patterns {data.path_replacements}'
-                    dest_rel_path = apply_path_replacements(
-                        rel_path, data.path_replacements, data.vals, ctx, msg_path_replace_err_with_patterns
-                    )
-
-                    dest_full_path = join(data.target_dir, dest_rel_path)
-
+                member_pairs: list[tuple[object, str]] = [
+                    (member, dest)
+                    for member in tar.getmembers()
+                    if (dest := self.resolve_member_destination(member.name, data, source_dir_clean, target_root))
+                ]
+                for member, dest_full_path in member_pairs:
                     self.process_tar_member(
                         TarMemberData(tar=tar, member=member, dest_full_path=dest_full_path, vals=data.vals)
                     )
 
-        except Exception as exc:
+        except (OSError, TarError, RuntimeError, ATSValueError, ATSTypeError) as exc:
             msg: str = format_error_raw(exc, self._context.verbose)
-            msg_fail: str = f'the process execution failed: {msg}'
-            not_satisfied(True, ctx, msg_fail, ATSGeneratorError)
+            raise ATSGeneratorError(f'{ctx}: the process execution failed: {msg}') from exc
 
     def is_initialized(self) -> bool:
         '''

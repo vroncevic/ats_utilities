@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    keys.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -67,10 +67,10 @@
 <span class="kn">from</span> <span class="nn">ats_utilities.context.bundle</span> <span class="kn">import</span> <span class="n">ContextBundle</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -102,6 +102,16 @@
     <span class="c1"># Option Keys</span>
     <span class="n">OPTION_CONTEXT_BUNDLE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;context_bundle&#39;</span>
 
+    <span class="n">_DEPENDENCY_TO_TYPE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]]</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">({</span>
+        <span class="n">DEPENDENCY_SCHEME_LOADER</span><span class="p">:</span> <span class="n">ISchemeLoader</span><span class="p">,</span>
+        <span class="n">DEPENDENCY_TAR_PROCESSOR</span><span class="p">:</span> <span class="n">ITarProcessor</span><span class="p">,</span>
+        <span class="n">DEPENDENCY_CONTEXT_BUNDLE</span><span class="p">:</span> <span class="n">ContextBundle</span><span class="p">,</span>
+    <span class="p">})</span>
+
+    <span class="n">_OPTION_TO_TYPE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]]</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">({</span>
+        <span class="n">OPTION_CONTEXT_BUNDLE</span><span class="p">:</span> <span class="n">ContextBundle</span><span class="p">,</span>
+    <span class="p">})</span>
+
 <div class="viewcode-block" id="GeneratorBundleKeys.get_dependency_to_type">
 <a class="viewcode-back" href="../../../../ats_utilities.generation.setup.keys.html#ats_utilities.generation.setup.keys.GeneratorBundleKeys.get_dependency_to_type">[docs]</a>
     <span class="nd">@classmethod</span>
@@ -112,11 +122,7 @@
 <span class="sd">            :return: The mapping of generator bundle dependencies to their types.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="n">MappingProxyType</span><span class="p">({</span>
-            <span class="bp">cls</span><span class="o">.</span><span class="n">DEPENDENCY_SCHEME_LOADER</span><span class="p">:</span> <span class="n">ISchemeLoader</span><span class="p">,</span>
-            <span class="bp">cls</span><span class="o">.</span><span class="n">DEPENDENCY_TAR_PROCESSOR</span><span class="p">:</span> <span class="n">ITarProcessor</span><span class="p">,</span>
-            <span class="bp">cls</span><span class="o">.</span><span class="n">DEPENDENCY_CONTEXT_BUNDLE</span><span class="p">:</span> <span class="n">ContextBundle</span><span class="p">,</span>
-        <span class="p">})</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_DEPENDENCY_TO_TYPE</span></div>
 
 
 <div class="viewcode-block" id="GeneratorBundleKeys.get_option_to_type">
@@ -129,9 +135,7 @@
 <span class="sd">            :return: The mapping of generator bundle options to their types.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="n">MappingProxyType</span><span class="p">({</span>
-            <span class="bp">cls</span><span class="o">.</span><span class="n">OPTION_CONTEXT_BUNDLE</span><span class="p">:</span> <span class="n">ContextBundle</span><span class="p">,</span>
-        <span class="p">})</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_OPTION_TO_TYPE</span></div>
 </div>
 
 </pre></div>

@@ -31,16 +31,6 @@ class ConcreteUnderlyingLogger:
     def has_handlers(self) -> bool:
         return len(self._handlers) > 0
 
-    def add_file_handler(self, log_file: str) -> bool:
-        if isinstance(log_file, str) and log_file:
-            self._handlers.append(f"file:{log_file}")
-            return True
-        return False
-
-    def add_stdout_handler(self) -> bool:
-        self._handlers.append("stdout")
-        return True
-
     def __str__(self) -> str:
         return "ConcreteUnderlyingLogger"
 
@@ -81,21 +71,9 @@ class TestIUnderlyingLogger(unittest.TestCase):
     def test_has_handlers(self) -> None:
         '''Tests has_handlers method before and after adding a handler.'''
         self.assertFalse(self.logger.has_handlers())
-        
-        self.logger.add_stdout_handler()
+
+        self.logger._handlers.append("stdout")
         self.assertTrue(self.logger.has_handlers())
-
-    def test_add_file_handler(self) -> None:
-        '''Tests add_file_handler method with valid and invalid input.'''
-        self.assertTrue(self.logger.add_file_handler("/var/log/app.log"))
-        self.assertIn("file:/var/log/app.log", self.logger._handlers)
-        
-        self.assertFalse(self.logger.add_file_handler(""))
-
-    def test_add_stdout_handler(self) -> None:
-        '''Tests add_stdout_handler method.'''
-        self.assertTrue(self.logger.add_stdout_handler())
-        self.assertIn("stdout", self.logger._handlers)
 
     def test_string_representation(self) -> None:
         '''Tests __str__ method.'''

@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -22,8 +22,8 @@ Info
 
 from __future__ import annotations
 
-from collections.abc import Sequence
-from inspect import FrameInfo, stack
+from inspect import currentframe
+from types import FrameType
 from typing import Final
 
 from ats_utilities.utils.reflection import to_str
@@ -31,10 +31,10 @@ from ats_utilities.validation.check_value import not_none
 from ats_utilities.validation.check_type import istype
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -61,23 +61,19 @@ class ContextProvider:
     DEFAULT_STACK_INDEX_CALLER: Final[int] = 2
     _stack_index_caller: int
 
-    def __init__(self, stack_index_caller: int | None = None) -> None:
+    def __init__(self, stack_index_caller: int) -> None:
         '''
             Initializes the context provider.
 
-            :param stack_index_caller: The index in the call stack to identify the caller | None.
+            :param stack_index_caller: The index in the call stack to identify the caller.
             :exceptions:
-                | ATSTypeError: The stack index caller must be an integer.
+                | ATSValueError: The stack index caller must be provided.
+                | ATSTypeError:  The stack index caller must be an integer.
         '''
-        if stack_index_caller is not None:
-            ctx: str = 'context_provider::init(...)'
-            msg_stack_index_caller_istype: str = 'the stack index caller must be an integer'
-
-            istype(stack_index_caller, int, ctx, msg_stack_index_caller_istype)
-
-            self._stack_index_caller = stack_index_caller
-        else:
-            self._stack_index_caller = self.DEFAULT_STACK_INDEX_CALLER
+        ctx: str = 'context_provider::init(...)'
+        not_none(stack_index_caller, ctx, 'the stack index caller must be provided')
+        istype(stack_index_caller, int, ctx, 'the stack index caller must be an integer')
+        self._stack_index_caller = stack_index_caller
 
     def set_stack_index_caller(self, stack_index_caller: int) -> None:
         '''
@@ -113,22 +109,29 @@ class ContextProvider:
             :return: The calling context information.
             :exceptions: None.
         '''
-        current_stack: Sequence[FrameInfo] = stack()
-        target_index: int = self._stack_index_caller
+        frame: FrameType | None = currentframe()
 
-        if target_index >= len(current_stack):
-            target_index = len(current_stack) - 1
+        if frame is None:
+            return '\nmod: <unknown>\n  def: <unknown>()'
 
-        caller: FrameInfo = current_stack[target_index]
-        func_name: str = caller.function
+        try:
+            for _ in range(self._stack_index_caller):
+                if frame.f_back is None:
+                    break
+                frame = frame.f_back
 
-        if func_name == 'wrapper' and 'func' in caller.frame.f_locals:
-            func_obj: object = caller.frame.f_locals['func']
+            filename: str = frame.f_code.co_filename
+            func_name: str = frame.f_code.co_name
 
-            if hasattr(func_obj, '__name__'):
-                func_name = func_obj.__name__
+            if func_name == 'wrapper' and 'func' in frame.f_locals:
+                func_obj: object = frame.f_locals['func']
 
-        return f'\nmod: {caller.filename}\n  def: {func_name}()'
+                if hasattr(func_obj, '__name__'):
+                    func_name = func_obj.__name__
+
+            return f'\nmod: {filename}\n  def: {func_name}()'
+        finally:
+            frame = None
 
     def __str__(self) -> str:
         '''

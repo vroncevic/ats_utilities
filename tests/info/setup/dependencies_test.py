@@ -4,7 +4,7 @@
 Module
     dependencies_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -21,46 +21,55 @@ Info
 
 from __future__ import annotations
 
-import unittest
-from unittest.mock import MagicMock
+from unittest import TestCase, main
 
+from ats_utilities.context.factory import ContextBundleFactory
+from ats_utilities.info.data import InfoData
 from ats_utilities.info.setup.dependencies import InfoBundleDependencies
-from ats_utilities.info.name.iname import IName
-from ats_utilities.info.version.iversion import IVersion
-from ats_utilities.info.licence.ilicence import ILicence
-from ats_utilities.info.build_date.ibuild_date import IBuildDate
-from ats_utilities.info.info_ok.iinfo_ok import IInfoOk
-from ats_utilities.context.bundle import ContextBundle
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-class TestInfoDependencies(unittest.TestCase):
-    """Unit tests for the InfoBundleDependencies TypedDict structure."""
+class InfoBundleDependenciesTest(TestCase):
+    '''
+        Defines unit tests for InfoBundleDependencies.
 
-    def test_info_dependencies_dict(self) -> None:
-        """Test creating and accessing InfoBundleDependencies structure."""
-        mock_name = MagicMock(spec=IName)
-        mock_version = MagicMock(spec=IVersion)
-        mock_licence = MagicMock(spec=ILicence)
-        mock_build_date = MagicMock(spec=IBuildDate)
-        mock_info_ok = MagicMock(spec=IInfoOk)
-        mock_context_bundle = MagicMock(spec=ContextBundle)
+        It defines:
 
-        deps: InfoBundleDependencies = {
-            "name": mock_name,
-            "version": mock_version,
-            "licence": mock_licence,
-            "build_date": mock_build_date,
-            "info_ok": mock_info_ok,
-            "context_bundle": mock_context_bundle
-        }
+            :methods:
+                | test_dependencies_structure - Verifies keys of InfoBundleDependencies.
+    '''
 
-        self.assertEqual(deps["name"], mock_name)
-        self.assertEqual(deps["version"], mock_version)
-        self.assertEqual(deps["licence"], mock_licence)
-        self.assertEqual(deps["build_date"], mock_build_date)
-        self.assertEqual(deps["info_ok"], mock_info_ok)
-        self.assertEqual(deps["context_bundle"], mock_context_bundle)
+    def test_dependencies_structure(self) -> None:
+        '''
+            Verifies InfoBundleDependencies stores data and context_bundle.
+
+            :exceptions: None.
+        '''
+        data = InfoData(
+            name='app',
+            version='1.0',
+            licence='GPL',
+            build_date='2026',
+            repository=None,
+            organization=None,
+            use_github=False,
+            logo=None,
+            log_file=None,
+            info_ok=True
+        )
+        ctx = ContextBundleFactory.create_bundle()
+        deps = InfoBundleDependencies(data=data, context_bundle=ctx)
+        self.assertIs(deps['data'], data)
+        self.assertIs(deps['context_bundle'], ctx)
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()

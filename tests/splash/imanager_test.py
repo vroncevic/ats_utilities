@@ -32,14 +32,8 @@ class ConcreteSplashManager:
             return True
         return False
 
-    def get_context(self) -> object:
-        return self._context
-
     def show(self) -> None:
         self._visible = True
-
-    def center(self, position: object, text: str) -> None:
-        self._centered_lines.append((position, text))
 
     def is_initialized(self) -> bool:
         return bool(self._bundle) and bool(self._context)
@@ -60,7 +54,7 @@ class TestISplashManager(unittest.TestCase):
 
     def setUp(self) -> None:
         '''Setup test environment and instance before each test.'''
-        self.mock_bundle = {"title": "ATS Utilities", "version": "3.4.7"}
+        self.mock_bundle = {"title": "ATS Utilities", "version": "3.4.8"}
         self.mock_context = {"width": 80, "height": 24}
         self.splash_manager = ConcreteSplashManager(
             bundle=self.mock_bundle,
@@ -88,20 +82,11 @@ class TestISplashManager(unittest.TestCase):
 
         self.assertFalse(self.splash_manager.update_bundle("invalid_bundle"))
 
-    def test_get_context(self) -> None:
-        '''Tests the get_context method.'''
-        self.assertEqual(self.splash_manager.get_context(), self.mock_context)
-
     def test_show(self) -> None:
         '''Tests the show method for displaying the splash screen.'''
         self.assertFalse(self.splash_manager._visible)
         self.splash_manager.show()
         self.assertTrue(self.splash_manager._visible)
-
-    def test_center(self) -> None:
-        '''Tests the center method for positioning and centering text.'''
-        self.splash_manager.center(10, "Welcome to ATS Utilities")
-        self.assertIn((10, "Welcome to ATS Utilities"), self.splash_manager._centered_lines)
 
     def test_is_initialized(self) -> None:
         '''Tests the is_initialized method.'''

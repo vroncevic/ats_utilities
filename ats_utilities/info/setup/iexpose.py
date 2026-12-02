@@ -4,7 +4,7 @@
 Module
     iexpose.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -16,8 +16,7 @@ Copyright
     You should have received a copy of the GNU General Public License along
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Defines the abstract class IInfoExpose with method(s).
-    Provides an interface for exposing helper methods to extract configuration properties.
+    Defines the IInfoExpose protocol interface.
 '''
 
 from __future__ import annotations
@@ -26,10 +25,10 @@ from collections.abc import Mapping
 from typing import Protocol, runtime_checkable
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -38,119 +37,31 @@ __status__ = 'Development'
 @runtime_checkable
 class IInfoExpose(Protocol):
     '''
-        Defines the abstract class IInfoExpose with method(s).
-        Provides an interface for exposing helper methods to extract configuration properties.
+        Defines the IInfoExpose protocol interface for safe config extraction.
 
         It defines:
 
             :methods:
-                | get_name - Returns the name of the application from the config.
-                | get_version - Returns the version of the application from the config.
-                | get_build_date - Returns the build date of the application from the config.
-                | get_licence - Returns the licence of the application from the config.
-                | get_repository - Returns the repository of the application from the config.
-                | get_organization - Returns the organization of the application from the config.
-                | get_use_github_infrastructure - Returns the use github infrastructure of the application from the config.
-                | get_logo_path - Returns the logo path of the application from the config.
-                | get_log_file - Returns the log file of the application from the config.
-                | get_info_ok - Returns the info ok of the application from the config.
+                | get_required - Returns a required property value from config mapping.
+                | get_optional - Returns an optional property value or default from config mapping.
     '''
 
     @classmethod
-    def get_name(cls, config: Mapping[str, str]) -> str:
+    def get_required(cls, config: Mapping[str, object], key: str) -> object:
         '''
-            Returns the name of the application from the config.
+            Returns a required property value from the configuration mapping.
 
             :param config: The configuration mapping.
-            :return: The name of the application if defined.
+            :param key: The configuration key to extract.
+            :return: The value associated with key.
         '''
-
 
     @classmethod
-    def get_version(cls, config: Mapping[str, str]) -> str:
+    def get_optional(cls, config: Mapping[str, object], key: str, default: object = None) -> object:
         '''
-            Returns the version of the application from the config.
+            Returns an optional property value from the configuration mapping.
 
-            :param config: The configuration mapping.
-            :return: The version of the application if defined.
-        '''
-
-
-    @classmethod
-    def get_build_date(cls, config: Mapping[str, str]) -> str:
-        '''
-            Returns the build date of the application from the config.
-
-            :param config: The configuration mapping.
-            :return: The build date of the application if defined.
-        '''
-
-
-    @classmethod
-    def get_licence(cls, config: Mapping[str, str]) -> str:
-        '''
-            Returns the licence of the application from the config.
-
-            :param config: The configuration mapping.
-            :return: The licence of the application if defined.
-        '''
-
-
-    @classmethod
-    def get_repository(cls, config: Mapping[str, str]) -> str:
-        '''
-            Returns the repository of the application from the config.
-
-            :param config: The configuration mapping.
-            :return: The repository of the application if defined.
-        '''
-
-
-    @classmethod
-    def get_organization(cls, config: Mapping[str, str]) -> str:
-        '''
-            Returns the organization of the application from the config.
-
-            :param config: The configuration mapping.
-            :return: The organization of the application if defined.
-        '''
-
-
-    @classmethod
-    def get_use_github_infrastructure(cls, config: Mapping[str, str]) -> bool:
-        '''
-            Returns the use github infrastructure of the application from the config.
-
-            :param config: The configuration mapping.
-            :return: The use github infrastructure of the application if defined.
-        '''
-
-
-    @classmethod
-    def get_logo_path(cls, config: Mapping[str, str]) -> str:
-        '''
-            Returns the logo path of the application from the config.
-
-            :param config: The configuration mapping.
-            :return: The logo path of the application if defined.
-        '''
-
-
-    @classmethod
-    def get_log_file(cls, config: Mapping[str, str]) -> str:
-        '''
-            Returns the log file of the application from the config.
-
-            :param config: The configuration mapping.
-            :return: The log file of the application if defined.
-        '''
-
-
-    @classmethod
-    def get_info_ok(cls, config: Mapping[str, str]) -> bool:
-        '''
-            Returns the info ok of the application from the config.
-
-            :param config: The configuration mapping.
-            :return: The info ok of the application if defined.
+            :param config: The configuration key to extract.
+            :param default: Fallback value when key is absent.
+            :return: The value associated with key, or default if absent.
         '''

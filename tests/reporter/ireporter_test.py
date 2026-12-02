@@ -31,21 +31,8 @@ class ConcreteReporter:
             return True
         return False
 
-    def verbose(self, is_verbose: bool, message: str) -> None:
-        if is_verbose:
-            self._reported_messages.append(("VERBOSE", message))
-
-    def success(self, message: str) -> None:
-        self._reported_messages.append(("SUCCESS", message))
-
-    def warning(self, message: str) -> None:
-        self._reported_messages.append(("WARNING", message))
-
-    def error(self, message: str) -> None:
-        self._reported_messages.append(("ERROR", message))
-
-    def set_level(self, level: int) -> None:
-        self._level = level
+    def report(self, key: str, message: str) -> None:
+        self._reported_messages.append((key, message))
 
     def is_initialized(self) -> bool:
         return bool(self._bundle)
@@ -57,7 +44,7 @@ class ConcreteReporter:
 class IncompleteReporter:
     '''Incomplete class lacking most methods from IReporter protocol.'''
 
-    def success(self, message: str) -> None:
+    def report(self, key: str, message: str) -> None:
         pass
 
 
@@ -90,28 +77,15 @@ class TestIReporter(unittest.TestCase):
 
         self.assertFalse(self.reporter.update_bundle("invalid_bundle"))
 
-    def test_verbose(self) -> None:
-        '''Tests the verbose method when the option is enabled and disabled.'''
-        self.reporter.verbose(True, "Detailed diagnostic info")
-        self.assertIn(("VERBOSE", "Detailed diagnostic info"), self.reporter._reported_messages)
-
-        self.reporter.verbose(False, "Ignored message")
-        self.assertNotIn(("VERBOSE", "Ignored message"), self.reporter._reported_messages)
-
-    def test_reporting_levels(self) -> None:
-        '''Tests the success, warning, and error methods for reporting.'''
-        self.reporter.success("Operation completed successfully")
-        self.reporter.warning("Resource usage is high")
-        self.reporter.error("Failed to connect to host")
+    def test_report(self) -> None:
+        '''Tests the report method.'''
+        self.reporter.report("SUCCESS", "Operation completed successfully")
+        self.reporter.report("WARNING", "Resource usage is high")
+        self.reporter.report("ERROR", "Failed to connect to host")
 
         self.assertIn(("SUCCESS", "Operation completed successfully"), self.reporter._reported_messages)
         self.assertIn(("WARNING", "Resource usage is high"), self.reporter._reported_messages)
         self.assertIn(("ERROR", "Failed to connect to host"), self.reporter._reported_messages)
-
-    def test_set_level(self) -> None:
-        '''Tests the set_level method.'''
-        self.reporter.set_level(3)
-        self.assertEqual(self.reporter._level, 3)
 
     def test_is_initialized(self) -> None:
         '''Tests the is_initialized method.'''

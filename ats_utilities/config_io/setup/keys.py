@@ -4,7 +4,7 @@
 Module
     keys.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -29,10 +29,10 @@ from ats_utilities.config_io.processor.iconfig_processor import IConfigProcessor
 from ats_utilities.context.bundle import ContextBundle
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -66,6 +66,18 @@ class ConfigIOBundleKeys:
     OPTION_SCHEME: ClassVar[str] = 'scheme'
     OPTION_CONTEXT_BUNDLE: ClassVar[str] = 'context_bundle'
 
+    _DEPENDENCY_TO_TYPE: ClassVar[MappingProxyType[str, type]] = MappingProxyType({
+        DEPENDENCY_FILE_PATH: str,
+        DEPENDENCY_PROCESSOR: IConfigProcessor,
+        DEPENDENCY_CONTEXT_BUNDLE: ContextBundle,
+    })
+
+    _OPTION_TO_TYPE: ClassVar[MappingProxyType[str, type]] = MappingProxyType({
+        OPTION_FILE_PATH: str,
+        OPTION_SCHEME: Mapping,
+        OPTION_CONTEXT_BUNDLE: ContextBundle,
+    })
+
     @classmethod
     def get_dependency_to_type(cls) -> MappingProxyType[str, type]:
         '''
@@ -74,11 +86,7 @@ class ConfigIOBundleKeys:
             :return: The mapping of the config I/O bundle dependencies to their types.
             :exceptions: None.
         '''
-        return MappingProxyType({
-            cls.DEPENDENCY_FILE_PATH: str,
-            cls.DEPENDENCY_PROCESSOR: IConfigProcessor,
-            cls.DEPENDENCY_CONTEXT_BUNDLE: ContextBundle,
-        })
+        return cls._DEPENDENCY_TO_TYPE
 
     @classmethod
     def get_option_to_type(cls) -> MappingProxyType[str, type]:
@@ -88,8 +96,4 @@ class ConfigIOBundleKeys:
             :return: The mapping of the config I/O bundle options to their types.
             :exceptions: None.
         '''
-        return MappingProxyType({
-            cls.OPTION_FILE_PATH: str,
-            cls.OPTION_SCHEME: Mapping,
-            cls.OPTION_CONTEXT_BUNDLE: ContextBundle,
-        })
+        return cls._OPTION_TO_TYPE

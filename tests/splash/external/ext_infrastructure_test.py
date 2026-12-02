@@ -4,7 +4,7 @@
 Module
     ext_infrastructure_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,7 +24,8 @@ from __future__ import annotations
 import unittest
 
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.splash.external.ext_infrastructure import ExtInfrastructure
 from ats_utilities.splash.property.splash_property import SplashProperty
 
@@ -42,64 +43,44 @@ class ExtInfrastructureTest(unittest.TestCase):
             SplashProperty.ORGANIZATION_SETTING: "vroncevic",
         }
 
-    def test_init(self) -> None:
+    def test_init_and_getter(self) -> None:
         context_bundle = ContextBundleFactory.create_bundle()
-        ext = ExtInfrastructure(context_bundle)
-        self.assertEqual(ext.infrastructure_property, {})
-
-    def test_getter_setter(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        ext = ExtInfrastructure(context_bundle)
         setup = self._get_valid_setup()
-        ext.infrastructure_property = setup
+        ext = ExtInfrastructure(context_bundle, setup)
         self.assertEqual(ext.infrastructure_property, setup)
 
-    def test_setter_invalid(self) -> None:
+    def test_init_invalid(self) -> None:
         context_bundle = ContextBundleFactory.create_bundle()
-        ext = ExtInfrastructure(context_bundle)
 
-        # Invalid type
+        with self.assertRaises(ATSValueError):
+            ExtInfrastructure(context_bundle, None)  # type: ignore
+
         with self.assertRaises(ATSTypeError):
-            ext.infrastructure_property = "not a mapping"  # type: ignore
+            ExtInfrastructure(context_bundle, "not a mapping")  # type: ignore
 
-        # Missing required key
         invalid_setup = self._get_valid_setup()
         del invalid_setup[SplashProperty.NAME_SETTING]
         with self.assertRaises(ATSValueError):
-            ext.infrastructure_property = invalid_setup
+            ExtInfrastructure(context_bundle, invalid_setup)
 
     def test_hyperlinks_valid(self) -> None:
         context_bundle = ContextBundleFactory.create_bundle()
-        ext = ExtInfrastructure(context_bundle)
-        ext.infrastructure_property = self._get_valid_setup()
+        ext = ExtInfrastructure(context_bundle, self._get_valid_setup())
 
         self.assertIn("ats_utilities", ext.get_info_text())
         self.assertIn("https://github.com/vroncevic/ats_utilities", ext.get_issue_text())
         self.assertIn("vroncevic", ext.get_author_text())
 
-    def test_hyperlinks_uninitialized(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        ext = ExtInfrastructure(context_bundle)
-
-        with self.assertRaises(ATSValueError):
-            ext.get_info_text()
-
-        with self.assertRaises(ATSValueError):
-            ext.get_issue_text()
-
-        with self.assertRaises(ATSValueError):
-            ext.get_author_text()
-
     def test_hyperlinks_missing_values(self) -> None:
         context_bundle = ContextBundleFactory.create_bundle()
-        ext = ExtInfrastructure(context_bundle)
-
-        # Bypass setter check using private attribute
-        ext._infrastructure_property = {
-            SplashProperty.NAME_SETTING: None,
-            SplashProperty.REPOSITORY_SETTING: None,
-            SplashProperty.ORGANIZATION_SETTING: None,
-        }
+        ext = ExtInfrastructure(
+            context_bundle,
+            {
+                SplashProperty.NAME_SETTING: None,
+                SplashProperty.REPOSITORY_SETTING: None,
+                SplashProperty.ORGANIZATION_SETTING: None,
+            }
+        )
 
         self.assertIsNone(ext.get_info_text())
         self.assertIsNone(ext.get_issue_text())
@@ -107,7 +88,7 @@ class ExtInfrastructureTest(unittest.TestCase):
 
     def test_str(self) -> None:
         context_bundle = ContextBundleFactory.create_bundle()
-        ext = ExtInfrastructure(context_bundle)
+        ext = ExtInfrastructure(context_bundle, self._get_valid_setup())
         self.assertIn("ExtInfrastructure", str(ext))
 
 

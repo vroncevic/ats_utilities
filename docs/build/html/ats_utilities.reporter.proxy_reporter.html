@@ -51,7 +51,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>proxy_reporter.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -69,16 +69,56 @@ and supports multiple message templates and variables.</p>
 </dd>
 </dl>
 <dl class="py function">
+<dt class="sig sig-object py" id="ats_utilities.reporter.proxy_reporter.format_report_messages">
+<span class="sig-prename descclassname"><span class="pre">ats_utilities.reporter.proxy_reporter.</span></span><span class="sig-name descname"><span class="pre">format_report_messages</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">compiled_templates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">self_instance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bound_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/proxy_reporter.html#format_report_messages"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.proxy_reporter.format_report_messages" title="Link to this definition">¶</a></dt>
+<dd><p>Formats all report message templates using resolved placeholder values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>compiled_templates</strong> – Sequence of (template, placeholders) tuples.</p></li>
+<li><p><strong>self_instance</strong> – The target class instance.</p></li>
+<li><p><strong>func_name</strong> – The decorated method name.</p></li>
+<li><p><strong>result</strong> – The return value of the decorated method.</p></li>
+<li><p><strong>bound_args</strong> – Bound argument mapping for the method call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of formatted messages.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="ats_utilities.reporter.proxy_reporter.get_placeholder_value">
-<span class="sig-prename descclassname"><span class="pre">ats_utilities.reporter.proxy_reporter.</span></span><span class="sig-name descname"><span class="pre">get_placeholder_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self_instance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">placeholder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">class_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/proxy_reporter.html#get_placeholder_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.proxy_reporter.get_placeholder_value" title="Link to this definition">¶</a></dt>
-<dd><p>Retrieves placeholder attribute value from the instance dict or getattr.</p>
+<span class="sig-prename descclassname"><span class="pre">ats_utilities.reporter.proxy_reporter.</span></span><span class="sig-name descname"><span class="pre">get_placeholder_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self_instance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">placeholder</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">func_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bound_args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/proxy_reporter.html#get_placeholder_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.proxy_reporter.get_placeholder_value" title="Link to this definition">¶</a></dt>
+<dd><p>Retrieves placeholder value from instance attributes, bound method arguments, or result.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>self_instance</strong> – The target class instance.</p></li>
+<li><p><strong>placeholder</strong> – The template placeholder name.</p></li>
+<li><p><strong>func_name</strong> – The decorated method name.</p></li>
+<li><p><strong>result</strong> – The return value of the decorated method.</p></li>
+<li><p><strong>bound_args</strong> – Bound argument mapping for the method call.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Resolved placeholder value or ‘None’.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="ats_utilities.reporter.proxy_reporter.vreport">
 <span class="sig-prename descclassname"><span class="pre">ats_utilities.reporter.proxy_reporter.</span></span><span class="sig-name descname"><span class="pre">vreport</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">templates</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="pre">F</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">F</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/proxy_reporter.html#vreport"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.proxy_reporter.vreport" title="Link to this definition">¶</a></dt>
 <dd><p>Decorator supporting class methods and property operations.
-Borrows the reporter object and verbose flag dynamically from the 
+Borrows the reporter object and verbose flag dynamically from the
 class instance to automatically format and report status messages.
 Supports single or multiple message templates with multiple variables.</p>
 <dl class="field-list">
@@ -114,6 +154,7 @@ Supports single or multiple message templates with multiple variables.</p>
     <h3><a href="index.html">Table of Contents</a></h3>
     <ul>
 <li><a class="reference internal" href="#">ats_utilities.reporter.proxy_reporter module</a><ul>
+<li><a class="reference internal" href="#ats_utilities.reporter.proxy_reporter.format_report_messages"><code class="docutils literal notranslate"><span class="pre">format_report_messages()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.reporter.proxy_reporter.get_placeholder_value"><code class="docutils literal notranslate"><span class="pre">get_placeholder_value()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.reporter.proxy_reporter.vreport"><code class="docutils literal notranslate"><span class="pre">vreport()</span></code></a></li>
 </ul>

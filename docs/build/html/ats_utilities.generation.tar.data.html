@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>data.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -138,65 +138,6 @@ with this program. If not, see &lt;<a class="reference external" href="http://ww
 
 </dd></dl>
 
-<dl class="py class">
-<dt class="sig sig-object py" id="ats_utilities.generation.tar.data.TarMemberData">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.generation.tar.data.</span></span><span class="sig-name descname"><span class="pre">TarMemberData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tar</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">TarFile</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">member</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">TarInfo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dest_full_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/generation/tar/data.html#TarMemberData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.tar.data.TarMemberData" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Encapsulates single tar archive member data.</p>
-<p>It defines:</p>
-<blockquote>
-<div><dl class="field-list">
-<dt class="field-odd">attributes<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="line-block">
-<div class="line">tar - The open tar archive.</div>
-<div class="line">member - The member info to process.</div>
-<div class="line">dest_full_path - The absolute destination file path.</div>
-<div class="line">vals - The computed template values for substitution.</div>
-</div>
-</dd>
-<dt class="field-even">methods<span class="colon">:</span></dt>
-<dd class="field-even"><div class="line-block">
-<div class="line">to_dict - Converts the tar member data to a dictionary.</div>
-</div>
-</dd>
-</dl>
-</div></blockquote>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.generation.tar.data.TarMemberData.dest_full_path">
-<span class="sig-name descname"><span class="pre">dest_full_path</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#ats_utilities.generation.tar.data.TarMemberData.dest_full_path" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.generation.tar.data.TarMemberData.member">
-<span class="sig-name descname"><span class="pre">member</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">TarInfo</span></em><a class="headerlink" href="#ats_utilities.generation.tar.data.TarMemberData.member" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.generation.tar.data.TarMemberData.tar">
-<span class="sig-name descname"><span class="pre">tar</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">TarFile</span></em><a class="headerlink" href="#ats_utilities.generation.tar.data.TarMemberData.tar" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.generation.tar.data.TarMemberData.to_dict">
-<span class="sig-name descname"><span class="pre">to_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/tar/data.html#TarMemberData.to_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.tar.data.TarMemberData.to_dict" title="Link to this definition">¶</a></dt>
-<dd><p>Converts the tar member data to a dictionary.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The dictionary representation of the tar member data.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.generation.tar.data.TarMemberData.vals">
-<span class="sig-name descname"><span class="pre">vals</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ats_utilities.generation.tar.data.TarMemberData.vals" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-</dd></dl>
-
 </section>
 
 
@@ -218,14 +159,6 @@ with this program. If not, see &lt;<a class="reference external" href="http://ww
 <li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarData.target_dir"><code class="docutils literal notranslate"><span class="pre">TarData.target_dir</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarData.to_dict"><code class="docutils literal notranslate"><span class="pre">TarData.to_dict()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarData.vals"><code class="docutils literal notranslate"><span class="pre">TarData.vals</span></code></a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarMemberData"><code class="docutils literal notranslate"><span class="pre">TarMemberData</span></code></a><ul>
-<li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarMemberData.dest_full_path"><code class="docutils literal notranslate"><span class="pre">TarMemberData.dest_full_path</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarMemberData.member"><code class="docutils literal notranslate"><span class="pre">TarMemberData.member</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarMemberData.tar"><code class="docutils literal notranslate"><span class="pre">TarMemberData.tar</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarMemberData.to_dict"><code class="docutils literal notranslate"><span class="pre">TarMemberData.to_dict()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.tar.data.TarMemberData.vals"><code class="docutils literal notranslate"><span class="pre">TarMemberData.vals</span></code></a></li>
 </ul>
 </li>
 </ul>

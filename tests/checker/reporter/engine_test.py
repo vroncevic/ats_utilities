@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,8 @@ import unittest
 
 from ats_utilities.checker.reporter.engine import CheckReporter
 from ats_utilities.checker.reporter.data import CheckReporterData
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 
 class CheckReporterTest(unittest.TestCase):
@@ -35,7 +36,7 @@ class CheckReporterTest(unittest.TestCase):
     '''
 
     def test_build_message_format_valid(self) -> None:
-        reporter = CheckReporter()
+        reporter = CheckReporter(CheckReporter.DEFAULT_MESSAGES)
         bundle = CheckReporterData(
             context="my_context",
             parameters_meta=[("param1", "str", "val")],
@@ -49,7 +50,7 @@ class CheckReporterTest(unittest.TestCase):
         self.assertNotIn("format wrong", msg)
 
     def test_build_message_format_with_errors(self) -> None:
-        reporter = CheckReporter()
+        reporter = CheckReporter(CheckReporter.DEFAULT_MESSAGES)
         bundle = CheckReporterData(
             context="my_context",
             parameters_meta=[("param1", "str", "val"), ("param2", "int", "not_int")],
@@ -64,17 +65,17 @@ class CheckReporterTest(unittest.TestCase):
         self.assertIn("format wrong", msg)
 
     def test_build_message_format_invalid_none(self) -> None:
-        reporter = CheckReporter()
+        reporter = CheckReporter(CheckReporter.DEFAULT_MESSAGES)
         with self.assertRaises(ATSValueError):
             reporter.build_message(None)  # type: ignore
 
     def test_build_message_format_invalid_type(self) -> None:
-        reporter = CheckReporter()
+        reporter = CheckReporter(CheckReporter.DEFAULT_MESSAGES)
         with self.assertRaises(ATSTypeError):
             reporter.build_message("invalid")  # type: ignore
 
     def test_str(self) -> None:
-        reporter = CheckReporter()
+        reporter = CheckReporter(CheckReporter.DEFAULT_MESSAGES)
         self.assertIn("CheckReporter", str(reporter))
 
 

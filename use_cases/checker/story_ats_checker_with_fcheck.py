@@ -4,7 +4,7 @@
 Module
     story_ats_checker_with_mcheck.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,21 +24,25 @@ from __future__ import annotations
 from ats_utilities.checker.engine import Checker
 from ats_utilities.checker.setup.factory import CheckerBundleFactory
 from ats_utilities.checker.proxy_validator import fcheck
-from ats_utilities.exceptions import ATSTypeError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
 
 
-@fcheck([
-    ('str:arg1', None), ('int:arg2', None), ('float:arg3', None)
-])
+_DEFAULT_CHECKER: Checker = Checker(CheckerBundleFactory.create_bundle())
+
+
+@fcheck(
+    [('str:arg1', None), ('int:arg2', None), ('float:arg3', None)],
+    checker=_DEFAULT_CHECKER
+)
 def use_case_type_error(arg1: str, arg2: int, arg3: float) -> tuple[str, int, float]:
     return  arg1, arg2, arg3
 
@@ -46,7 +50,8 @@ def use_case_type_error(arg1: str, arg2: int, arg3: float) -> tuple[str, int, fl
 print('Checker [USE-CASE: 0] Format error')
 try:
     @fcheck(
-        ('str:arg1', None)
+        ('str:arg1', None),
+        checker=_DEFAULT_CHECKER
     )
     def use_case_format_error(arg1: str, arg2: int, arg3: float) -> tuple[str, int, float]:
         return  arg1, arg2, arg3

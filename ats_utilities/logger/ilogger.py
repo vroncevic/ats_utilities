@@ -25,31 +25,27 @@ from __future__ import annotations
 from typing import Protocol, runtime_checkable
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
 
 
 @runtime_checkable
-class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
+class ILogger[ConfigType, LogFileType, LogLevelType, MessageType](Protocol):
     '''
-        Defines the abstract class ILogger with attribute(s) and method(s).
+        Defines the abstract class ILogger with method(s).
         Provides an interface for the logger.
 
         It defines:
 
             :methods:
                 | get_bundle - Gets the current logger configuration bundle.
-                | is_initialized - Checks if the logger is initialized.
                 | update_bundle - Updates the logger configuration bundle.
-                | set_level - Sets the log level.
-                | set_log_file - Configures the output handler to output to the log file.
-                | set_stdout - Configures the output handler to output to the standard output.
-                | stop_buffering - Stops the log buffering.
+                | configure_output - Configures output handlers, log level, and buffering.
                 | write_log - Writes the message to the log output.
                 | __str__ - Returns the logger as a string representation.
     '''
@@ -62,14 +58,6 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
         '''
 
 
-    def is_initialized(self) -> bool:
-        '''
-            Checks if the logger is initialized.
-
-            :return: True if successful, otherwise False.
-        '''
-
-
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
             Updates the logger configuration bundle.
@@ -79,38 +67,26 @@ class ILogger[ConfigType, LogFileType, LogLevelType, MesssageType](Protocol):
         '''
 
 
-    def set_level(self, level: LogLevelType) -> None:
+    def configure_output(
+        self,
+        *,
+        log_file: LogFileType | None = None,
+        use_stdout: bool = False,
+        level: LogLevelType | None = None,
+        stop_buffering: bool = False
+    ) -> bool:
         '''
-            Sets the log level.
+            Configures output handlers, log level, and buffering state.
 
-            :param level: The log level.
-        '''
-
-
-    def set_log_file(self, log_file: LogFileType) -> bool:
-        '''
-            Configures the output handler to output to the log file.
-
-            :param log_file: The log file.
-            :return: True if successful, otherwise False.
-        '''
-
-
-    def set_stdout(self) -> bool:
-        '''
-            Configures the output handler to output to the standard output.
-
-            :return: True if successful, otherwise False.
+            :param log_file: Optional log file path to attach.
+            :param use_stdout: Whether to attach a stdout stream handler.
+            :param level: Optional logging level to set.
+            :param stop_buffering: Whether to flush and stop early log buffering.
+            :return: True if configuration succeeded, otherwise False.
         '''
 
 
-    def stop_buffering(self) -> None:
-        '''
-            Stops log buffering.
-        '''
-
-
-    def write_log(self, level: LogLevelType, message: MesssageType) -> None:
+    def write_log(self, level: LogLevelType, message: MessageType) -> None:
         '''
             Writes the message to the log output.
 

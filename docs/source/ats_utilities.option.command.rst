@@ -9,7 +9,6 @@ Submodules
 
    ats_utilities.option.command.data
    ats_utilities.option.command.data_validator
-   ats_utilities.option.command.ioption
    ats_utilities.option.command.ioption_command
 
 Module contents

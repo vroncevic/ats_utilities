@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>engine.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -70,7 +70,7 @@ Provides the console theme for the console styling.</p>
 </dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="ats_utilities.reporter.theme.engine.ConsoleTheme">
-<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.reporter.theme.engine.</span></span><span class="sig-name descname"><span class="pre">ConsoleTheme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">palette</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/reporter/theme/engine.html#ConsoleTheme"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.theme.engine.ConsoleTheme" title="Link to this definition">¶</a></dt>
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.reporter.theme.engine.</span></span><span class="sig-name descname"><span class="pre">ConsoleTheme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">palette</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/reporter/theme/engine.html#ConsoleTheme"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.theme.engine.ConsoleTheme" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Defines the ConsoleTheme class with attribute(s) and method(s).
 Provides the console theme for the console styling.</p>
@@ -87,6 +87,7 @@ Provides the console theme for the console styling.</p>
 <dd class="field-even"><div class="line-block">
 <div class="line">__init__ - Initializes the ConsoleTheme.</div>
 <div class="line">get_color - Returns the color code from the palette.</div>
+<div class="line">format_message - Formats a sequence of message items with color and reset codes.</div>
 <div class="line">__str__ - Returns the console theme as a string representation.</div>
 </div>
 </dd>
@@ -101,6 +102,29 @@ Provides the console theme for the console styling.</p>
 <dt class="sig sig-object py" id="ats_utilities.reporter.theme.engine.ConsoleTheme._palette">
 <span class="sig-name descname"><span class="pre">_palette</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#ats_utilities.reporter.theme.engine.ConsoleTheme._palette" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ats_utilities.reporter.theme.engine.ConsoleTheme.format_message">
+<span class="sig-name descname"><span class="pre">format_message</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/theme/engine.html#ConsoleTheme.format_message"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.theme.engine.ConsoleTheme.format_message" title="Link to this definition">¶</a></dt>
+<dd><p>Formats a sequence of message items wrapped in color and reset codes.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>message</strong> – The sequence of message components.</p></li>
+<li><p><strong>color_type</strong> – The palette key for the message color.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The formatted message string, or empty string if message is empty.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">ATSValueError: The color type must be provided and found in palette.</div>
+<div class="line">ATSTypeError:  The color type must be a string.</div>
+</div>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.reporter.theme.engine.ConsoleTheme.get_color">
@@ -141,6 +165,7 @@ Provides the console theme for the console styling.</p>
 <li><a class="reference internal" href="#ats_utilities.reporter.theme.engine.ConsoleTheme"><code class="docutils literal notranslate"><span class="pre">ConsoleTheme</span></code></a><ul>
 <li><a class="reference internal" href="#ats_utilities.reporter.theme.engine.ConsoleTheme.DEFAULT_PALETTE_COLORS"><code class="docutils literal notranslate"><span class="pre">ConsoleTheme.DEFAULT_PALETTE_COLORS</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.reporter.theme.engine.ConsoleTheme._palette"><code class="docutils literal notranslate"><span class="pre">ConsoleTheme._palette</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.reporter.theme.engine.ConsoleTheme.format_message"><code class="docutils literal notranslate"><span class="pre">ConsoleTheme.format_message()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.reporter.theme.engine.ConsoleTheme.get_color"><code class="docutils literal notranslate"><span class="pre">ConsoleTheme.get_color()</span></code></a></li>
 </ul>
 </li>

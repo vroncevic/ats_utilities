@@ -10,7 +10,6 @@ Info
 from __future__ import annotations
 
 import unittest
-from typing import Any
 
 from ats_utilities.checker.reporter.icheck_reporter import ICheckReporter
 
@@ -18,7 +17,7 @@ from ats_utilities.checker.reporter.icheck_reporter import ICheckReporter
 class ConcreteCheckReporter:
     '''Mock for ICheckReporter'''
 
-    def build_message(self, data: dict[str, Any]) -> str:
+    def build_message(self, data: dict[str, object]) -> str:
         status = "PASSED" if data.get("success", False) else "FAILED"
         return f"Report Status: {status} - Details: {data.get('details', '')}"
 

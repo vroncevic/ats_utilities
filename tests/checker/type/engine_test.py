@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,7 @@ import unittest
 from collections.abc import Set
 
 from ats_utilities.checker.type.engine import TypeValidator
-from ats_utilities.exceptions import ATSTypeError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 
 class TypeValidatorTest(unittest.TestCase):
@@ -35,7 +35,7 @@ class TypeValidatorTest(unittest.TestCase):
     '''
 
     def test_init_default(self) -> None:
-        validator = TypeValidator()
+        validator = TypeValidator(TypeValidator.DEFAULT_TYPES)
         self.assertIn("Mapping", validator._abstract_types)
         self.assertIn("Sequence", validator._abstract_types)
         self.assertIn("Iterable", validator._abstract_types)
@@ -51,7 +51,7 @@ class TypeValidatorTest(unittest.TestCase):
             TypeValidator("not a mapping")  # type: ignore
 
     def test_is_match(self) -> None:
-        validator = TypeValidator()
+        validator = TypeValidator(TypeValidator.DEFAULT_TYPES)
         self.assertTrue(validator.is_match("hello", "str"))
         self.assertTrue(validator.is_match([1, 2], "Sequence"))
         self.assertFalse(validator.is_match("hello", "int"))
@@ -59,7 +59,7 @@ class TypeValidatorTest(unittest.TestCase):
             validator.is_match("hello", 123)  # type: ignore
 
     def test_is_subtype(self) -> None:
-        validator = TypeValidator()
+        validator = TypeValidator(TypeValidator.DEFAULT_TYPES)
         self.assertTrue(validator.is_subtype("hello", "str"))
         self.assertTrue(validator.is_subtype([1, 2], "Sequence"))
         self.assertFalse(validator.is_subtype("hello", "int"))
@@ -67,12 +67,12 @@ class TypeValidatorTest(unittest.TestCase):
             validator.is_subtype("hello", 123)  # type: ignore
 
     def test_get_type_name(self) -> None:
-        validator = TypeValidator()
+        validator = TypeValidator(TypeValidator.DEFAULT_TYPES)
         self.assertEqual(validator.get_type_name("hello"), "str")
         self.assertEqual(validator.get_type_name(123), "int")
 
     def test_str(self) -> None:
-        validator = TypeValidator()
+        validator = TypeValidator(TypeValidator.DEFAULT_TYPES)
         self.assertIn("TypeValidator", str(validator))
 
 

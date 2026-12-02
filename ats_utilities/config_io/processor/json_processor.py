@@ -4,7 +4,7 @@
 Module
     json_processor.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,15 +24,20 @@ Info
 from __future__ import annotations
 
 from collections.abc import Mapping
+from copy import deepcopy
 from json import loads, dumps, JSONDecodeError
+from types import MappingProxyType
 
+from ats_utilities.config_io.processor.scheme_validator import SchemeValidator
 from ats_utilities.utils.reflection import to_str
+from ats_utilities.validation.check_type import istype
+from ats_utilities.validation.check_value import not_none
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -54,7 +59,6 @@ class JSONProcessor:
                 | serialize - Converts the internal configuration structure back to a formatted string representation.
                 | update_data - Updates the internal configuration data and Validates the it against the scheme.
                 | to_dict - Returns the parsed configuration as a flat or structured dictionary.
-                | validate_by_scheme - Validates the internal parsed data structure against the provided scheme.
                 | __str__ - Returns the JSONProcessor instance as a string representation.
 
         Flat Format Config Scheme
@@ -74,17 +78,22 @@ class JSONProcessor:
     '''
 
     _data: dict[str, str]
-    _scheme: Mapping[str, str] | None
+    _scheme: Mapping[str, str]
 
-    def __init__(self, scheme: Mapping[str, str] | None = None) -> None:
+    def __init__(self, scheme: Mapping[str, str] = MappingProxyType({})) -> None:
         '''
             Initializes the JSONProcessor.
 
-            :param scheme: Mapping with configuration scheme | None.
-            :exceptions: None.
+            :param scheme: Mapping with configuration scheme.
+            :exceptions:
+                | ATSValueError: The scheme must be provided.
+                | ATSTypeError:  The scheme must be a Mapping.
         '''
+        ctx: str = 'json_processor::init(...)'
+        not_none(scheme, ctx, 'the scheme must be provided')
+        istype(scheme, Mapping, ctx, 'the scheme must be a Mapping')
         self._data = {}
-        self._scheme = scheme
+        self._scheme = MappingProxyType(scheme)
 
     def deserialize(self, content: object) -> bool:
         '''
@@ -97,7 +106,7 @@ class JSONProcessor:
         try:
             self._data = loads(str(content))
 
-            return self.validate_by_scheme()
+            return SchemeValidator.validate_flat(self._data, self._scheme)
 
         except JSONDecodeError:
             return False
@@ -113,7 +122,7 @@ class JSONProcessor:
 
     def update_data(self, new_data: Mapping[str, str]) -> bool:
         '''
-            Updates the internal configuration data and Validates the it against the scheme.
+            Updates the internal configuration data and validates it against the scheme.
 
             :param new_data: The mapping containing configuration keys and values.
             :return: True if successful, otherwise False.
@@ -123,7 +132,7 @@ class JSONProcessor:
 
         self._data.update(new_data)
 
-        if not self.validate_by_scheme():
+        if not SchemeValidator.validate_flat(self._data, self._scheme):
             self._data = old_data
 
             return False
@@ -137,23 +146,7 @@ class JSONProcessor:
             :return: The dictionary with configuration information.
             :exceptions: None.
         '''
-        return self._data
-
-    def validate_by_scheme(self) -> bool:
-        '''
-            Validates the internal parsed data structure against the provided scheme.
-
-            :return: True if successful, otherwise False.
-            :exceptions: None.
-        '''
-        if self._scheme is None:
-            return True
-
-        for expected_key in self._scheme.keys():
-            if expected_key not in self._data:
-                return False
-
-        return True
+        return deepcopy(self._data)
 
     def __str__(self) -> str:
         '''

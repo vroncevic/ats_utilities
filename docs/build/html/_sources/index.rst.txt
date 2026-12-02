@@ -188,6 +188,7 @@ Framework structure
          │   │   ├── ini_processor.py
          │   │   ├── __init__.py
          │   │   ├── json_processor.py
+         │   │   ├── scheme_validator.py
          │   │   ├── xml_processor.py
          │   │   └── yaml_processor.py
          │   ├── setup/
@@ -237,14 +238,6 @@ Framework structure
          │   ├── engine.py
          │   ├── imanager.py
          │   ├── __init__.py
-         │   ├── project/
-         │   │   ├── __init__.py
-         │   │   ├── ipro_config.py
-         │   │   ├── ipro_name.py
-         │   │   ├── itemplate_dir.py
-         │   │   ├── pro_config.py
-         │   │   ├── pro_name.py
-         │   │   └── template_dir.py
          │   ├── scheme/
          │   │   ├── engine.py
          │   │   ├── __init__.py
@@ -265,70 +258,35 @@ Framework structure
          │   │   ├── data_validator.py
          │   │   ├── engine.py
          │   │   ├── __init__.py
-         │   │   └── itar_processor.py
-         │   └── template/
-         │       ├── engine.py
-         │       ├── __init__.py
-         │       └── itemplate_processor.py
-         ├── info/
-         │   ├── build_date/
+         │   │   ├── itar_processor.py
+         │   │   ├── member_data.py
+         │   │   └── member_data_validator.py
+         │   ├── template/
          │   │   ├── engine.py
-         │   │   ├── ibuild_date.py
-         │   │   └── __init__.py
+         │   │   ├── __init__.py
+         │   │   └── itemplate_processor.py
+         │   └── template_values.py
+         ├── info/
+         │   ├── data.py
+         │   ├── data_validator.py
          │   ├── engine.py
          │   ├── imanager.py
-         │   ├── info_ok/
-         │   │   ├── engine.py
-         │   │   ├── iinfo_ok.py
-         │   │   └── __init__.py
          │   ├── __init__.py
-         │   ├── licence/
-         │   │   ├── engine.py
-         │   │   ├── ilicence.py
-         │   │   └── __init__.py
-         │   ├── log_file/
-         │   │   ├── engine.py
-         │   │   ├── ilog_file.py
-         │   │   └── __init__.py
-         │   ├── logo/
-         │   │   ├── engine.py
-         │   │   ├── ilogo.py
-         │   │   └── __init__.py
-         │   ├── name/
-         │   │   ├── engine.py
-         │   │   ├── iname.py
-         │   │   └── __init__.py
-         │   ├── organization/
-         │   │   ├── engine.py
-         │   │   ├── __init__.py
-         │   │   └── iorganization.py
-         │   ├── repository/
-         │   │   ├── engine.py
-         │   │   ├── __init__.py
-         │   │   └── irepository.py
-         │   ├── setup/
-         │   │   ├── bundle.py
-         │   │   ├── dep_validator.py
-         │   │   ├── dependencies.py
-         │   │   ├── expose.py
-         │   │   ├── factory.py
-         │   │   ├── iexpose.py
-         │   │   ├── __init__.py
-         │   │   ├── ischema.py
-         │   │   ├── keys.py
-         │   │   ├── opt_validator.py
-         │   │   ├── options.py
-         │   │   ├── registry.py
-         │   │   ├── schema.py
-         │   │   └── validator.py
-         │   ├── use_github/
-         │   │   ├── engine.py
-         │   │   ├── __init__.py
-         │   │   └── iuse_github.py
-         │   └── version/
-         │       ├── engine.py
+         │   └── setup/
+         │       ├── bundle.py
+         │       ├── dep_validator.py
+         │       ├── dependencies.py
+         │       ├── expose.py
+         │       ├── factory.py
+         │       ├── iexpose.py
          │       ├── __init__.py
-         │       └── iversion.py
+         │       ├── ischema.py
+         │       ├── keys.py
+         │       ├── opt_validator.py
+         │       ├── options.py
+         │       ├── registry.py
+         │       ├── schema.py
+         │       └── validator.py
          ├── __init__.py
          ├── logger/
          │   ├── buffer/
@@ -368,13 +326,10 @@ Framework structure
          │   │   ├── data.py
          │   │   ├── data_validator.py
          │   │   ├── __init__.py
-         │   │   ├── ioption.py
          │   │   └── ioption_command.py
          │   ├── engine.py
          │   ├── imanager.py
          │   ├── __init__.py
-         │   ├── ioption_configurator.py
-         │   ├── ioption_parser.py
          │   ├── setup/
          │   │   ├── bundle.py
          │   │   ├── dep_validator.py
@@ -452,6 +407,7 @@ Framework structure
          │   └── terminal/
          │       ├── __init__.py
          │       ├── iterminal_properties.py
+         │       ├── line_formatter.py
          │       └── terminal_properties.py
          ├── utils/
          │   ├── boolean.py
@@ -463,6 +419,8 @@ Framework structure
          │   ├── dirs.py
          │   ├── files.py
          │   ├── __init__.py
+         │   ├── path_replacer.py
+         │   ├── paths.py
          │   ├── reflection.py
          │   └── setup/
          │       ├── idep_validator.py
@@ -478,7 +436,7 @@ Framework structure
              ├── context_error.py
              └── __init__.py
 
-     59 directories, 299 files
+     48 directories, 268 files
 
 ✨ Features
 ------------
@@ -521,7 +479,7 @@ Below is a basic example illustrating how to define and use a tool by subclassin
     __copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
     __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
     __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-    __version__ = '3.4.6'
+    __version__ = '3.4.8'
     __maintainer__ = 'Vladimir Roncevic'
     __email__ = 'elektron.ronca@gmail.com'
     __status__ = 'Development'

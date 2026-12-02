@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    schema.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -55,32 +55,22 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Defines the InfoSchema class with method(s).</span>
-<span class="sd">    Provides schema rules, metadata, and constraints for info configuration keys.</span>
+<span class="sd">    Provides schema rules and field mappings for info configuration keys.</span>
 <span class="sd">&#39;&#39;&#39;</span>
 
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">MappingProxyType</span>
+<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span> <span class="nn">ats_utilities.info.setup.keys</span> <span class="kn">import</span> <span class="n">InfoBundleKeys</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.name.engine</span> <span class="kn">import</span> <span class="n">Name</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.version.engine</span> <span class="kn">import</span> <span class="n">Version</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.build_date.engine</span> <span class="kn">import</span> <span class="n">BuildDate</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.licence.engine</span> <span class="kn">import</span> <span class="n">Licence</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.repository.engine</span> <span class="kn">import</span> <span class="n">Repository</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.organization.engine</span> <span class="kn">import</span> <span class="n">Organization</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.use_github.engine</span> <span class="kn">import</span> <span class="n">UseGitHub</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.logo.engine</span> <span class="kn">import</span> <span class="n">Logo</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.log_file.engine</span> <span class="kn">import</span> <span class="n">LogFile</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.info_ok.engine</span> <span class="kn">import</span> <span class="n">InfoOk</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_satisfied</span><span class="p">,</span> <span class="n">not_none</span>
+<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -91,232 +81,123 @@
 <span class="k">class</span> <span class="nc">InfoSchema</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">        Defines the InfoSchema class with method(s).</span>
-<span class="sd">        Provides schema rules, metadata, and constraints for info configuration keys.</span>
+<span class="sd">        Provides schema rules and field mappings for info configuration keys.</span>
 
 <span class="sd">        It defines:</span>
 
+<span class="sd">            :attributes:</span>
+<span class="sd">                | REQUIRED_KEYS - Tuple of required configuration keys.</span>
+<span class="sd">                | OPTIONAL_KEYS - Tuple of optional configuration keys.</span>
+<span class="sd">                | KEY_TO_FIELD - Immutable mapping of config keys to InfoData field names.</span>
 <span class="sd">            :methods:</span>
-<span class="sd">                | get_config_keys - Returns a sequence of all information config keys.</span>
-<span class="sd">                | is_registered_config_key - Checks if the key name is a registered config key.</span>
-<span class="sd">                | get_config_keys_to_dependency_keys - Returns the mapping of all config keys to their dependency keys.</span>
-<span class="sd">                | get_optional_config_keys - Returns a sequence of all optional keys.</span>
-<span class="sd">                | is_optional_config_key - Checks if the key name is an optional key.</span>
-<span class="sd">                | is_required_config_key - Checks if the key name is a required key.</span>
-<span class="sd">                | get_required_config_keys - Returns a sequence of all required keys.</span>
-<span class="sd">                | get_name_of_config_key - Returns the dependency key for the given config key.</span>
-<span class="sd">                | get_names_of_optional_config_keys - Returns a sequence of all optional keys names.</span>
-<span class="sd">                | get_names_of_required_config_keys - Returns a sequence of all required keys names.</span>
-<span class="sd">                | get_all_names_config_keys - Returns a sequence of all config keys names.</span>
-<span class="sd">                | get_config_key_to_type - Returns the mapping of all config keys to their types.</span>
+<span class="sd">                | get_config_keys - Returns all registered configuration keys.</span>
+<span class="sd">                | get_required_config_keys - Returns all required configuration keys.</span>
+<span class="sd">                | is_optional_config_key - Checks whether a key is optional.</span>
+<span class="sd">                | get_field_name - Returns the InfoData field name for a config key.</span>
+<span class="sd">                | get_config_keys_to_field_names - Returns mapping of config keys to field names.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
+
+    <span class="n">REQUIRED_KEYS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_VERSION</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LICENCE</span>
+    <span class="p">)</span>
+
+    <span class="n">OPTIONAL_KEYS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span>
+    <span class="p">)</span>
+
+    <span class="n">ALL_KEYS</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="n">REQUIRED_KEYS</span> <span class="o">+</span> <span class="n">OPTIONAL_KEYS</span>
+    <span class="n">OPTIONAL_KEYS_SET</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">OPTIONAL_KEYS</span><span class="p">)</span>
+
+    <span class="n">KEY_TO_FIELD</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">({</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">:</span> <span class="s1">&#39;name&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_VERSION</span><span class="p">:</span> <span class="s1">&#39;version&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="p">:</span> <span class="s1">&#39;build_date&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LICENCE</span><span class="p">:</span> <span class="s1">&#39;licence&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">:</span> <span class="s1">&#39;repository&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">:</span> <span class="s1">&#39;organization&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">:</span> <span class="s1">&#39;use_github&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">:</span> <span class="s1">&#39;logo&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="p">:</span> <span class="s1">&#39;log_file&#39;</span><span class="p">,</span>
+        <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span><span class="p">:</span> <span class="s1">&#39;info_ok&#39;</span>
+    <span class="p">})</span>
 
 <div class="viewcode-block" id="InfoSchema.get_config_keys">
 <a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_config_keys">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span> <span class="nf">get_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all information keys.</span>
+<span class="sd">            Returns all registered information configuration keys.</span>
 
-<span class="sd">            :return: The sequence of all keys.</span>
+<span class="sd">            :return: Tuple of all registered configuration keys.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_VERSION</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LICENCE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span>
-        <span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoSchema.is_registered_config_key">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.is_registered_config_key">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">is_registered_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Checks if the key name is a registered config key.</span>
-
-<span class="sd">            :param name: The name of the key to check.</span>
-<span class="sd">            :return: True if key name is a registered config key, otherwise False.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_config_keys</span><span class="p">()</span></div>
-
-
-<div class="viewcode-block" id="InfoSchema.get_config_keys_to_dependency_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_config_keys_to_dependency_keys">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_config_keys_to_dependency_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the mapping of all config keys to their dependency keys.</span>
-
-<span class="sd">            :return: The mapping of all config keys to their dependency keys.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="n">MappingProxyType</span><span class="p">({</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_NAME</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_VERSION</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_VERSION</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_BUILD_DATE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LICENCE</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_LICENCE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_REPOSITORY</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_ORGANIZATION</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_USE_GITHUB_INFRASTRUCTURE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_LOGO_PATH</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_LOG_FILE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span><span class="p">:</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">DEPENDENCY_INFO_OK</span><span class="p">,</span>
-        <span class="p">})</span></div>
-
-
-<div class="viewcode-block" id="InfoSchema.get_optional_config_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_optional_config_keys">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_optional_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all optional keys.</span>
-
-<span class="sd">            :return: The sequence of all optional keys.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span>
-        <span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoSchema.is_optional_config_key">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.is_optional_config_key">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">is_optional_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Checks if the key name is an optional key.</span>
-
-<span class="sd">            :param key: The name of the key to check.</span>
-<span class="sd">            :return: True if key name is an optional key, otherwise False.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_optional_config_keys</span><span class="p">()</span></div>
-
-
-<div class="viewcode-block" id="InfoSchema.is_required_config_key">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.is_required_config_key">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">is_required_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Checks if the key name is a required key.</span>
-
-<span class="sd">            :param key: The name of the key to check.</span>
-<span class="sd">            :return: True if key name is a required key, otherwise False.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">is_registered_config_key</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">cls</span><span class="o">.</span><span class="n">is_optional_config_key</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">ALL_KEYS</span></div>
 
 
 <div class="viewcode-block" id="InfoSchema.get_required_config_keys">
 <a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_required_config_keys">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_required_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span> <span class="nf">get_required_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all required keys.</span>
+<span class="sd">            Returns all required information configuration keys.</span>
 
-<span class="sd">            :return: The sequence of all required keys.</span>
+<span class="sd">            :return: Tuple of required configuration keys.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_config_keys</span><span class="p">()</span> <span class="k">if</span> <span class="bp">cls</span><span class="o">.</span><span class="n">is_required_config_key</span><span class="p">(</span><span class="n">key</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">REQUIRED_KEYS</span></div>
 
 
-<div class="viewcode-block" id="InfoSchema.get_name_of_config_key">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_name_of_config_key">[docs]</a>
+<div class="viewcode-block" id="InfoSchema.is_optional_config_key">
+<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.is_optional_config_key">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_name_of_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">is_optional_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the dependency key for the given config key.</span>
+<span class="sd">            Checks whether the given key name is an optional configuration key.</span>
 
-<span class="sd">            :param config_key: The config key.</span>
-<span class="sd">            :return: The dependency key.</span>
+<span class="sd">            :param name: The configuration key name to check.</span>
+<span class="sd">            :return: True if optional, False otherwise.</span>
+<span class="sd">            :exceptions: None.</span>
+<span class="sd">        &#39;&#39;&#39;</span>
+        <span class="k">return</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">OPTIONAL_KEYS_SET</span></div>
+
+
+<div class="viewcode-block" id="InfoSchema.get_field_name">
+<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_field_name">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span> <span class="nf">get_field_name</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">            Returns the InfoData field name corresponding to a configuration key.</span>
+
+<span class="sd">            :param config_key: The configuration key.</span>
+<span class="sd">            :return: The corresponding InfoData field name.</span>
 <span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: Config key is not registered.</span>
-<span class="sd">                | ATSValueError: Instance key for config key is not defined.</span>
+<span class="sd">                | ATSValueError: Configuration key must be provided and registered.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_schema::get_name_of_config_key(...)&#39;</span>
-        <span class="n">is_registered</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">is_registered_config_key</span><span class="p">(</span><span class="n">config_key</span><span class="p">)</span>
-        <span class="n">not_satisfied</span><span class="p">(</span><span class="ow">not</span> <span class="n">is_registered</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">config_key</span><span class="si">}</span><span class="s1"> is not registered as a config key&#39;</span><span class="p">)</span>
-        <span class="n">config_key_to_name</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_config_keys_to_dependency_keys</span><span class="p">()</span>
-        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">config_key_to_name</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">config_key</span><span class="p">)</span>
-        <span class="n">not_none</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;instance key for </span><span class="si">{</span><span class="n">config_key</span><span class="si">}</span><span class="s1"> is not defined&#39;</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">name</span></div>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_schema::get_field_name(...)&#39;</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">config_key</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the configuration key must be provided&#39;</span><span class="p">)</span>
+        <span class="n">not_satisfied</span><span class="p">(</span><span class="n">config_key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">KEY_TO_FIELD</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;unknown configuration key: </span><span class="si">{</span><span class="n">config_key</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">KEY_TO_FIELD</span><span class="p">[</span><span class="n">config_key</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="InfoSchema.get_names_of_optional_config_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_names_of_optional_config_keys">[docs]</a>
+<div class="viewcode-block" id="InfoSchema.get_config_keys_to_field_names">
+<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_config_keys_to_field_names">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_names_of_optional_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span> <span class="nf">get_config_keys_to_field_names</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all optional config keys names.</span>
+<span class="sd">            Returns the immutable mapping of configuration keys to InfoData field names.</span>
 
-<span class="sd">            :return: The sequence of all optional config keys names.</span>
+<span class="sd">            :return: Mapping of configuration keys to field names.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">get_name_of_config_key</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_optional_config_keys</span><span class="p">())</span></div>
-
-
-<div class="viewcode-block" id="InfoSchema.get_names_of_required_config_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_names_of_required_config_keys">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_names_of_required_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all required config keys names.</span>
-
-<span class="sd">            :return: The sequence of all required config keys names.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">get_name_of_config_key</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_required_config_keys</span><span class="p">())</span></div>
-
-
-<div class="viewcode-block" id="InfoSchema.get_all_names_config_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_all_names_config_keys">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_all_names_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all config keys names.</span>
-
-<span class="sd">            :return: The sequence of all config keys names.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">get_name_of_config_key</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_config_keys</span><span class="p">())</span></div>
-
-
-<div class="viewcode-block" id="InfoSchema.get_config_key_to_type">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.schema.html#ats_utilities.info.setup.schema.InfoSchema.get_config_key_to_type">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_config_key_to_type</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the mapping of all config keys to their types.</span>
-
-<span class="sd">            :return: The mapping of all config keys to their types.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="n">MappingProxyType</span><span class="p">({</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">:</span> <span class="n">Name</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_VERSION</span><span class="p">:</span> <span class="n">Version</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="p">:</span> <span class="n">BuildDate</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LICENCE</span><span class="p">:</span> <span class="n">Licence</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">:</span> <span class="n">Repository</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">:</span> <span class="n">Organization</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">:</span> <span class="n">UseGitHub</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">:</span> <span class="n">Logo</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="p">:</span> <span class="n">LogFile</span><span class="p">,</span>
-            <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span><span class="p">:</span> <span class="n">InfoOk</span>
-        <span class="p">})</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">KEY_TO_FIELD</span></div>
 </div>
 
 </pre></div>

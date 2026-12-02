@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -38,10 +38,10 @@ from ats_utilities.logger.processor.engine import MessageProcessor
 from ats_utilities.logger.underlying.engine import LoggerAdapter
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -80,11 +80,17 @@ class LoggerBundleFactory:
             LoggerBundleOptionsValidator.validate(options)
 
         log_file: str | None = options.get(LoggerBundleKeys.OPTION_LOG_FILE) if options else None
-        log_level: int = options.get(LoggerBundleKeys.OPTION_LOG_LEVEL) if options else INFO
-        log_format: str = options.get(LoggerBundleKeys.OPTION_LOG_FORMAT) if options else '%(asctime)s - %(levelname)s - %(message)s'
-        log_datefmt: str = options.get(LoggerBundleKeys.OPTION_LOG_DATEFMT) if options else '%m/%d/%Y %I:%M:%S %p'
-        log_buffer_size: int = options.get(LoggerBundleKeys.OPTION_LOG_BUFFER_SIZE) if options else 200
-        log_message_pattern: Pattern[str] | None = options.get(LoggerBundleKeys.OPTION_LOG_MESSAGE_PATTERN) if options else None
+        raw_level = options.get(LoggerBundleKeys.OPTION_LOG_LEVEL) if options else None
+        raw_format = options.get(LoggerBundleKeys.OPTION_LOG_FORMAT) if options else None
+        raw_datefmt = options.get(LoggerBundleKeys.OPTION_LOG_DATEFMT) if options else None
+        raw_buffer_size = options.get(LoggerBundleKeys.OPTION_LOG_BUFFER_SIZE) if options else None
+        raw_pattern = options.get(LoggerBundleKeys.OPTION_LOG_MESSAGE_PATTERN) if options else None
+
+        log_level: int = raw_level if raw_level is not None else INFO
+        log_format: str = raw_format if raw_format is not None else LogFormatter.DEFAULT_LOG_FORMAT
+        log_datefmt: str = raw_datefmt if raw_datefmt is not None else LogFormatter.DEFAULT_LOG_DATEFMT
+        log_buffer_size: int = raw_buffer_size if raw_buffer_size is not None else LogBuffer.DEFAULT_LIMIT
+        log_message_pattern: Pattern[str] = raw_pattern if raw_pattern is not None else MessageProcessor.DEFAULT_ESCAPE
 
         logger = getLogger()
 
@@ -103,9 +109,9 @@ class LoggerBundleFactory:
             basicConfig(**log_config)
 
         formatter: LogFormatter = LogFormatter(log_format=log_format, log_datefmt=log_datefmt)
-        underlying_logger: LoggerAdapter = LoggerAdapter(logger=logger, formatter=formatter)
+        underlying_logger: LoggerAdapter = LoggerAdapter(logger=logger)
         buffer: LogBuffer = LogBuffer(limit=log_buffer_size)
-        handler_manager: LogHandlerManager = LogHandlerManager(logger=underlying_logger)
+        handler_manager: LogHandlerManager = LogHandlerManager(logger=logger, formatter=formatter)
         message_processor: MessageProcessor = MessageProcessor(pattern=log_message_pattern)
 
         return LoggerBundleRegistry.create_bundle(

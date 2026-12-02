@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>engine.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -139,7 +139,7 @@ Provides an API for tar archive extraction and template rendering.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.generation.tar.engine.TarProcessor.process_tar_member">
-<span class="sig-name descname"><span class="pre">process_tar_member</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.generation.tar.data.html#ats_utilities.generation.tar.data.TarMemberData" title="ats_utilities.generation.tar.data.TarMemberData"><span class="pre">TarMemberData</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/tar/engine.html#TarProcessor.process_tar_member"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.tar.engine.TarProcessor.process_tar_member" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">process_tar_member</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.generation.tar.member_data.html#ats_utilities.generation.tar.member_data.TarMemberData" title="ats_utilities.generation.tar.member_data.TarMemberData"><span class="pre">TarMemberData</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/tar/engine.html#TarProcessor.process_tar_member"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.tar.engine.TarProcessor.process_tar_member" title="Link to this definition">¶</a></dt>
 <dd><p>Extracts and processes a single tar member (creates dirs or renders files).</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -152,6 +152,30 @@ Provides an API for tar archive extraction and template rendering.</p>
 <div class="line-block">
 <div class="line">its attributes must be instances of their respective types.</div>
 </div>
+</div>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="ats_utilities.generation.tar.engine.TarProcessor.resolve_member_destination">
+<span class="sig-name descname"><span class="pre">resolve_member_destination</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">member_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.generation.tar.data.html#ats_utilities.generation.tar.data.TarData" title="ats_utilities.generation.tar.data.TarData"><span class="pre">TarData</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">source_dir_clean</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/tar/engine.html#TarProcessor.resolve_member_destination"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.tar.engine.TarProcessor.resolve_member_destination" title="Link to this definition">¶</a></dt>
+<dd><p>Resolves and validates the destination path for a single archive member.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>member_name</strong> – Raw member path inside the archive.</p></li>
+<li><p><strong>data</strong> – The TarData configuration.</p></li>
+<li><p><strong>source_dir_clean</strong> – Normalized source directory prefix.</p></li>
+<li><p><strong>target_root</strong> – Resolved absolute target root directory.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Validated destination path, or None if member should be skipped.</p>
+</dd>
+<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="line-block">
+<div class="line">ATSGeneratorError: If path traversal is detected.</div>
 </div>
 </dd>
 </dl>
@@ -178,6 +202,7 @@ Provides an API for tar archive extraction and template rendering.</p>
 <li><a class="reference internal" href="#ats_utilities.generation.tar.engine.TarProcessor.is_initialized"><code class="docutils literal notranslate"><span class="pre">TarProcessor.is_initialized()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.tar.engine.TarProcessor.process"><code class="docutils literal notranslate"><span class="pre">TarProcessor.process()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.tar.engine.TarProcessor.process_tar_member"><code class="docutils literal notranslate"><span class="pre">TarProcessor.process_tar_member()</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.generation.tar.engine.TarProcessor.resolve_member_destination"><code class="docutils literal notranslate"><span class="pre">TarProcessor.resolve_member_destination()</span></code></a></li>
 </ul>
 </li>
 </ul>

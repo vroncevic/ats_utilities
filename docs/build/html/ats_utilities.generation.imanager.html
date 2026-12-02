@@ -15,7 +15,7 @@
     
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="ats_utilities.info package" href="ats_utilities.info.html" />
+    <link rel="next" title="ats_utilities.generation.template_values module" href="ats_utilities.generation.template_values.html" />
     <link rel="prev" title="ats_utilities.generation.engine module" href="ats_utilities.generation.engine.html" /> 
   </head><body>
     <div class="related" role="navigation" aria-label="related navigation">
@@ -28,7 +28,7 @@
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="ats_utilities.info.html" title="ats_utilities.info package"
+          <a href="ats_utilities.generation.template_values.html" title="ats_utilities.generation.template_values module"
              accesskey="N">next</a> |</li>
         <li class="right" >
           <a href="ats_utilities.generation.engine.html" title="ats_utilities.generation.engine module"
@@ -51,7 +51,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>imanager.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -80,8 +80,6 @@ Provides an interface for template-based file generation from .tgz archives.</p>
 <dd class="field-odd"><div class="line-block">
 <div class="line">get_bundle - Gets current generator configuration bundle.</div>
 <div class="line">update_bundle - Updates generator configuration bundle.</div>
-<div class="line">get_context - Returns the context.</div>
-<div class="line">prepare_template_values - Prepares template values.</div>
 <div class="line">generate - Generates project modules/files from a .tgz archive.</div>
 <div class="line">is_initialized - Checks if the generator manager is initialized.</div>
 <div class="line">__str__ - Returns the generator manager as a string representation.</div>
@@ -130,37 +128,12 @@ Provides an interface for template-based file generation from .tgz archives.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.generation.imanager.IGeneratorManager.get_context">
-<span class="sig-name descname"><span class="pre">get_context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">ContextEnvironment</span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/imanager.html#IGeneratorManager.get_context"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.imanager.IGeneratorManager.get_context" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the context.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The context.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.generation.imanager.IGeneratorManager.is_initialized">
 <span class="sig-name descname"><span class="pre">is_initialized</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/imanager.html#IGeneratorManager.is_initialized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.imanager.IGeneratorManager.is_initialized" title="Link to this definition">¶</a></dt>
 <dd><p>Checks if generator manager is initialized.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>True if successful, otherwise False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.generation.imanager.IGeneratorManager.prepare_template_values">
-<span class="sig-name descname"><span class="pre">prepare_template_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">template_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">GeneratorTemplatesType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">GeneratorTemplatesType</span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/imanager.html#IGeneratorManager.prepare_template_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.imanager.IGeneratorManager.prepare_template_values" title="Link to this definition">¶</a></dt>
-<dd><p>Prepares template values.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>template_values</strong> – The input replacement values.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The updated template values dictionary.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -200,9 +173,7 @@ Provides an interface for template-based file generation from .tgz archives.</p>
 <li><a class="reference internal" href="#ats_utilities.generation.imanager.IGeneratorManager._is_runtime_protocol"><code class="docutils literal notranslate"><span class="pre">IGeneratorManager._is_runtime_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.imanager.IGeneratorManager.generate"><code class="docutils literal notranslate"><span class="pre">IGeneratorManager.generate()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.imanager.IGeneratorManager.get_bundle"><code class="docutils literal notranslate"><span class="pre">IGeneratorManager.get_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.imanager.IGeneratorManager.get_context"><code class="docutils literal notranslate"><span class="pre">IGeneratorManager.get_context()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.imanager.IGeneratorManager.is_initialized"><code class="docutils literal notranslate"><span class="pre">IGeneratorManager.is_initialized()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.imanager.IGeneratorManager.prepare_template_values"><code class="docutils literal notranslate"><span class="pre">IGeneratorManager.prepare_template_values()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.imanager.IGeneratorManager.update_bundle"><code class="docutils literal notranslate"><span class="pre">IGeneratorManager.update_bundle()</span></code></a></li>
 </ul>
 </li>
@@ -218,8 +189,8 @@ Provides an interface for template-based file generation from .tgz archives.</p>
   </div>
   <div>
     <h4>Next topic</h4>
-    <p class="topless"><a href="ats_utilities.info.html"
-                          title="next chapter">ats_utilities.info package</a></p>
+    <p class="topless"><a href="ats_utilities.generation.template_values.html"
+                          title="next chapter">ats_utilities.generation.template_values module</a></p>
   </div>
   <div role="note" aria-label="source link">
     <h3>This Page</h3>
@@ -252,7 +223,7 @@ Provides an interface for template-based file generation from .tgz archives.</p>
           <a href="py-modindex.html" title="Python Module Index"
              >modules</a> |</li>
         <li class="right" >
-          <a href="ats_utilities.info.html" title="ats_utilities.info package"
+          <a href="ats_utilities.generation.template_values.html" title="ats_utilities.generation.template_values module"
              >next</a> |</li>
         <li class="right" >
           <a href="ats_utilities.generation.engine.html" title="ats_utilities.generation.engine module"

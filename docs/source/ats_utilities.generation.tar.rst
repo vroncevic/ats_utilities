@@ -11,6 +11,8 @@ Submodules
    ats_utilities.generation.tar.data_validator
    ats_utilities.generation.tar.engine
    ats_utilities.generation.tar.itar_processor
+   ats_utilities.generation.tar.member_data
+   ats_utilities.generation.tar.member_data_validator
 
 Module contents
 ---------------

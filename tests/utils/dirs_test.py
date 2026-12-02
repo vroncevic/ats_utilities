@@ -6,7 +6,7 @@ from pathlib import Path
 
 # Adjust imports according to your project structure
 from ats_utilities.utils.dirs import check_dir_exists
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 
 class TestDirsUtility(unittest.TestCase):

@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -31,10 +31,10 @@ from ats_utilities.validation.check_type import istype
 from ats_utilities.validation.check_value import not_none, not_empty
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -65,26 +65,20 @@ class TypeValidator:
     })
     _abstract_types: Mapping[str, type]
 
-    def __init__(self, abstract_types: Mapping[str, type] | None = None) -> None:
+    def __init__(self, abstract_types: Mapping[str, type]) -> None:
         '''
             Initializes the type validator.
 
             :param abstract_types: The mapping of abstract type names to their implementations.
             :exceptions:
+                | ATSValueError: The abstract types must be provided and not empty.
                 | ATSTypeError:  The abstract types must be a mapping of names to types.
-                | ATSValueError: The abstract types must not be empty.
         '''
-        if abstract_types is not None:
-            ctx: str = 'type_validator::init(...)'
-            msg_abstract_types_istype: str = 'the abstract types must be a mapping of names to types'
-            msg_abstract_types_empty: str = 'the abstract types must not be empty (names to types)'
-
-            istype(abstract_types, Mapping, ctx, msg_abstract_types_istype)
-            not_empty(abstract_types, ctx, msg_abstract_types_empty)
-
-            self._abstract_types = MappingProxyType(abstract_types)
-        else:
-            self._abstract_types = self.DEFAULT_TYPES
+        ctx: str = 'type_validator::init(...)'
+        not_none(abstract_types, ctx, 'the abstract types must be provided')
+        istype(abstract_types, Mapping, ctx, 'the abstract types must be a mapping of names to types')
+        not_empty(abstract_types, ctx, 'the abstract types must not be empty (names to types)')
+        self._abstract_types = MappingProxyType(abstract_types)
 
     def is_match(self, instance: object, expected_type_name: str) -> bool:
         '''

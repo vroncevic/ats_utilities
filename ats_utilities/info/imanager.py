@@ -4,7 +4,7 @@
 Module
     imanager.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -16,8 +16,7 @@ Copyright
     You should have received a copy of the GNU General Public License along
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Defines the IInfoManager abstract class with method(s).
-    Provides an interface for the info management.
+    Defines the IInfoManager protocol interface for info management.
 '''
 
 from __future__ import annotations
@@ -25,33 +24,27 @@ from __future__ import annotations
 from typing import Protocol, runtime_checkable
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
 
 
 @runtime_checkable
-class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
+class IInfoManager[ConfigType, InfoStructure](Protocol):
     '''
-        Defines the IInfoManager abstract class with method(s).
-        Provides an interface for the info management.
-        Note: The information is read-only data (it is consumed from
-        configuration file loaded by config loader).
+        Defines the IInfoManager protocol interface for read-only info management.
 
         It defines:
 
             :methods:
                 | get_bundle - Gets current info configuration bundle.
                 | update_bundle - Updates info configuration bundle.
-                | get_context - Returns the context.
-                | set_info - Sets the information structure.
-                | get_info - Gets the information structure.
+                | get_info - Gets the read-only information mapping.
                 | is_initialized - Checks if the info manager is initialized.
-                | refresh_status - Refreshes the status for the information structure.
                 | __str__ - Returns the info manager as a string representation.
     '''
 
@@ -62,56 +55,31 @@ class IInfoManager[ConfigType, InfoStructure, ContextEnvironment](Protocol):
             :return: The info configuration bundle.
         '''
 
-
     def update_bundle(self, bundle: ConfigType) -> bool:
         '''
             Updates info configuration bundle.
 
             :param bundle: The info configuration bundle.
+            :return: True if updated successfully, False otherwise.
         '''
-
-
-    def get_context(self) -> ContextEnvironment:
-        '''
-            Returns the context.
-
-            :return: The context.
-        '''
-
-
-    def set_info(self, info: InfoStructure) -> None:
-        '''
-            Sets the information structure.
-
-            :param info: The info structure.
-        '''
-
 
     def get_info(self) -> InfoStructure:
         '''
-            Gets the information structure.
- 
-            :return: The info structure.
-        '''
+            Gets the read-only information mapping.
 
+            :return: The info mapping.
+        '''
 
     def is_initialized(self) -> bool:
         '''
             Checks if the info manager is initialized.
 
-            :return: True if successful, otherwise False.
+            :return: True if initialized and valid, otherwise False.
         '''
-
-
-    def refresh_status(self) -> None:
-        '''
-            Refreshes the status for the information structure.
-        '''
-
 
     def __str__(self) -> str:
         '''
             Returns the info manager as a string representation.
 
-            :return: The Info manager as a string representation.
+            :return: The info manager as a string representation.
         '''

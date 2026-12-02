@@ -20,8 +20,6 @@ Submodules
 
    ats_utilities.option.engine
    ats_utilities.option.imanager
-   ats_utilities.option.ioption_configurator
-   ats_utilities.option.ioption_parser
 
 Module contents
 ---------------

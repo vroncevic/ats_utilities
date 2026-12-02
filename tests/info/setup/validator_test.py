@@ -4,7 +4,7 @@
 Module
     validator_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -16,96 +16,77 @@ Copyright
     You should have received a copy of the GNU General Public License along
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Unit tests for InfoBundleValidator class.
+    Unit tests for InfoBundleValidator.
 '''
 
 from __future__ import annotations
 
-import unittest
-from unittest.mock import MagicMock, patch
+from unittest import TestCase, main
 
-from ats_utilities.context.bundle import ContextBundle
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
-from ats_utilities.info.build_date.ibuild_date import IBuildDate
+from ats_utilities.context.factory import ContextBundleFactory
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.info.data import InfoData
 from ats_utilities.info.setup.bundle import InfoBundle
 from ats_utilities.info.setup.validator import InfoBundleValidator
-from ats_utilities.info.info_ok.iinfo_ok import IInfoOk
-from ats_utilities.info.licence.ilicence import ILicence
-from ats_utilities.info.log_file.ilog_file import ILogFile
-from ats_utilities.info.logo.ilogo import ILogo
-from ats_utilities.info.name.iname import IName
-from ats_utilities.info.organization.iorganization import IOrganization
-from ats_utilities.info.repository.irepository import IRepository
-from ats_utilities.info.use_github.iuse_github import IUseGitHub
-from ats_utilities.info.version.iversion import IVersion
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-@patch("ats_utilities.info.setup.validator.ContextBundleValidator")
-class ValidatorTest(unittest.TestCase):
+class InfoBundleValidatorTest(TestCase):
     '''
-        Defines class ValidatorTest with attribute(s) and method(s).
-        Tests InfoBundleValidator logic.
+        Defines unit tests for InfoBundleValidator.
+
+        It defines:
+
+            :methods:
+                | test_valid_bundle - Verifies valid InfoBundle passes validation.
+                | test_invalid_bundle - Verifies invalid bundle fails validation.
     '''
 
-    def _get_mocks(self) -> dict[str, MagicMock]:
-        return {
-            "name": MagicMock(spec=IName),
-            "version": MagicMock(spec=IVersion),
-            "licence": MagicMock(spec=ILicence),
-            "build_date": MagicMock(spec=IBuildDate),
-            "repository": MagicMock(spec=IRepository),
-            "organization": MagicMock(spec=IOrganization),
-            "use_github": MagicMock(spec=IUseGitHub),
-            "logo": MagicMock(spec=ILogo),
-            "log_file": MagicMock(spec=ILogFile),
-            "info_ok": MagicMock(spec=IInfoOk),
-            "context_bundle": MagicMock(spec=ContextBundle),
-        }
+    def test_valid_bundle(self) -> None:
+        '''
+            Verifies valid InfoBundle passes validation.
 
-    def test_validate_valid(self, mock_ctx_val: MagicMock) -> None:
-        mocks = self._get_mocks()
-        bundle = InfoBundle(**mocks)
-        mock_ctx_val.validate.side_effect = None
-        # Should not raise any exception
+            :exceptions: None.
+        '''
+        bundle = InfoBundle(
+            data=InfoData(
+                name='app',
+                version='1.0',
+                licence='GPL',
+                build_date='2026',
+                repository=None,
+                organization=None,
+                use_github=False,
+                logo=None,
+                log_file=None,
+                info_ok=True
+            ),
+            context_bundle=ContextBundleFactory.create_bundle()
+        )
         InfoBundleValidator.validate(bundle)
         self.assertTrue(InfoBundleValidator.is_valid(bundle))
 
-    def test_validate_invalid_none(self, mock_ctx_val: MagicMock) -> None:
-        for key in self._get_mocks().keys():
-            with self.subTest(key=key):
-                mocks = self._get_mocks()
-                mocks[key] = None  # type: ignore
-                bundle = InfoBundle.__new__(InfoBundle)
-                for k, v in mocks.items():
-                    object.__setattr__(bundle, k, v)
-                
-                if key == "context_bundle":
-                    mock_ctx_val.validate.side_effect = ATSValueError("context bundle error")
-                else:
-                    mock_ctx_val.validate.side_effect = None
-                
-                with self.assertRaises(ATSValueError):
-                    InfoBundleValidator.validate(bundle)
-        self.assertFalse(InfoBundleValidator.is_valid(bundle))
+    def test_invalid_bundle(self) -> None:
+        '''
+            Verifies None and wrong types fail validation.
 
-    def test_validate_invalid_type(self, mock_ctx_val: MagicMock) -> None:
-        for key in self._get_mocks().keys():
-            with self.subTest(key=key):
-                mocks = self._get_mocks()
-                mocks[key] = object()  # type: ignore
-                bundle = InfoBundle.__new__(InfoBundle)
-                for k, v in mocks.items():
-                    object.__setattr__(bundle, k, v)
-
-                if key == "context_bundle":
-                    mock_ctx_val.validate.side_effect = ATSTypeError("context bundle type error")
-                else:
-                    mock_ctx_val.validate.side_effect = None
-
-                with self.assertRaises(ATSTypeError):
-                    InfoBundleValidator.validate(bundle)
-        self.assertFalse(InfoBundleValidator.is_valid(bundle))
+            :exceptions: None.
+        '''
+        with self.assertRaises(ATSValueError):
+            InfoBundleValidator.validate(None)  # type: ignore[arg-type]
+        with self.assertRaises(ATSTypeError):
+            InfoBundleValidator.validate('bad')  # type: ignore[arg-type]
+        self.assertFalse(InfoBundleValidator.is_valid(None))  # type: ignore[arg-type]
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == '__main__':
+    main()

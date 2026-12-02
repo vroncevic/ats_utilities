@@ -51,7 +51,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>ichecker.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -80,10 +80,6 @@ Provides an interface for checking parameters used by method(s) or function(s).<
 <dd class="field-odd"><div class="line-block">
 <div class="line">get_bundle - Gets the current checker configuration bundle.</div>
 <div class="line">update_bundle - Updates the checker configuration bundle.</div>
-<div class="line">get_format_validator - Returns the format validator that is used in the validation of parameters.</div>
-<div class="line">get_type_validator - Returns the type validator that is used in the validation of parameters.</div>
-<div class="line">get_context_provider - Returns the context provider that is used in the validation of parameters.</div>
-<div class="line">get_check_reporter - Returns the check reporter that is used in the validation of parameters.</div>
 <div class="line">validates_parameters - Validates the parameters that are used by method(s) or function(s).</div>
 <div class="line">is_initialized - Checks if the checker is initialized.</div>
 <div class="line">__str__ - Returns the checker as a string representation.</div>
@@ -113,50 +109,6 @@ Provides an interface for checking parameters used by method(s) or function(s).<
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The checker configuration bundle.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.checker.ichecker.IChecker.get_check_reporter">
-<span class="sig-name descname"><span class="pre">get_check_reporter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="ats_utilities.checker.reporter.icheck_reporter.html#ats_utilities.checker.reporter.icheck_reporter.ICheckReporter" title="ats_utilities.checker.reporter.icheck_reporter.ICheckReporter"><span class="pre">ICheckReporter</span></a></span></span><a class="reference internal" href="_modules/ats_utilities/checker/ichecker.html#IChecker.get_check_reporter"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.checker.ichecker.IChecker.get_check_reporter" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the check reporter that is used in the validation of parameters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The check reporter that is used in the validation of parameters.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.checker.ichecker.IChecker.get_context_provider">
-<span class="sig-name descname"><span class="pre">get_context_provider</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="ats_utilities.checker.context.icontext_provider.html#ats_utilities.checker.context.icontext_provider.IContextProvider" title="ats_utilities.checker.context.icontext_provider.IContextProvider"><span class="pre">IContextProvider</span></a></span></span><a class="reference internal" href="_modules/ats_utilities/checker/ichecker.html#IChecker.get_context_provider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.checker.ichecker.IChecker.get_context_provider" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the context provider that is used in the validation of parameters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The context provider that is used in the validation of parameters.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.checker.ichecker.IChecker.get_format_validator">
-<span class="sig-name descname"><span class="pre">get_format_validator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="ats_utilities.checker.format.iformat_validator.html#ats_utilities.checker.format.iformat_validator.IFormatValidator" title="ats_utilities.checker.format.iformat_validator.IFormatValidator"><span class="pre">IFormatValidator</span></a></span></span><a class="reference internal" href="_modules/ats_utilities/checker/ichecker.html#IChecker.get_format_validator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.checker.ichecker.IChecker.get_format_validator" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the format validator that is used in the validation of parameters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The format validator that is used in the validation of parameters.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.checker.ichecker.IChecker.get_type_validator">
-<span class="sig-name descname"><span class="pre">get_type_validator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="ats_utilities.checker.type.itype_validator.html#ats_utilities.checker.type.itype_validator.ITypeValidator" title="ats_utilities.checker.type.itype_validator.ITypeValidator"><span class="pre">ITypeValidator</span></a></span></span><a class="reference internal" href="_modules/ats_utilities/checker/ichecker.html#IChecker.get_type_validator"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.checker.ichecker.IChecker.get_type_validator" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the type validator that is used in the validation of parameters.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The type validator that is used in the validation of parameters.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -217,10 +169,6 @@ Provides an interface for checking parameters used by method(s) or function(s).<
 <li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker._is_protocol"><code class="docutils literal notranslate"><span class="pre">IChecker._is_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker._is_runtime_protocol"><code class="docutils literal notranslate"><span class="pre">IChecker._is_runtime_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker.get_bundle"><code class="docutils literal notranslate"><span class="pre">IChecker.get_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker.get_check_reporter"><code class="docutils literal notranslate"><span class="pre">IChecker.get_check_reporter()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker.get_context_provider"><code class="docutils literal notranslate"><span class="pre">IChecker.get_context_provider()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker.get_format_validator"><code class="docutils literal notranslate"><span class="pre">IChecker.get_format_validator()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker.get_type_validator"><code class="docutils literal notranslate"><span class="pre">IChecker.get_type_validator()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker.is_initialized"><code class="docutils literal notranslate"><span class="pre">IChecker.is_initialized()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker.update_bundle"><code class="docutils literal notranslate"><span class="pre">IChecker.update_bundle()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.checker.ichecker.IChecker.validates_parameters"><code class="docutils literal notranslate"><span class="pre">IChecker.validates_parameters()</span></code></a></li>

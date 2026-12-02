@@ -4,7 +4,7 @@
 Module
     story_ats_logger.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
 Info
     Use cases for ATS logger.
 '''

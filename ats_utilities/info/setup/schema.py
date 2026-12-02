@@ -4,7 +4,7 @@
 Module
     schema.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -17,32 +17,22 @@ Copyright
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
     Defines the InfoSchema class with method(s).
-    Provides schema rules, metadata, and constraints for info configuration keys.
+    Provides schema rules and field mappings for info configuration keys.
 '''
 
 from __future__ import annotations
 
-from collections.abc import Sequence, Mapping
 from types import MappingProxyType
+from typing import ClassVar
 
 from ats_utilities.info.setup.keys import InfoBundleKeys
-from ats_utilities.info.name.engine import Name
-from ats_utilities.info.version.engine import Version
-from ats_utilities.info.build_date.engine import BuildDate
-from ats_utilities.info.licence.engine import Licence
-from ats_utilities.info.repository.engine import Repository
-from ats_utilities.info.organization.engine import Organization
-from ats_utilities.info.use_github.engine import UseGitHub
-from ats_utilities.info.logo.engine import Logo
-from ats_utilities.info.log_file.engine import LogFile
-from ats_utilities.info.info_ok.engine import InfoOk
-from ats_utilities.validation.check_value import not_satisfied, not_none
+from ats_utilities.validation.check_value import not_none, not_satisfied
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -51,194 +41,106 @@ __status__ = 'Development'
 class InfoSchema:
     '''
         Defines the InfoSchema class with method(s).
-        Provides schema rules, metadata, and constraints for info configuration keys.
+        Provides schema rules and field mappings for info configuration keys.
 
         It defines:
 
+            :attributes:
+                | REQUIRED_KEYS - Tuple of required configuration keys.
+                | OPTIONAL_KEYS - Tuple of optional configuration keys.
+                | KEY_TO_FIELD - Immutable mapping of config keys to InfoData field names.
             :methods:
-                | get_config_keys - Returns a sequence of all information config keys.
-                | is_registered_config_key - Checks if the key name is a registered config key.
-                | get_config_keys_to_dependency_keys - Returns the mapping of all config keys to their dependency keys.
-                | get_optional_config_keys - Returns a sequence of all optional keys.
-                | is_optional_config_key - Checks if the key name is an optional key.
-                | is_required_config_key - Checks if the key name is a required key.
-                | get_required_config_keys - Returns a sequence of all required keys.
-                | get_name_of_config_key - Returns the dependency key for the given config key.
-                | get_names_of_optional_config_keys - Returns a sequence of all optional keys names.
-                | get_names_of_required_config_keys - Returns a sequence of all required keys names.
-                | get_all_names_config_keys - Returns a sequence of all config keys names.
-                | get_config_key_to_type - Returns the mapping of all config keys to their types.
+                | get_config_keys - Returns all registered configuration keys.
+                | get_required_config_keys - Returns all required configuration keys.
+                | is_optional_config_key - Checks whether a key is optional.
+                | get_field_name - Returns the InfoData field name for a config key.
+                | get_config_keys_to_field_names - Returns mapping of config keys to field names.
     '''
 
-    @classmethod
-    def get_config_keys(cls) -> Sequence[str]:
-        '''
-            Returns a sequence of all information keys.
+    REQUIRED_KEYS: ClassVar[tuple[str, ...]] = (
+        InfoBundleKeys.ATS_NAME,
+        InfoBundleKeys.ATS_VERSION,
+        InfoBundleKeys.ATS_BUILD_DATE,
+        InfoBundleKeys.ATS_LICENCE
+    )
 
-            :return: The sequence of all keys.
+    OPTIONAL_KEYS: ClassVar[tuple[str, ...]] = (
+        InfoBundleKeys.ATS_REPOSITORY,
+        InfoBundleKeys.ATS_ORGANIZATION,
+        InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE,
+        InfoBundleKeys.ATS_LOGO_PATH,
+        InfoBundleKeys.ATS_LOG_FILE,
+        InfoBundleKeys.ATS_INFO_OK
+    )
+
+    ALL_KEYS: ClassVar[tuple[str, ...]] = REQUIRED_KEYS + OPTIONAL_KEYS
+    OPTIONAL_KEYS_SET: ClassVar[frozenset[str]] = frozenset(OPTIONAL_KEYS)
+
+    KEY_TO_FIELD: ClassVar[MappingProxyType[str, str]] = MappingProxyType({
+        InfoBundleKeys.ATS_NAME: 'name',
+        InfoBundleKeys.ATS_VERSION: 'version',
+        InfoBundleKeys.ATS_BUILD_DATE: 'build_date',
+        InfoBundleKeys.ATS_LICENCE: 'licence',
+        InfoBundleKeys.ATS_REPOSITORY: 'repository',
+        InfoBundleKeys.ATS_ORGANIZATION: 'organization',
+        InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE: 'use_github',
+        InfoBundleKeys.ATS_LOGO_PATH: 'logo',
+        InfoBundleKeys.ATS_LOG_FILE: 'log_file',
+        InfoBundleKeys.ATS_INFO_OK: 'info_ok'
+    })
+
+    @classmethod
+    def get_config_keys(cls) -> tuple[str, ...]:
+        '''
+            Returns all registered information configuration keys.
+
+            :return: Tuple of all registered configuration keys.
             :exceptions: None.
         '''
-        return (
-            InfoBundleKeys.ATS_NAME,
-            InfoBundleKeys.ATS_VERSION,
-            InfoBundleKeys.ATS_BUILD_DATE,
-            InfoBundleKeys.ATS_LICENCE,
-            InfoBundleKeys.ATS_REPOSITORY,
-            InfoBundleKeys.ATS_ORGANIZATION,
-            InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE,
-            InfoBundleKeys.ATS_LOGO_PATH,
-            InfoBundleKeys.ATS_LOG_FILE,
-            InfoBundleKeys.ATS_INFO_OK
-        )
+        return cls.ALL_KEYS
 
     @classmethod
-    def is_registered_config_key(cls, name: str) -> bool:
+    def get_required_config_keys(cls) -> tuple[str, ...]:
         '''
-            Checks if the key name is a registered config key.
+            Returns all required information configuration keys.
 
-            :param name: The name of the key to check.
-            :return: True if key name is a registered config key, otherwise False.
+            :return: Tuple of required configuration keys.
             :exceptions: None.
         '''
-        return name in cls.get_config_keys()
+        return cls.REQUIRED_KEYS
 
     @classmethod
-    def get_config_keys_to_dependency_keys(cls) -> MappingProxyType[str, str]:
+    def is_optional_config_key(cls, name: str) -> bool:
         '''
-            Returns the mapping of all config keys to their dependency keys.
+            Checks whether the given key name is an optional configuration key.
 
-            :return: The mapping of all config keys to their dependency keys.
+            :param name: The configuration key name to check.
+            :return: True if optional, False otherwise.
             :exceptions: None.
         '''
-        return MappingProxyType({
-            InfoBundleKeys.ATS_NAME: InfoBundleKeys.DEPENDENCY_NAME,
-            InfoBundleKeys.ATS_VERSION: InfoBundleKeys.DEPENDENCY_VERSION,
-            InfoBundleKeys.ATS_BUILD_DATE: InfoBundleKeys.DEPENDENCY_BUILD_DATE,
-            InfoBundleKeys.ATS_LICENCE: InfoBundleKeys.DEPENDENCY_LICENCE,
-            InfoBundleKeys.ATS_REPOSITORY: InfoBundleKeys.DEPENDENCY_REPOSITORY,
-            InfoBundleKeys.ATS_ORGANIZATION: InfoBundleKeys.DEPENDENCY_ORGANIZATION,
-            InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE: InfoBundleKeys.DEPENDENCY_USE_GITHUB_INFRASTRUCTURE,
-            InfoBundleKeys.ATS_LOGO_PATH: InfoBundleKeys.DEPENDENCY_LOGO_PATH,
-            InfoBundleKeys.ATS_LOG_FILE: InfoBundleKeys.DEPENDENCY_LOG_FILE,
-            InfoBundleKeys.ATS_INFO_OK: InfoBundleKeys.DEPENDENCY_INFO_OK,
-        })
+        return name in cls.OPTIONAL_KEYS_SET
 
     @classmethod
-    def get_optional_config_keys(cls) -> Sequence[str]:
+    def get_field_name(cls, config_key: str) -> str:
         '''
-            Returns a sequence of all optional keys.
+            Returns the InfoData field name corresponding to a configuration key.
 
-            :return: The sequence of all optional keys.
-            :exceptions: None.
-        '''
-        return (
-            InfoBundleKeys.ATS_REPOSITORY,
-            InfoBundleKeys.ATS_ORGANIZATION,
-            InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE,
-            InfoBundleKeys.ATS_LOGO_PATH,
-            InfoBundleKeys.ATS_LOG_FILE,
-            InfoBundleKeys.ATS_INFO_OK
-        )
-
-    @classmethod
-    def is_optional_config_key(cls, key: str) -> bool:
-        '''
-            Checks if the key name is an optional key.
-
-            :param key: The name of the key to check.
-            :return: True if key name is an optional key, otherwise False.
-            :exceptions: None.
-        '''
-        return key in cls.get_optional_config_keys()
-
-    @classmethod
-    def is_required_config_key(cls, key: str) -> bool:
-        '''
-            Checks if the key name is a required key.
-
-            :param key: The name of the key to check.
-            :return: True if key name is a required key, otherwise False.
-            :exceptions: None.
-        '''
-        return cls.is_registered_config_key(key) and not cls.is_optional_config_key(key)
-
-    @classmethod
-    def get_required_config_keys(cls) -> Sequence[str]:
-        '''
-            Returns a sequence of all required keys.
-
-            :return: The sequence of all required keys.
-            :exceptions: None.
-        '''
-        return tuple(key for key in cls.get_config_keys() if cls.is_required_config_key(key))
-
-    @classmethod
-    def get_name_of_config_key(cls, config_key: str) -> str:
-        '''
-            Returns the dependency key for the given config key.
-
-            :param config_key: The config key.
-            :return: The dependency key.
+            :param config_key: The configuration key.
+            :return: The corresponding InfoData field name.
             :exceptions:
-                | ATSValueError: Config key is not registered.
-                | ATSValueError: Instance key for config key is not defined.
+                | ATSValueError: Configuration key must be provided and registered.
         '''
-        ctx: str = 'info_schema::get_name_of_config_key(...)'
-        is_registered: bool = cls.is_registered_config_key(config_key)
-        not_satisfied(not is_registered, ctx, f'{config_key} is not registered as a config key')
-        config_key_to_name: Mapping[str, str] = cls.get_config_keys_to_dependency_keys()
-        name: str | None = config_key_to_name.get(config_key)
-        not_none(name, ctx, f'instance key for {config_key} is not defined')
-
-        return name
+        ctx: str = 'info_schema::get_field_name(...)'
+        not_none(config_key, ctx, 'the configuration key must be provided')
+        not_satisfied(config_key not in cls.KEY_TO_FIELD, ctx, f'unknown configuration key: {config_key}')
+        return cls.KEY_TO_FIELD[config_key]
 
     @classmethod
-    def get_names_of_optional_config_keys(cls) -> Sequence[str]:
+    def get_config_keys_to_field_names(cls) -> MappingProxyType[str, str]:
         '''
-            Returns a sequence of all optional config keys names.
+            Returns the immutable mapping of configuration keys to InfoData field names.
 
-            :return: The sequence of all optional config keys names.
+            :return: Mapping of configuration keys to field names.
             :exceptions: None.
         '''
-        return tuple(cls.get_name_of_config_key(key) for key in cls.get_optional_config_keys())
-
-    @classmethod
-    def get_names_of_required_config_keys(cls) -> Sequence[str]:
-        '''
-            Returns a sequence of all required config keys names.
-
-            :return: The sequence of all required config keys names.
-            :exceptions: None.
-        '''
-        return tuple(cls.get_name_of_config_key(key) for key in cls.get_required_config_keys())
-
-    @classmethod
-    def get_all_names_config_keys(cls) -> Sequence[str]:
-        '''
-            Returns a sequence of all config keys names.
-
-            :return: The sequence of all config keys names.
-            :exceptions: None.
-        '''
-        return tuple(cls.get_name_of_config_key(key) for key in cls.get_config_keys())
-
-    @classmethod
-    def get_config_key_to_type(cls) -> MappingProxyType[str, type]:
-        '''
-            Returns the mapping of all config keys to their types.
-
-            :return: The mapping of all config keys to their types.
-            :exceptions: None.
-        '''
-        return MappingProxyType({
-            InfoBundleKeys.ATS_NAME: Name,
-            InfoBundleKeys.ATS_VERSION: Version,
-            InfoBundleKeys.ATS_BUILD_DATE: BuildDate,
-            InfoBundleKeys.ATS_LICENCE: Licence,
-            InfoBundleKeys.ATS_REPOSITORY: Repository,
-            InfoBundleKeys.ATS_ORGANIZATION: Organization,
-            InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE: UseGitHub,
-            InfoBundleKeys.ATS_LOGO_PATH: Logo,
-            InfoBundleKeys.ATS_LOG_FILE: LogFile,
-            InfoBundleKeys.ATS_INFO_OK: InfoOk
-        })
+        return cls.KEY_TO_FIELD

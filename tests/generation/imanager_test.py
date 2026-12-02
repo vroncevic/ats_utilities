@@ -10,7 +10,6 @@ Info
 from __future__ import annotations
 
 import unittest
-from typing import Any
 
 from ats_utilities.generation.imanager import IGeneratorManager
 
@@ -18,29 +17,21 @@ from ats_utilities.generation.imanager import IGeneratorManager
 class ConcreteGeneratorManager:
     '''Mock implementation of IGeneratorManager protocol for testing purposes.'''
 
-    def __init__(self, bundle: Any = None, context: Any = None) -> None:
-        self._bundle: Any = bundle or {}
-        self._context: Any = context or {}
-        self._generated_data: list[Any] = []
+    def __init__(self, bundle: object = None, context: object = None) -> None:
+        self._bundle: object = bundle or {}
+        self._context: object = context or {}
+        self._generated_data: list[object] = []
 
-    def get_bundle(self) -> Any:
+    def get_bundle(self) -> object:
         return self._bundle
 
-    def update_bundle(self, bundle: Any) -> bool:
+    def update_bundle(self, bundle: object) -> bool:
         if isinstance(bundle, dict):
             self._bundle = bundle
             return True
         return False
 
-    def get_context(self) -> Any:
-        return self._context
-
-    def prepare_template_values(self, template_values: dict[str, str]) -> dict[str, str]:
-        prepared = template_values.copy()
-        prepared["PREPARED"] = "TRUE"
-        return prepared
-
-    def generate(self, data: Any) -> bool:
+    def generate(self, data: object) -> bool:
         if data:
             self._generated_data.append(data)
             return True
@@ -56,7 +47,7 @@ class ConcreteGeneratorManager:
 class IncompleteGeneratorManager:
     '''Incomplete class missing key protocol methods.'''
 
-    def generate(self, data: Any) -> bool:
+    def generate(self, data: object) -> bool:
         return True
 
 
@@ -88,15 +79,6 @@ class TestIGeneratorManager(unittest.TestCase):
         self.assertTrue(self.manager.update_bundle(new_bundle))
         self.assertEqual(self.manager.get_bundle(), new_bundle)
         self.assertFalse(self.manager.update_bundle("invalid_bundle"))
-
-    def test_get_context(self) -> None:
-        self.assertEqual(self.manager.get_context(), self.mock_context)
-
-    def test_prepare_template_values(self) -> None:
-        vals = {"PROJECT": "ats_utilities"}
-        res = self.manager.prepare_template_values(vals)
-        self.assertEqual(res.get("PROJECT"), "ats_utilities")
-        self.assertEqual(res.get("PREPARED"), "TRUE")
 
     def test_generate(self) -> None:
         self.assertTrue(self.manager.generate({"archive": "data.tgz"}))

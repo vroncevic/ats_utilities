@@ -51,7 +51,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>engine.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -78,9 +78,7 @@ Provides an API for template-based generation of project files from .tgz archive
 <div><dl class="field-list">
 <dt class="field-odd">attributes<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">_context - The bundle of context.</div>
-<div class="line">_scheme_loader - The loader/resolver for the scheme configuration.</div>
-<div class="line">_tar_processor - The processor for the archive extraction and template rendering.</div>
+<div class="line">_bundle - The immutable GeneratorBundle with context, scheme loader, and tar processor.</div>
 <div class="line">_is_initialized - The flag indicating if the generator manager is initialized.</div>
 </div>
 </dd>
@@ -89,8 +87,6 @@ Provides an API for template-based generation of project files from .tgz archive
 <div class="line">__init__ - Initializes generator manager.</div>
 <div class="line">get_bundle - Returns the current generator configuration bundle.</div>
 <div class="line">update_bundle - Updates current generator configuration bundle.</div>
-<div class="line">_apply_bundle - Applies the generator configuration bundle.</div>
-<div class="line">get_context - Returns the current context.</div>
 <div class="line">generate - Generates project modules/files from a .tgz archive.</div>
 <div class="line">is_initialized - Checks if the generator manager is initialized.</div>
 <div class="line">__str__ - Returns the generator manager as a string representation.</div>
@@ -98,43 +94,14 @@ Provides an API for template-based generation of project files from .tgz archive
 </dd>
 </dl>
 </div></blockquote>
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager._apply_bundle">
-<span class="sig-name descname"><span class="pre">_apply_bundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bundle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.generation.setup.bundle.html#ats_utilities.generation.setup.bundle.GeneratorBundle" title="ats_utilities.generation.setup.bundle.GeneratorBundle"><span class="pre">GeneratorBundle</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/engine.html#GeneratorManager._apply_bundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager._apply_bundle" title="Link to this definition">¶</a></dt>
-<dd><p>Applies generator configuration bundle.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>bundle</strong> – The generator configuration bundle.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager._context">
-<span class="sig-name descname"><span class="pre">_context</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.context.bundle.html#ats_utilities.context.bundle.ContextBundle" title="ats_utilities.context.bundle.ContextBundle"><span class="pre">ContextBundle</span></a></em><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager._context" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager._bundle">
+<span class="sig-name descname"><span class="pre">_bundle</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.generation.setup.bundle.html#ats_utilities.generation.setup.bundle.GeneratorBundle" title="ats_utilities.generation.setup.bundle.GeneratorBundle"><span class="pre">GeneratorBundle</span></a></em><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager._bundle" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager._is_initialized">
 <span class="sig-name descname"><span class="pre">_is_initialized</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager._is_initialized" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager._logger">
-<span class="sig-name descname"><span class="pre">_logger</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger" title="ats_utilities.logger.ilogger.ILogger"><span class="pre">ILogger</span></a></em><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager._logger" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager._scheme_loader">
-<span class="sig-name descname"><span class="pre">_scheme_loader</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.generation.scheme.ischeme_loader.html#ats_utilities.generation.scheme.ischeme_loader.ISchemeLoader" title="ats_utilities.generation.scheme.ischeme_loader.ISchemeLoader"><span class="pre">ISchemeLoader</span></a></em><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager._scheme_loader" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager._tar_processor">
-<span class="sig-name descname"><span class="pre">_tar_processor</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.generation.tar.itar_processor.html#ats_utilities.generation.tar.itar_processor.ITarProcessor" title="ats_utilities.generation.tar.itar_processor.ITarProcessor"><span class="pre">ITarProcessor</span></a></em><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager._tar_processor" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -175,20 +142,6 @@ Provides an API for template-based generation of project files from .tgz archive
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager.get_context">
-<span class="sig-name descname"><span class="pre">get_context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="ats_utilities.context.bundle.html#ats_utilities.context.bundle.ContextBundle" title="ats_utilities.context.bundle.ContextBundle"><span class="pre">ContextBundle</span></a></span></span><a class="reference internal" href="_modules/ats_utilities/generation/engine.html#GeneratorManager.get_context"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager.get_context" title="Link to this definition">¶</a></dt>
-<dd><p>Gets current context.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The current context.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager.is_initialized">
 <span class="sig-name descname"><span class="pre">is_initialized</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/engine.html#GeneratorManager.is_initialized"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager.is_initialized" title="Link to this definition">¶</a></dt>
 <dd><p>Checks if generator manager is initialized.</p>
@@ -198,27 +151,6 @@ Provides an API for template-based generation of project files from .tgz archive
 </dd>
 <dt class="field-even">Exceptions<span class="colon">:</span></dt>
 <dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.generation.engine.GeneratorManager.prepare_template_values">
-<span class="sig-name descname"><span class="pre">prepare_template_values</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">template_values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/generation/engine.html#GeneratorManager.prepare_template_values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.generation.engine.GeneratorManager.prepare_template_values" title="Link to this definition">¶</a></dt>
-<dd><p>Validates the and computes name case variations from template values.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>template_values</strong> – The input replacement values.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The updated template values dictionary.</p>
-</dd>
-<dt class="field-odd">Exceptions<span class="colon">:</span></dt>
-<dd class="field-odd"><div class="line-block">
-<div class="line">ATSValueError: The template values must be provided.</div>
-<div class="line">ATSTypeError:  The template values must be a mapping.</div>
-<div class="line">ATSValueError: The template values is missing or empty.</div>
-</div>
 </dd>
 </dl>
 </dd></dl>
@@ -256,17 +188,11 @@ Provides an API for template-based generation of project files from .tgz archive
     <ul>
 <li><a class="reference internal" href="#">ats_utilities.generation.engine module</a><ul>
 <li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager"><code class="docutils literal notranslate"><span class="pre">GeneratorManager</span></code></a><ul>
-<li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager._apply_bundle"><code class="docutils literal notranslate"><span class="pre">GeneratorManager._apply_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager._context"><code class="docutils literal notranslate"><span class="pre">GeneratorManager._context</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager._bundle"><code class="docutils literal notranslate"><span class="pre">GeneratorManager._bundle</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager._is_initialized"><code class="docutils literal notranslate"><span class="pre">GeneratorManager._is_initialized</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager._logger"><code class="docutils literal notranslate"><span class="pre">GeneratorManager._logger</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager._scheme_loader"><code class="docutils literal notranslate"><span class="pre">GeneratorManager._scheme_loader</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager._tar_processor"><code class="docutils literal notranslate"><span class="pre">GeneratorManager._tar_processor</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager.generate"><code class="docutils literal notranslate"><span class="pre">GeneratorManager.generate()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager.get_bundle"><code class="docutils literal notranslate"><span class="pre">GeneratorManager.get_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager.get_context"><code class="docutils literal notranslate"><span class="pre">GeneratorManager.get_context()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager.is_initialized"><code class="docutils literal notranslate"><span class="pre">GeneratorManager.is_initialized()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager.prepare_template_values"><code class="docutils literal notranslate"><span class="pre">GeneratorManager.prepare_template_values()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.generation.engine.GeneratorManager.update_bundle"><code class="docutils literal notranslate"><span class="pre">GeneratorManager.update_bundle()</span></code></a></li>
 </ul>
 </li>

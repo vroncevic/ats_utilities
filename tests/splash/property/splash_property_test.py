@@ -4,7 +4,7 @@
 Module
     splash_property_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -24,7 +24,8 @@ from __future__ import annotations
 import unittest
 
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.splash.property.splash_property import SplashProperty
 from ats_utilities.info.setup.keys import InfoBundleKeys
 
@@ -53,11 +54,11 @@ class SplashPropertyTest(unittest.TestCase):
         prop = self._get_valid_prop()
         sp.settings = prop
 
-        self.assertEqual(sp.get_name(), "ats_utilities")
-        self.assertEqual(sp.get_repository(), "https://github.com/vroncevic/ats_utilities")
-        self.assertEqual(sp.get_organization(), "vroncevic")
+        self.assertEqual(sp.settings[SplashProperty.NAME_SETTING], "ats_utilities")
+        self.assertEqual(sp.settings[SplashProperty.REPOSITORY_SETTING], "https://github.com/vroncevic/ats_utilities")
+        self.assertEqual(sp.settings[SplashProperty.ORGANIZATION_SETTING], "vroncevic")
         self.assertEqual(sp.get_logo(), "/path/to/logo.png")
-        self.assertTrue(sp.get_use_github_infrastructure())
+        self.assertTrue(sp.settings[SplashProperty.GITHUB_SETTING])
         self.assertTrue(sp.is_settings_enabled())
 
     def test_setter_invalid(self) -> None:
@@ -75,7 +76,7 @@ class SplashPropertyTest(unittest.TestCase):
         # But wait! If we pass missing key, it assigns None, and name is None.
         # Let's test that if name is not present, it stays None and settings are not enabled.
         sp.settings = invalid_prop
-        self.assertIsNone(sp.get_name())
+        self.assertIsNone(sp.settings[SplashProperty.NAME_SETTING])
         self.assertFalse(sp.is_settings_enabled())
 
     def test_str(self) -> None:

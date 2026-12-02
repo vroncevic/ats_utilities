@@ -29,30 +29,31 @@ class ConcreteLogger:
     def get_bundle(self) -> object:
         return self._bundle
 
-    def is_initialized(self) -> bool:
-        return bool(self._bundle)
-
     def update_bundle(self, bundle: object) -> bool:
         if isinstance(bundle, dict):
             self._bundle = bundle
             return True
         return False
 
-    def set_level(self, level: str) -> None:
-        self._level = level
-
-    def set_log_file(self, log_file: str) -> bool:
-        if isinstance(log_file, str) and log_file:
+    def configure_output(
+        self,
+        *,
+        log_file: str | None = None,
+        use_stdout: bool = False,
+        level: str | None = None,
+        stop_buffering: bool = False
+    ) -> bool:
+        if level is not None:
+            self._level = level
+        if log_file is not None:
+            if not log_file:
+                return False
             self._log_file = log_file
-            return True
-        return False
-
-    def set_stdout(self) -> bool:
-        self._stdout_enabled = True
+        if use_stdout:
+            self._stdout_enabled = True
+        if stop_buffering:
+            self._buffering = False
         return True
-
-    def stop_buffering(self) -> None:
-        self._buffering = False
 
     def write_log(self, level: str, message: str) -> None:
         self._logs.append((level, message))
@@ -89,42 +90,22 @@ class TestILogger(unittest.TestCase):
         '''Tests get_bundle method.'''
         self.assertEqual(self.logger.get_bundle(), self.mock_bundle)
 
-    def test_is_initialized(self) -> None:
-        '''Tests is_initialized method.'''
-        self.assertTrue(self.logger.is_initialized())
-        
-        uninit_logger = ConcreteLogger()
-        self.assertFalse(uninit_logger.is_initialized())
-
     def test_update_bundle(self) -> None:
         '''Tests update_bundle method with valid and invalid input.'''
         new_bundle = {"env": "staging", "log_dir": "/tmp"}
         self.assertTrue(self.logger.update_bundle(new_bundle))
         self.assertEqual(self.logger.get_bundle(), new_bundle)
-        
+
         self.assertFalse(self.logger.update_bundle("invalid_bundle"))
 
-    def test_set_level(self) -> None:
-        '''Tests set_level method.'''
-        self.logger.set_level("DEBUG")
+    def test_configure_output(self) -> None:
+        '''Tests configure_output method.'''
+        self.assertTrue(self.logger.configure_output(level="DEBUG", log_file="app.log", use_stdout=True, stop_buffering=True))
         self.assertEqual(self.logger._level, "DEBUG")
-
-    def test_set_log_file(self) -> None:
-        '''Tests set_log_file method.'''
-        self.assertTrue(self.logger.set_log_file("app.log"))
         self.assertEqual(self.logger._log_file, "app.log")
-        self.assertFalse(self.logger.set_log_file(""))
-
-    def test_set_stdout(self) -> None:
-        '''Tests set_stdout method.'''
-        self.assertTrue(self.logger.set_stdout())
         self.assertTrue(self.logger._stdout_enabled)
-
-    def test_stop_buffering(self) -> None:
-        '''Tests stop_buffering method.'''
-        self.assertTrue(self.logger._buffering)
-        self.logger.stop_buffering()
         self.assertFalse(self.logger._buffering)
+        self.assertFalse(self.logger.configure_output(log_file=""))
 
     def test_write_log(self) -> None:
         '''Tests write_log method.'''
