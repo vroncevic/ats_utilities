@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>iconfig_processor.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -83,9 +83,8 @@ Provides an interface for processing configuration content.
 <dd class="field-odd"><div class="line-block">
 <div class="line">deserialize - Loads and parses configuration from a raw source (string, stream, or lines).</div>
 <div class="line">serialize - Converts the internal configuration structure back to a formatted string representation.</div>
-<div class="line">update_data - Updates the internal configuration data and Validates the it against the scheme.</div>
+<div class="line">update_data - Updates the internal configuration data and validates it against the scheme.</div>
 <div class="line">to_dict - Returns the parsed configuration as a flat or structured dictionary.</div>
-<div class="line">validate_by_scheme - Validates the internal parsed data structure against the provided scheme.</div>
 <div class="line">__str__ - Returns the configuration processor as a string representation.</div>
 </div>
 </dd>
@@ -94,11 +93,11 @@ Provides an interface for processing configuration content.
 <section id="understanding-the-scheme-parameter">
 <h2>Understanding the <cite>scheme</cite> Parameter<a class="headerlink" href="#understanding-the-scheme-parameter" title="Link to this heading">¶</a></h2>
 <p>The <code class="docutils literal notranslate"><span class="pre">scheme</span></code> is a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code> of <code class="docutils literal notranslate"><span class="pre">str</span></code> to <code class="docutils literal notranslate"><span class="pre">str</span></code>
-that defines the expected structure, required keys, and locations of 
-configuration data. It serves as the source of truth for both parsing 
-(<code class="docutils literal notranslate"><span class="pre">to_dict</span></code>) and validation (<code class="docutils literal notranslate"><span class="pre">validate_by_scheme</span></code>).</p>
-<p>The concrete format of the scheme depends on the implementation of the 
-processor (flat, section-based, or hierarchical). Refer to the specific 
+that defines the expected structure, required keys, and locations of
+configuration data. It serves as the source of truth for parsing
+(<code class="docutils literal notranslate"><span class="pre">to_dict</span></code>) and internal validation.</p>
+<p>The concrete format of the scheme depends on the implementation of the
+processor (flat, section-based, or hierarchical). Refer to the specific
 processor class documentation for concrete examples.</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor._abc_impl">
@@ -154,24 +153,13 @@ processor class documentation for concrete examples.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor.update_data">
 <span class="sig-name descname"><span class="pre">update_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">new_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">DataType</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/config_io/processor/iconfig_processor.html#IConfigProcessor.update_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor.update_data" title="Link to this definition">¶</a></dt>
-<dd><p>Updates internal configuration data and Validates the it against the scheme.</p>
+<dd><p>Updates internal configuration data and validates it against the scheme.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>new_data</strong> – The configuration data.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if successful, otherwise False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor.validate_by_scheme">
-<span class="sig-name descname"><span class="pre">validate_by_scheme</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/config_io/processor/iconfig_processor.html#IConfigProcessor.validate_by_scheme"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor.validate_by_scheme" title="Link to this definition">¶</a></dt>
-<dd><p>Validates the internal parsed data structure against the provided scheme.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if successful, otherwise False.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -200,7 +188,6 @@ processor class documentation for concrete examples.</p>
 <li><a class="reference internal" href="#ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor.serialize"><code class="docutils literal notranslate"><span class="pre">IConfigProcessor.serialize()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor.to_dict"><code class="docutils literal notranslate"><span class="pre">IConfigProcessor.to_dict()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor.update_data"><code class="docutils literal notranslate"><span class="pre">IConfigProcessor.update_data()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.config_io.processor.iconfig_processor.IConfigProcessor.validate_by_scheme"><code class="docutils literal notranslate"><span class="pre">IConfigProcessor.validate_by_scheme()</span></code></a></li>
 </ul>
 </li>
 </ul>

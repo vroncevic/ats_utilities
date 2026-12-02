@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -60,16 +60,19 @@
 
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.logger.underlying.iunderlying</span> <span class="kn">import</span> <span class="n">IUnderlyingLogger</span>
+<span class="kn">from</span> <span class="nn">sys</span> <span class="kn">import</span> <span class="n">stdout</span>
+<span class="kn">from</span> <span class="nn">logging</span> <span class="kn">import</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">FileHandler</span><span class="p">,</span> <span class="n">StreamHandler</span><span class="p">,</span> <span class="n">Formatter</span>
+
+<span class="kn">from</span> <span class="nn">ats_utilities.logger.formatter.iformatter</span> <span class="kn">import</span> <span class="n">ILogFormatter</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -85,7 +88,8 @@
 <span class="sd">        It defines:</span>
 
 <span class="sd">            :attributes:</span>
-<span class="sd">                | _logger - The logger to be managed.</span>
+<span class="sd">                | _logger - The underlying standard logger to be managed.</span>
+<span class="sd">                | _formatter - The log formatter for attached handlers.</span>
 <span class="sd">            :methods:</span>
 <span class="sd">                | __init__ - Initializes the log handler manager.</span>
 <span class="sd">                | set_log_file - Configures the file output handler.</span>
@@ -93,25 +97,27 @@
 <span class="sd">                | __str__ - Returns the log handler manager as a string representation.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
 
-    <span class="n">_logger</span><span class="p">:</span> <span class="n">IUnderlyingLogger</span>
+    <span class="n">_logger</span><span class="p">:</span> <span class="n">Logger</span>
+    <span class="n">_formatter</span><span class="p">:</span> <span class="n">ILogFormatter</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">IUnderlyingLogger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">formatter</span><span class="p">:</span> <span class="n">ILogFormatter</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">            Initializes the log handler manager.</span>
 
-<span class="sd">            :param logger: The logger to be managed.</span>
+<span class="sd">            :param logger: The underlying standard logger to be managed.</span>
+<span class="sd">            :param formatter: The log formatter for attached handlers.</span>
 <span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The logger must be provided.</span>
-<span class="sd">                | ATSTypeError:  The logger must be an instance of IUnderlyingLogger.</span>
+<span class="sd">                | ATSValueError: The logger or formatter must be provided.</span>
+<span class="sd">                | ATSTypeError:  The logger or formatter has an invalid type.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
         <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;log_handler_manager::init(...)&#39;</span>
-        <span class="n">msg_logger_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the logger must be provided&#39;</span>
-        <span class="n">msg_logger_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the logger must be an instance of IUnderlyingLogger&#39;</span>
-
-        <span class="n">not_none</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_logger_none</span><span class="p">)</span>
-        <span class="n">istype</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">IUnderlyingLogger</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_logger_istype</span><span class="p">)</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the logger must be provided&#39;</span><span class="p">)</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">formatter</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the formatter must be provided&#39;</span><span class="p">)</span>
+        <span class="n">istype</span><span class="p">(</span><span class="n">logger</span><span class="p">,</span> <span class="n">Logger</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the logger must be an instance of Logger&#39;</span><span class="p">)</span>
+        <span class="n">istype</span><span class="p">(</span><span class="n">formatter</span><span class="p">,</span> <span class="n">ILogFormatter</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the formatter must be an instance of ILogFormatter&#39;</span><span class="p">)</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span> <span class="o">=</span> <span class="n">logger</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_formatter</span> <span class="o">=</span> <span class="n">formatter</span>
 
 <div class="viewcode-block" id="LogHandlerManager.set_log_file">
 <a class="viewcode-back" href="../../../../ats_utilities.logger.handler.engine.html#ats_utilities.logger.handler.engine.LogHandlerManager.set_log_file">[docs]</a>
@@ -123,7 +129,29 @@
 <span class="sd">            :return: True if successful, otherwise False.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">add_file_handler</span><span class="p">(</span><span class="n">log_file</span><span class="p">)</span></div>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">handlers</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="p">,</span> <span class="s1">&#39;handlers&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">stale</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">existing</span> <span class="k">for</span> <span class="n">existing</span> <span class="ow">in</span> <span class="p">(</span><span class="n">handlers</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">handlers</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="p">())</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing</span><span class="p">,</span> <span class="n">FileHandler</span><span class="p">)</span>
+            <span class="p">]</span>
+            <span class="k">for</span> <span class="n">existing</span> <span class="ow">in</span> <span class="n">stale</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">removeHandler</span><span class="p">(</span><span class="n">existing</span><span class="p">)</span>
+                <span class="n">existing</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+            <span class="n">file_handler</span> <span class="o">=</span> <span class="n">FileHandler</span><span class="p">(</span><span class="n">log_file</span><span class="p">)</span>
+            <span class="n">file_handler</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span>
+                <span class="n">fmt</span><span class="o">=</span><span class="n">Formatter</span><span class="p">(</span>
+                    <span class="n">fmt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_formatter</span><span class="o">.</span><span class="n">get_format</span><span class="p">(),</span>
+                    <span class="n">datefmt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_formatter</span><span class="o">.</span><span class="n">get_date_format</span><span class="p">()</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">file_handler</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="kc">True</span>
+
+        <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
 
 
 <div class="viewcode-block" id="LogHandlerManager.set_stdout">
@@ -135,7 +163,29 @@
 <span class="sd">            :return: True if successful, otherwise False.</span>
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">add_stdout_handler</span><span class="p">()</span></div>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">handlers</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="p">,</span> <span class="s1">&#39;handlers&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">stale</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">existing</span> <span class="k">for</span> <span class="n">existing</span> <span class="ow">in</span> <span class="p">(</span><span class="n">handlers</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">handlers</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="p">())</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing</span><span class="p">,</span> <span class="n">StreamHandler</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">existing</span><span class="p">,</span> <span class="n">FileHandler</span><span class="p">)</span>
+            <span class="p">]</span>
+            <span class="k">for</span> <span class="n">existing</span> <span class="ow">in</span> <span class="n">stale</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">removeHandler</span><span class="p">(</span><span class="n">existing</span><span class="p">)</span>
+                <span class="n">existing</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+            <span class="n">stdout_handler</span> <span class="o">=</span> <span class="n">StreamHandler</span><span class="p">(</span><span class="n">stdout</span><span class="p">)</span>
+            <span class="n">stdout_handler</span><span class="o">.</span><span class="n">setFormatter</span><span class="p">(</span>
+                <span class="n">fmt</span><span class="o">=</span><span class="n">Formatter</span><span class="p">(</span>
+                    <span class="n">fmt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_formatter</span><span class="o">.</span><span class="n">get_format</span><span class="p">(),</span>
+                    <span class="n">datefmt</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_formatter</span><span class="o">.</span><span class="n">get_date_format</span><span class="p">()</span>
+                <span class="p">)</span>
+            <span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_logger</span><span class="o">.</span><span class="n">addHandler</span><span class="p">(</span><span class="n">stdout_handler</span><span class="p">)</span>
+
+            <span class="k">return</span> <span class="kc">True</span>
+
+        <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span></div>
 
 
     <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>

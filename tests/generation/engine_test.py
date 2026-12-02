@@ -6,6 +6,7 @@ from collections.abc import Mapping
 
 # Adjust imports according to your project structure
 from ats_utilities.generation.engine import GeneratorManager
+from ats_utilities.generation.template_values import TemplateValuesPreparer
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.generation.setup.bundle import GeneratorBundle
 from ats_utilities.generation.data import GeneratorData
@@ -53,9 +54,9 @@ class TestGenerator(unittest.TestCase):
         """Test successful initialization and structural property mapping bindings."""
         generator = GeneratorManager(self.mock_component_bundle)
 
-        self.assertEqual(generator.get_context(), self.mock_context)
-        self.assertEqual(generator._scheme_loader, self.mock_scheme_loader)
-        self.assertEqual(generator._tar_processor, self.mock_tar_processor)
+        self.assertEqual(generator.get_bundle().context_bundle, self.mock_context)
+        self.assertEqual(generator.get_bundle().scheme_loader, self.mock_scheme_loader)
+        self.assertEqual(generator.get_bundle().tar_processor, self.mock_tar_processor)
         self.assertTrue(generator._is_initialized)
 
     def test_initialization_invalid_bundle(self) -> None:
@@ -65,46 +66,6 @@ class TestGenerator(unittest.TestCase):
 
         with self.assertRaises(Exception):
             GeneratorManager(MagicMock())  # type: ignore
-
-    def test_prepare_template_values_case_variations(self) -> None:
-        """Test computing and formatting name case alterations from input template dictionary configurations."""
-        generator = GeneratorManager(self.mock_component_bundle)
-        input_values = {"project_name": "sample_project_module"}
-
-        expected_output = {
-            "project_name": "sample_project_module",
-            "project_name_dashed": "sample-project-module",
-            "project_name_camel": "SampleProjectModule",
-            "project_name_upper": "SAMPLE_PROJECT_MODULE"
-        }
-
-        result = generator.prepare_template_values(input_values)
-        self.assertEqual(result, expected_output)
-
-    def test_prepare_template_values_with_predefined_variations(self) -> None:
-        """Test prepare_template_values when case variations are already present in values."""
-        generator = GeneratorManager(self.mock_component_bundle)
-        input_values = {
-            "project_name": "sample_project",
-            "project_name_dashed": "predefined-dashed",
-            "project_name_camel": "PredefinedCamel",
-            "project_name_upper": "PREDEFINED_UPPER"
-        }
-
-        result = generator.prepare_template_values(input_values)
-        self.assertEqual(result["project_name_dashed"], "predefined-dashed")
-        self.assertEqual(result["project_name_camel"], "PredefinedCamel")
-        self.assertEqual(result["project_name_upper"], "PREDEFINED_UPPER")
-
-    def test_prepare_template_values_missing_project_name(self) -> None:
-        """Test validation check errors when missing key field designations inside inputs."""
-        generator = GeneratorManager(self.mock_component_bundle)
-        
-        with self.assertRaises(Exception):
-            generator.prepare_template_values({"version": "1.0.0"})
-
-        with self.assertRaises(Exception):
-            generator.prepare_template_values({"project_name": ""})
 
     @patch("ats_utilities.generation.engine.TarData")
     def test_generate_success_flow(self, mock_tar_bundle_cls: MagicMock) -> None:
@@ -136,7 +97,7 @@ class TestGenerator(unittest.TestCase):
             source_dir="templates/python",
             path_replacements={"__pkg__": "ats_utilities"},
             exclude_patterns=["*.pyc", ".git"],
-            vals=generator.prepare_template_values(self.mock_gen_params.template_values)
+            vals=TemplateValuesPreparer.prepare(self.mock_gen_params.template_values)
         )
         self.mock_tar_processor.process.assert_called_once_with(mock_tar_bundle_instance)
 
@@ -217,10 +178,12 @@ class TestGenerator(unittest.TestCase):
         new_bundle.tar_processor = self.mock_tar_processor
         
         self.assertTrue(generator.update_bundle(new_bundle))
-        self.assertEqual(generator.get_context(), new_context)
+        self.assertEqual(generator.get_bundle().context_bundle, new_context)
 
-        # Invalid update
+        # Invalid update must preserve previous valid state
         self.assertFalse(generator.update_bundle("not_a_bundle"))  # type: ignore
+        self.assertTrue(generator.is_initialized())
+        self.assertEqual(generator.get_bundle().context_bundle, new_context)
 
 
 if __name__ == '__main__':

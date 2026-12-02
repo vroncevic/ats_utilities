@@ -1,71 +1,59 @@
 # -*- coding: UTF-8 -*-
 
-import unittest
-from collections.abc import Mapping
+'''
+Module
+    iexpose_test.py
+Copyright
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
+    ats_utilities is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published by the
+    Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+    ats_utilities is distributed in the hope that it will be useful, but
+    WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU General Public License for more details.
+    You should have received a copy of the GNU General Public License along
+    with this program. If not, see <http://www.gnu.org/licenses/>.
+Info
+    Unit tests for IInfoExpose protocol.
+'''
 
+from __future__ import annotations
+
+from unittest import TestCase, main
+
+from ats_utilities.info.setup.expose import InfoExpose
 from ats_utilities.info.setup.iexpose import IInfoExpose
 
-
-class ValidExposeImpl:
-    """Mock implementation fulfilling the IInfoExpose protocol interface."""
-
-    @classmethod
-    def get_name(cls, config: Mapping[str, str]) -> str:
-        return config["ats_name"]
-
-    @classmethod
-    def get_version(cls, config: Mapping[str, str]) -> str:
-        return config["ats_version"]
-
-    @classmethod
-    def get_build_date(cls, config: Mapping[str, str]) -> str:
-        return config["ats_build_date"]
-
-    @classmethod
-    def get_licence(cls, config: Mapping[str, str]) -> str:
-        return config["ats_licence"]
-
-    @classmethod
-    def get_repository(cls, config: Mapping[str, str]) -> str:
-        return config["ats_repository"]
-
-    @classmethod
-    def get_organization(cls, config: Mapping[str, str]) -> str:
-        return config["ats_organization"]
-
-    @classmethod
-    def get_use_github_infrastructure(cls, config: Mapping[str, str]) -> bool:
-        return True
-
-    @classmethod
-    def get_logo_path(cls, config: Mapping[str, str]) -> str:
-        return config["ats_logo_path"]
-
-    @classmethod
-    def get_log_file(cls, config: Mapping[str, str]) -> str:
-        return config["ats_log_file"]
-
-    @classmethod
-    def get_info_ok(cls, config: Mapping[str, str]) -> bool:
-        return True
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-class InvalidExposeImpl:
-    """Mock implementation missing required protocol methods."""
-    pass
+class IInfoExposeTest(TestCase):
+    '''
+        Defines unit tests for IInfoExpose protocol conformance.
+
+        It defines:
+
+            :methods:
+                | test_protocol_conformance - Verifies InfoExpose satisfies IInfoExpose.
+    '''
+
+    def test_protocol_conformance(self) -> None:
+        '''
+            Verifies InfoExpose structurally satisfies IInfoExpose.
+
+            :exceptions: None.
+        '''
+        self.assertIsInstance(InfoExpose, IInfoExpose)
 
 
-class TestIInfoExpose(unittest.TestCase):
-    """Unit test suite for testing runtime protocol conformance of IInfoExpose."""
-
-    def test_iinfo_expose_conformance_positive(self):
-        """Test that a valid class satisfies the IInfoExpose protocol."""
-        self.assertIsInstance(ValidExposeImpl, IInfoExpose)
-
-    def test_iinfo_expose_conformance_negative(self):
-        """Test that an incomplete class fails the IInfoExpose protocol check."""
-        self.assertFalse(isinstance(InvalidExposeImpl, IInfoExpose))
-
-
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == '__main__':
+    main()

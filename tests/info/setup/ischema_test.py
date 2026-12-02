@@ -1,80 +1,59 @@
 # -*- coding: UTF-8 -*-
 
-import unittest
-from collections.abc import Sequence
-from types import MappingProxyType
+'''
+Module
+    ischema_test.py
+Copyright
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
+    ats_utilities is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published by the
+    Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+    ats_utilities is distributed in the hope that it will be useful, but
+    WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU General Public License for more details.
+    You should have received a copy of the GNU General Public License along
+    with this program. If not, see <http://www.gnu.org/licenses/>.
+Info
+    Unit tests for IInfoSchema protocol.
+'''
+
+from __future__ import annotations
+
+from unittest import TestCase, main
 
 from ats_utilities.info.setup.ischema import IInfoSchema
+from ats_utilities.info.setup.schema import InfoSchema
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-class ValidSchemaImpl:
-    """Mock implementation fulfilling the IInfoSchema protocol interface."""
+class IInfoSchemaTest(TestCase):
+    '''
+        Defines unit tests for IInfoSchema protocol conformance.
 
-    @classmethod
-    def get_config_keys(cls) -> Sequence[str]:
-        return ("ats_name",)
+        It defines:
 
-    @classmethod
-    def is_registered_config_key(cls, name: str) -> bool:
-        return name == "ats_name"
+            :methods:
+                | test_protocol_conformance - Verifies InfoSchema satisfies IInfoSchema.
+    '''
 
-    @classmethod
-    def get_config_keys_to_dependency_keys(cls) -> MappingProxyType[str, str]:
-        return MappingProxyType({"ats_name": "name"})
+    def test_protocol_conformance(self) -> None:
+        '''
+            Verifies InfoSchema satisfies IInfoSchema structurally.
 
-    @classmethod
-    def get_optional_config_keys(cls) -> Sequence[str]:
-        return ()
-
-    @classmethod
-    def is_optional_config_key(cls, key: str) -> bool:
-        return False
-
-    @classmethod
-    def is_required_config_key(cls, key: str) -> bool:
-        return key == "ats_name"
-
-    @classmethod
-    def get_required_config_keys(cls) -> Sequence[str]:
-        return ("ats_name",)
-
-    @classmethod
-    def get_name_of_config_key(cls, config_key: str) -> str:
-        return "name"
-
-    @classmethod
-    def get_names_of_optional_config_keys(cls) -> Sequence[str]:
-        return ()
-
-    @classmethod
-    def get_names_of_required_config_keys(cls) -> Sequence[str]:
-        return ("name",)
-
-    @classmethod
-    def get_all_names_config_keys(cls) -> Sequence[str]:
-        return ("name",)
-
-    @classmethod
-    def get_config_key_to_type(cls) -> MappingProxyType[str, type]:
-        return MappingProxyType({"ats_name": str})
+            :exceptions: None.
+        '''
+        self.assertIsInstance(InfoSchema, IInfoSchema)
 
 
-class InvalidSchemaImpl:
-    """Mock implementation missing required protocol methods."""
-    pass
-
-
-class TestIInfoSchema(unittest.TestCase):
-    """Unit test suite for testing runtime protocol conformance of IInfoSchema."""
-
-    def test_iinfo_schema_conformance_positive(self):
-        """Test that a valid class satisfies the IInfoSchema protocol."""
-        self.assertIsInstance(ValidSchemaImpl, IInfoSchema)
-
-    def test_iinfo_schema_conformance_negative(self):
-        """Test that an incomplete class fails the IInfoSchema protocol check."""
-        self.assertFalse(isinstance(InvalidSchemaImpl, IInfoSchema))
-
-
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == '__main__':
+    main()

@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>keys.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -74,60 +74,31 @@ Provides constants for information keys required for setup and configuration.</p
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Defines the InfoBundleKeys class with attribute(s) and method(s).
 Provides constants for information keys required for setup and configuration.</p>
-<dl>
-<dt>Here we have three groups of keys:</dt><dd><div class="line-block">
-<div class="line">- dependency keys</div>
-<div class="line">- option keys</div>
-<div class="line">- information (configuration) keys</div>
-</div>
-</dd>
-<dt>The main difference is in their usage:</dt><dd><div class="line-block">
-<div class="line">- dependency keys are used to define dependencies of the class</div>
-<div class="line">- option keys are used to define options of the class</div>
-<div class="line">- information (configuration) keys are used to define behavior of:</div>
-<div class="line-block">
-<div class="line">- Info class instance</div>
-<div class="line">- SplashManager class instance</div>
-<div class="line">- Logging class instance</div>
-<div class="line">- Option class instance</div>
-</div>
-</div>
-</dd>
-</dl>
 <p>It defines:</p>
 <blockquote>
 <div><dl class="field-list">
 <dt class="field-odd">attributes<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">DEPENDENCY_NAME - The key for name for the info bundle.</div>
-<div class="line">DEPENDENCY_VERSION - The key for version for the info bundle.</div>
-<div class="line">DEPENDENCY_BUILD_DATE - The key for build date for the info bundle.</div>
-<div class="line">DEPENDENCY_LICENCE - The key for licence for the info bundle.</div>
-<div class="line">DEPENDENCY_REPOSITORY - The key for repository for the info bundle.</div>
-<div class="line">DEPENDENCY_ORGANIZATION - The key for organization for the info bundle.</div>
-<div class="line">DEPENDENCY_USE_GITHUB_INFRASTRUCTURE - The key for use github infrastructure for the info bundle.</div>
-<div class="line">DEPENDENCY_LOGO_PATH - The key for logo path for the info bundle.</div>
-<div class="line">DEPENDENCY_LOG_FILE - The key for log file path for the info bundle.</div>
-<div class="line">DEPENDENCY_INFO_OK - The key for info ok for the info bundle.</div>
-<div class="line">DEPENDENCY_CONTEXT_BUNDLE - The key for context bundle for the info bundle.</div>
-<div class="line">OPTION_INFO - The key for info for the info bundle.</div>
-<div class="line">OPTION_CONTEXT_BUNDLE - The key for context bundle for the info bundle.</div>
-<div class="line">ATS_NAME - The key for name for the info bundle.</div>
-<div class="line">ATS_VERSION - The key for version for the info bundle.</div>
-<div class="line">ATS_BUILD_DATE - The key for build date for the info bundle.</div>
-<div class="line">ATS_LICENCE - The key for licence for the info bundle.</div>
-<div class="line">ATS_REPOSITORY - The key for repository for the info bundle.</div>
-<div class="line">ATS_ORGANIZATION - The key for organization for the info bundle.</div>
-<div class="line">ATS_USE_GITHUB_INFRASTRUCTURE - The key for use github infrastructure for the info bundle.</div>
-<div class="line">ATS_LOGO_PATH - The key for logo path for the info bundle.</div>
-<div class="line">ATS_LOG_FILE - The key for log file path for the info bundle.</div>
-<div class="line">ATS_INFO_OK - The key for info ok for the info bundle.</div>
+<div class="line">DEPENDENCY_DATA - The key for InfoData in the info bundle.</div>
+<div class="line">DEPENDENCY_CONTEXT_BUNDLE - The key for context bundle in the info bundle.</div>
+<div class="line">OPTION_INFO - The key for info mapping in bundle options.</div>
+<div class="line">OPTION_CONTEXT_BUNDLE - The key for context bundle in bundle options.</div>
+<div class="line">ATS_NAME - The config key for application/tool/script name.</div>
+<div class="line">ATS_VERSION - The config key for version.</div>
+<div class="line">ATS_BUILD_DATE - The config key for build date.</div>
+<div class="line">ATS_LICENCE - The config key for licence.</div>
+<div class="line">ATS_REPOSITORY - The config key for repository.</div>
+<div class="line">ATS_ORGANIZATION - The config key for organization.</div>
+<div class="line">ATS_USE_GITHUB_INFRASTRUCTURE - The config key for GitHub infrastructure flag.</div>
+<div class="line">ATS_LOGO_PATH - The config key for logo path.</div>
+<div class="line">ATS_LOG_FILE - The config key for log file path.</div>
+<div class="line">ATS_INFO_OK - The config key for info validity flag.</div>
 </div>
 </dd>
 <dt class="field-even">methods<span class="colon">:</span></dt>
 <dd class="field-even"><div class="line-block">
-<div class="line">get_dependency_to_type - Returns the mapping of the info bundle dependencies to their types.</div>
-<div class="line">get_option_to_type - Returns the mapping of the info bundle options to their types.</div>
+<div class="line">get_dependency_to_type - Returns the mapping of info bundle dependencies to their types.</div>
+<div class="line">get_option_to_type - Returns the mapping of info bundle options to their types.</div>
 </div>
 </dd>
 </dl>
@@ -183,58 +154,13 @@ Provides constants for information keys required for setup and configuration.</p
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_BUILD_DATE">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_BUILD_DATE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'build_date'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_BUILD_DATE" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_CONTEXT_BUNDLE">
 <span class="sig-name descname"><span class="pre">DEPENDENCY_CONTEXT_BUNDLE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'context_bundle'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_CONTEXT_BUNDLE" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_INFO_OK">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_INFO_OK</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'info_ok'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_INFO_OK" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LICENCE">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_LICENCE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'licence'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LICENCE" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LOGO_PATH">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_LOGO_PATH</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'logo'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LOGO_PATH" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LOG_FILE">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_LOG_FILE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'log_file'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LOG_FILE" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_NAME">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_NAME</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'name'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_NAME" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_ORGANIZATION">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_ORGANIZATION</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'organization'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_ORGANIZATION" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_REPOSITORY">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_REPOSITORY</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'repository'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_REPOSITORY" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_USE_GITHUB_INFRASTRUCTURE">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_USE_GITHUB_INFRASTRUCTURE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'use_github'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_USE_GITHUB_INFRASTRUCTURE" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_VERSION">
-<span class="sig-name descname"><span class="pre">DEPENDENCY_VERSION</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'version'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_VERSION" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_DATA">
+<span class="sig-name descname"><span class="pre">DEPENDENCY_DATA</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'data'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_DATA" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
@@ -245,6 +171,16 @@ Provides constants for information keys required for setup and configuration.</p
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys.OPTION_INFO">
 <span class="sig-name descname"><span class="pre">OPTION_INFO</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'info'</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys.OPTION_INFO" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys._DEPENDENCY_TO_TYPE">
+<span class="sig-name descname"><span class="pre">_DEPENDENCY_TO_TYPE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">mappingproxy</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">type</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">mappingproxy({'data':</span> <span class="pre">&lt;class</span> <span class="pre">'ats_utilities.info.data.InfoData'&gt;,</span> <span class="pre">'context_bundle':</span> <span class="pre">&lt;class</span> <span class="pre">'ats_utilities.context.bundle.ContextBundle'&gt;})</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys._DEPENDENCY_TO_TYPE" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ats_utilities.info.setup.keys.InfoBundleKeys._OPTION_TO_TYPE">
+<span class="sig-name descname"><span class="pre">_OPTION_TO_TYPE</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">mappingproxy</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">type</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">mappingproxy({'info':</span> <span class="pre">collections.abc.Mapping[str,</span> <span class="pre">object],</span> <span class="pre">'context_bundle':</span> <span class="pre">&lt;class</span> <span class="pre">'ats_utilities.context.bundle.ContextBundle'&gt;})</span></em><a class="headerlink" href="#ats_utilities.info.setup.keys.InfoBundleKeys._OPTION_TO_TYPE" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py method">
@@ -301,19 +237,12 @@ Provides constants for information keys required for setup and configuration.</p
 <li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.ATS_REPOSITORY"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.ATS_REPOSITORY</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.ATS_VERSION"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.ATS_VERSION</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_BUILD_DATE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_BUILD_DATE</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_CONTEXT_BUNDLE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_CONTEXT_BUNDLE</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_INFO_OK"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_INFO_OK</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LICENCE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_LICENCE</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LOGO_PATH"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_LOGO_PATH</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_LOG_FILE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_LOG_FILE</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_NAME"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_NAME</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_ORGANIZATION"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_ORGANIZATION</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_REPOSITORY"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_REPOSITORY</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_USE_GITHUB_INFRASTRUCTURE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_USE_GITHUB_INFRASTRUCTURE</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_VERSION"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.DEPENDENCY_DATA"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.DEPENDENCY_DATA</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.OPTION_CONTEXT_BUNDLE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.OPTION_CONTEXT_BUNDLE</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.OPTION_INFO"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.OPTION_INFO</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys._DEPENDENCY_TO_TYPE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys._DEPENDENCY_TO_TYPE</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys._OPTION_TO_TYPE"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys._OPTION_TO_TYPE</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.get_dependency_to_type"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.get_dependency_to_type()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.keys.InfoBundleKeys.get_option_to_type"><code class="docutils literal notranslate"><span class="pre">InfoBundleKeys.get_option_to_type()</span></code></a></li>
 </ul>

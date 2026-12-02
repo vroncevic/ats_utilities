@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    check_type.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -59,17 +59,18 @@
 
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">get_origin</span><span class="p">,</span> <span class="n">Union</span>
+<span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">lru_cache</span>
 <span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">UnionType</span>
+<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Union</span><span class="p">,</span> <span class="n">get_origin</span>
 
 <span class="kn">from</span> <span class="nn">ats_utilities.validation.context_error</span> <span class="kn">import</span> <span class="n">raise_error</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions</span> <span class="kn">import</span> <span class="n">ATSTypeError</span>
+<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_type_error</span> <span class="kn">import</span> <span class="n">ATSTypeError</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -116,6 +117,36 @@
 
 
 
+<div class="viewcode-block" id="resolve_check_types">
+<a class="viewcode-back" href="../../../ats_utilities.validation.check_type.html#ats_utilities.validation.check_type.resolve_check_types">[docs]</a>
+<span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
+<span class="k">def</span> <span class="nf">resolve_check_types</span><span class="p">(</span>
+    <span class="n">class_or_tuple</span><span class="p">:</span> <span class="nb">type</span> <span class="o">|</span> <span class="n">UnionType</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span> <span class="o">|</span> <span class="n">UnionType</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">        Resolves and caches a type, union, or tuple of types for isinstance checks.</span>
+
+<span class="sd">        :param class_or_tuple: The type or tuple of types to resolve.</span>
+<span class="sd">        :return: Resolved type or tuple of concrete types.</span>
+<span class="sd">        :exceptions: None.</span>
+<span class="sd">    &#39;&#39;&#39;</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">class_or_tuple</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+        <span class="n">check_types</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">for</span> <span class="n">type_to_check</span> <span class="ow">in</span> <span class="n">class_or_tuple</span><span class="p">:</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">_resolve_type</span><span class="p">(</span><span class="n">type_to_check</span><span class="p">)</span>
+
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
+                <span class="n">check_types</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">check_types</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">check_types</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">_resolve_type</span><span class="p">(</span><span class="n">class_or_tuple</span><span class="p">)</span></div>
+
+
+
 <div class="viewcode-block" id="istype">
 <a class="viewcode-back" href="../../../ats_utilities.validation.check_type.html#ats_utilities.validation.check_type.istype">[docs]</a>
 <span class="k">def</span> <span class="nf">istype</span><span class="p">(</span>
@@ -136,21 +167,7 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | Dynamically raises the provided exc_class (e.g., ATSTypeError).</span>
 <span class="sd">    &#39;&#39;&#39;</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">class_or_tuple</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
-        <span class="n">check_types</span> <span class="o">=</span> <span class="p">[]</span>
-
-        <span class="k">for</span> <span class="n">type_to_check</span> <span class="ow">in</span> <span class="n">class_or_tuple</span><span class="p">:</span>
-            <span class="n">res</span> <span class="o">=</span> <span class="n">_resolve_type</span><span class="p">(</span><span class="n">type_to_check</span><span class="p">)</span>
-
-            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">res</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">):</span>
-                <span class="n">check_types</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
-            <span class="k">else</span><span class="p">:</span>
-                <span class="n">check_types</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
-
-        <span class="n">check_types</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">check_types</span><span class="p">)</span>
-
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">check_types</span> <span class="o">=</span> <span class="n">_resolve_type</span><span class="p">(</span><span class="n">class_or_tuple</span><span class="p">)</span>
+    <span class="n">check_types</span> <span class="o">=</span> <span class="n">resolve_check_types</span><span class="p">(</span><span class="n">class_or_tuple</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">check_types</span><span class="p">):</span>
         <span class="n">raise_error</span><span class="p">(</span>

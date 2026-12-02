@@ -2,169 +2,89 @@
 
 '''
 Module
-    test_imanager.py
+    imanager_test.py
+Copyright
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
+    ats_utilities is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published by the
+    Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+    ats_utilities is distributed in the hope that it will be useful, but
+    WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU General Public License for more details.
+    You should have received a copy of the GNU General Public License along
+    with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
     Unit tests for IOptionManager protocol interface using unittest.
 '''
 
 from __future__ import annotations
 
-import unittest
-from collections.abc import Sequence
+from unittest import TestCase, main
 
-from ats_utilities.option.ioption_configurator import IOptionConfigurator
-from ats_utilities.option.ioption_parser import IOptionParser
 from ats_utilities.option.imanager import IOptionManager
 
-
-class MockNamespace:
-    '''Helper class for representing parsed options.'''
-    def __init__(self, **kwargs: object) -> None:
-        self.__dict__.update(kwargs)
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
 class ConcreteOptionManager:
-    '''Mock implementacija IOptionManager protokola koja satisfies oba roditeljska protokola.'''
+    '''Mock implementation of IOptionManager protocol.'''
 
-    def __init__(self, bundle: object = None, context: object = None, strategy: str = "argparse") -> None:
-        self._bundle: object = bundle or {}
-        self._context: object = context or {}
-        self._strategy: str = strategy
-        self.operations: list[tuple[tuple[str, ...], dict[str, object]]] = []
-        self.version: str | None = None
-        self.registered_commands: list[object] = []
+    def __init__(self, bundle: object, strategy: object) -> None:
+        self._bundle = bundle
+        self._strategy = strategy
 
-    # IOptionConfigurator metode
-    def add_operation(self, *args: str, **kwargs: object) -> None:
-        self.operations.append((args, kwargs))
-
-    def add_version_operation(self, version: str | None) -> None:
-        self.version = version
-
-    def register_commands(self, commands: Sequence[object]) -> None:
-        self.registered_commands.extend(commands)
-
-    # IOptionParser metode
-    def parse_input_args(self, arguments: list[str]) -> MockNamespace:
-        return MockNamespace(args=arguments, type="input")
-
-    def parse_args(self, arguments: list[str]) -> MockNamespace:
-        return MockNamespace(args=arguments, type="standard")
-
-    def parse_command(self, arguments: list[str] | None = None) -> dict[str, object]:
-        return {"parsed_command": "build", "args": arguments or []}
-
-    # IOptionManager sopstvene metode i property
     def get_bundle(self) -> object:
         return self._bundle
 
     def update_bundle(self, bundle: object) -> bool:
-        if isinstance(bundle, dict):
-            self._bundle = bundle
-            return True
-        return False
-
-    def get_context(self) -> object:
-        return self._context
+        self._bundle = bundle
+        return True
 
     @property
-    def strategy(self) -> str:
+    def strategy(self) -> object:
         return self._strategy
 
     def is_initialized(self) -> bool:
-        return bool(self._bundle) and bool(self._context)
+        return bool(self._bundle)
 
     def __str__(self) -> str:
-        return "ConcreteOptionManager"
+        return 'ConcreteOptionManager'
 
 
 class IncompleteOptionManager:
-    '''Incomplete class that is missing the IOptionConfigurator part of the protocol.'''
+    '''Incomplete mock missing IOptionManager methods.'''
 
     def get_bundle(self) -> object:
         return {}
 
-    def is_initialized(self) -> bool:
-        return False
 
-
-class TestIOptionManager(unittest.TestCase):
-    '''Test suite for the IOptionManager protocol using the unittest framework.'''
-
-    def setUp(self) -> None:
-        '''Prepares test environment and instance before each test.'''
-        self.mock_bundle = {"cli_name": "ats_cli", "default_env": "prod"}
-        self.mock_context = {"sys_argv": ["script.py", "--help"]}
-        self.manager = ConcreteOptionManager(
-            bundle=self.mock_bundle,
-            context=self.mock_context,
-            strategy="click"
-        )
+class TestIOptionManager(TestCase):
+    '''Test suite for IOptionManager protocol.'''
 
     def test_protocol_conformance(self) -> None:
-        '''Tests that the class passes the conformance check for IOptionManager, IOptionConfigurator and IOptionParser.'''
-        self.assertTrue(isinstance(self.manager, IOptionManager))
-        self.assertTrue(isinstance(self.manager, IOptionConfigurator))
-        self.assertTrue(isinstance(self.manager, IOptionParser))
+        '''
+            Tests valid and invalid conformance with IOptionManager.
 
-    def test_protocol_non_conformance(self) -> None:
-        '''Tests that the incomplete class fails the isinstance check for IOptionManager.'''
-        incomplete = IncompleteOptionManager()
-        self.assertFalse(isinstance(incomplete, IOptionManager))
-
-    def test_get_bundle(self) -> None:
-        '''Tests the get_bundle method.'''
-        self.assertEqual(self.manager.get_bundle(), self.mock_bundle)
-
-    def test_update_bundle(self) -> None:
-        '''Tests the update_bundle method with valid and invalid input.'''
-        new_bundle = {"cli_name": "ats_cli_v2"}
-        self.assertTrue(self.manager.update_bundle(new_bundle))
-        self.assertEqual(self.manager.get_bundle(), new_bundle)
-
-        self.assertFalse(self.manager.update_bundle("invalid_bundle"))
-
-    def test_get_context(self) -> None:
-        '''Tests the get_context method.'''
-        self.assertEqual(self.manager.get_context(), self.mock_context)
-
-    def test_strategy_property(self) -> None:
-        '''Tests the strategy read-only property.'''
-        self.assertEqual(self.manager.strategy, "click")
-
-    def test_is_initialized(self) -> None:
-        '''Tests the is_initialized method.'''
-        self.assertTrue(self.manager.is_initialized())
-
-        uninit_manager = ConcreteOptionManager()
-        self.assertFalse(uninit_manager.is_initialized())
-
-    def test_inherited_configurator_methods(self) -> None:
-        '''Tests methods inherited from the IOptionConfigurator protocol.'''
-        self.manager.add_operation("-p", "--port", type=int)
-        self.assertEqual(len(self.manager.operations), 1)
-
-        self.manager.add_version_operation("1.0.0")
-        self.assertEqual(self.manager.version, "1.0.0")
-
-        self.manager.register_commands(["init", "deploy"])
-        self.assertEqual(self.manager.registered_commands, ["init", "deploy"])
-
-    def test_inherited_parser_methods(self) -> None:
-        '''Tests methods inherited from the IOptionParser protocol.'''
-        ns_input = self.manager.parse_input_args(["--port", "8080"])
-        self.assertEqual(ns_input.type, "input")
-
-        ns_args = self.manager.parse_args(["--port", "8080"])
-        self.assertEqual(ns_args.type, "standard")
-
-        cmd = self.manager.parse_command(["deploy"])
-        self.assertEqual(cmd["parsed_command"], "build")
-
-    def test_string_representation(self) -> None:
-        '''Tests the __str__ method.'''
-        self.assertEqual(str(self.manager), "ConcreteOptionManager")
+            :exceptions: None.
+        '''
+        manager = ConcreteOptionManager({'k': 'v'}, 'strategy')
+        self.assertIsInstance(manager, IOptionManager)
+        self.assertNotIsInstance(IncompleteOptionManager(), IOptionManager)
+        self.assertEqual(manager.get_bundle(), {'k': 'v'})
+        self.assertEqual(manager.strategy, 'strategy')
+        self.assertTrue(manager.is_initialized())
+        self.assertTrue(manager.update_bundle({'k': 'v2'}))
+        self.assertEqual(str(manager), 'ConcreteOptionManager')
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()

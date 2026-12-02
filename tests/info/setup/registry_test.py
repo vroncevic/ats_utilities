@@ -4,7 +4,7 @@
 Module
     registry_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -16,72 +16,64 @@ Copyright
     You should have received a copy of the GNU General Public License along
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Unit tests for InfoBundleRegistry class.
+    Unit tests for InfoBundleRegistry.
 '''
 
 from __future__ import annotations
 
-import unittest
-from unittest.mock import MagicMock, patch
+from unittest import TestCase, main
 
-from ats_utilities.info.setup.registry import InfoBundleRegistry
+from ats_utilities.context.factory import ContextBundleFactory
+from ats_utilities.info.data import InfoData
 from ats_utilities.info.setup.bundle import InfoBundle
 from ats_utilities.info.setup.dependencies import InfoBundleDependencies
-from ats_utilities.info.name.iname import IName
-from ats_utilities.info.version.iversion import IVersion
-from ats_utilities.info.licence.ilicence import ILicence
-from ats_utilities.info.build_date.ibuild_date import IBuildDate
-from ats_utilities.info.info_ok.iinfo_ok import IInfoOk
-from ats_utilities.context.bundle import ContextBundle
+from ats_utilities.info.setup.registry import InfoBundleRegistry
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-@patch("ats_utilities.info.setup.registry.InfoBundleValidator")
-@patch("ats_utilities.info.setup.registry.InfoBundleDependenciesValidator")
-class InfoRegistryTest(unittest.TestCase):
+class InfoBundleRegistryTest(TestCase):
     '''
-        Defines class InfoRegistryTest with attribute(s) and method(s).
-        Tests InfoBundleRegistry logic.
+        Defines unit tests for InfoBundleRegistry.
+
+        It defines:
+
+            :methods:
+                | test_create_bundle_and_version - Verifies bundle creation and version string.
     '''
 
-    def test_create_bundle(self, mock_dep_val: MagicMock, mock_val: MagicMock) -> None:
-        mock_context_bundle = MagicMock(spec=ContextBundle)
-        mock_name = MagicMock(spec=IName)
-        mock_version = MagicMock(spec=IVersion)
-        mock_licence = MagicMock(spec=ILicence)
-        mock_build_date = MagicMock(spec=IBuildDate)
-        mock_info_ok = MagicMock(spec=IInfoOk)
-
-        params = InfoBundleDependencies(
-            name=mock_name,
-            version=mock_version,
-            licence=mock_licence,
-            build_date=mock_build_date,
-            info_ok=mock_info_ok,
-            context_bundle=mock_context_bundle
-        )
-
-        bundle = InfoBundleRegistry.create_bundle(params)
-        self.assertIsInstance(bundle, InfoBundle)
-        self.assertEqual(bundle.name, mock_name)
-        self.assertEqual(bundle.version, mock_version)
-        self.assertEqual(bundle.licence, mock_licence)
-        self.assertEqual(bundle.build_date, mock_build_date)
-        self.assertEqual(bundle.info_ok, mock_info_ok)
-        self.assertEqual(bundle.context_bundle, mock_context_bundle)
-
-        mock_dep_val.validate.assert_called_once_with(params)
-        mock_val.validate.assert_called_once_with(bundle)
-
-
-    def test_get_version(self, *args: object) -> None:
+    def test_create_bundle_and_version(self) -> None:
         '''
-            Tests get_version method.
+            Verifies InfoBundleRegistry creates validated InfoBundle and reports version.
 
             :exceptions: None.
         '''
-        version = InfoBundleRegistry.get_version()
-        self.assertIsInstance(version, str)
+        data = InfoData(
+            name='app',
+            version='1.0',
+            licence='GPL',
+            build_date='2026',
+            repository=None,
+            organization=None,
+            use_github=False,
+            logo=None,
+            log_file=None,
+            info_ok=True
+        )
+        ctx = ContextBundleFactory.create_bundle()
+        bundle = InfoBundleRegistry.create_bundle(InfoBundleDependencies(data=data, context_bundle=ctx))
+        self.assertIsInstance(bundle, InfoBundle)
+        self.assertIs(bundle.data, data)
+        self.assertIs(bundle.context_bundle, ctx)
+        self.assertIsInstance(InfoBundleRegistry.get_version(), str)
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()

@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    splash_property.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -67,16 +67,15 @@
 <span class="kn">from</span> <span class="nn">ats_utilities.context.validator</span> <span class="kn">import</span> <span class="n">ContextBundleValidator</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.info.setup.keys</span> <span class="kn">import</span> <span class="n">InfoBundleKeys</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.info.setup.expose</span> <span class="kn">import</span> <span class="n">InfoExpose</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.dicts</span> <span class="kn">import</span> <span class="n">is_present_key</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.checker.proxy_validator</span> <span class="kn">import</span> <span class="n">mcheck</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.reporter.proxy_reporter</span> <span class="kn">import</span> <span class="n">vreport</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -103,6 +102,7 @@
 <span class="sd">                | __init__ - Initializes the SplashProperty.</span>
 <span class="sd">                | settings - Property method for get/set splash keys.</span>
 <span class="sd">                | is_settings_enabled - Checks if settings are enabled.</span>
+<span class="sd">                | get_logo - Returns application/tool/script logo path.</span>
 <span class="sd">                | __str__ - Returns the splash property as a string representation.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
 
@@ -170,20 +170,15 @@
 <span class="sd">                | ATSRuntimeError:   The decorator is used on a non-class method.</span>
 <span class="sd">                | ATSAttributeError: The class does not provide a &#39;_checker&#39; object.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">is_name_present</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">is_present_key</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">)</span>
-        <span class="n">is_repository_present</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">is_present_key</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">)</span>
-        <span class="n">is_organization_present</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">is_present_key</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">)</span>
-        <span class="n">is_logo_present</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">is_present_key</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">)</span>
-        <span class="n">is_github_present</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">is_present_key</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">NAME_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_optional</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">REPOSITORY_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_optional</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">ORGANIZATION_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_optional</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">LOGO_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_optional</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">GITHUB_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_optional</span><span class="p">(</span><span class="n">settings</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">NAME_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_name</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_name_present</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">REPOSITORY_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_repository</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_repository_present</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">ORGANIZATION_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_organization</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_organization_present</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">LOGO_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_logo_path</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_logo_present</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">GITHUB_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_use_github_infrastructure</span><span class="p">(</span><span class="n">settings</span><span class="p">)</span> <span class="k">if</span> <span class="n">is_github_present</span> <span class="k">else</span> <span class="kc">None</span>
-
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">NAME_SETTING</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">ENABLED_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">ENABLED_SETTING</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">NAME_SETTING</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">)</span>
 
 <div class="viewcode-block" id="SplashProperty.is_settings_enabled">
 <a class="viewcode-back" href="../../../../ats_utilities.splash.property.splash_property.html#ats_utilities.splash.property.splash_property.SplashProperty.is_settings_enabled">[docs]</a>
@@ -197,42 +192,6 @@
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">ENABLED_SETTING</span><span class="p">]</span></div>
 
 
-<div class="viewcode-block" id="SplashProperty.get_name">
-<a class="viewcode-back" href="../../../../ats_utilities.splash.property.splash_property.html#ats_utilities.splash.property.splash_property.SplashProperty.get_name">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns application/tool/script name.</span>
-
-<span class="sd">            :return: Application/tool/script name | None.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">NAME_SETTING</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="SplashProperty.get_repository">
-<a class="viewcode-back" href="../../../../ats_utilities.splash.property.splash_property.html#ats_utilities.splash.property.splash_property.SplashProperty.get_repository">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_repository</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns application/tool/script repository.</span>
-
-<span class="sd">            :return: Application/tool/script repository | None.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">REPOSITORY_SETTING</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="SplashProperty.get_organization">
-<a class="viewcode-back" href="../../../../ats_utilities.splash.property.splash_property.html#ats_utilities.splash.property.splash_property.SplashProperty.get_organization">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_organization</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns application/tool/script organization.</span>
-
-<span class="sd">            :return: Application/tool/script organization | None.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">ORGANIZATION_SETTING</span><span class="p">]</span></div>
-
-
 <div class="viewcode-block" id="SplashProperty.get_logo">
 <a class="viewcode-back" href="../../../../ats_utilities.splash.property.splash_property.html#ats_utilities.splash.property.splash_property.SplashProperty.get_logo">[docs]</a>
     <span class="k">def</span> <span class="nf">get_logo</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -243,18 +202,6 @@
 <span class="sd">            :exceptions: None.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">LOGO_SETTING</span><span class="p">]</span></div>
-
-
-<div class="viewcode-block" id="SplashProperty.get_use_github_infrastructure">
-<a class="viewcode-back" href="../../../../ats_utilities.splash.property.splash_property.html#ats_utilities.splash.property.splash_property.SplashProperty.get_use_github_infrastructure">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_use_github_infrastructure</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns True if application/tool/script uses github infrastructure.</span>
-
-<span class="sd">            :return: True if application/tool/script uses github infrastructure, False otherwise.</span>
-<span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_settings</span><span class="p">[</span><span class="n">SplashProperty</span><span class="o">.</span><span class="n">GITHUB_SETTING</span><span class="p">]</span></div>
 
 
     <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>

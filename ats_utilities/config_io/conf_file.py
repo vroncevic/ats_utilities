@@ -4,7 +4,7 @@
 Module
     conf_file.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -23,13 +23,10 @@ Info
 
 from __future__ import annotations
 
-from collections.abc import Mapping
-
 from ats_utilities.config_io.data import FileData
 from ats_utilities.config_io.data_validator import FileDataValidator
 from ats_utilities.config_io.setup.types import File
 from ats_utilities.context.bundle import ContextBundle
-from ats_utilities.exceptions import ATSValueError
 from ats_utilities.reporter.proxy_reporter import vreport
 from ats_utilities.utils.reflection import to_str
 from ats_utilities.utils.files import check_file_exists
@@ -37,10 +34,10 @@ from ats_utilities.validation.check_value import not_none
 from ats_utilities.validation.check_type import istype
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -112,22 +109,14 @@ class ConfFile:
         istype(self._file_path, str, ctx, msg_file_path_istype)
         istype(self._file_mode, str, ctx, msg_file_mode_istype)
 
-        try:
-            if 'r' in self._file_mode:
-                check_file_exists(self._file_path, ctx, msg_file_path_not_exist)
+        if 'r' in self._file_mode:
+            check_file_exists(self._file_path, ctx, msg_file_path_not_exist)
 
-            self._file = open(self._file_path, self._file_mode, encoding='utf-8')
-
-        except ATSValueError:
-            self._file = None
-
-        except Exception:
-            self._file = None
-
+        self._file = open(self._file_path, self._file_mode, encoding='utf-8')
         return self._file
 
     @vreport('close file {file_path}')
-    def __exit__(self, *args: tuple[object, ...], **kwargs: Mapping[object, object]) -> None:
+    def __exit__(self, *args: object, **kwargs: object) -> None:
         '''
             Closes configuration file.
 
@@ -142,8 +131,8 @@ class ConfFile:
             if self._file is not None and not self._file.closed:
                 self._file.close()
 
-        except Exception:
-            ...
+        except (OSError, RuntimeError):
+            self._file = None
         finally:
             self._file = None
 

@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    factory.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -73,10 +73,10 @@
 <span class="kn">from</span> <span class="nn">ats_utilities.checker.reporter.engine</span> <span class="kn">import</span> <span class="n">CheckReporter</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -118,10 +118,21 @@
         <span class="k">if</span> <span class="n">options</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">CheckerBundleOptionsValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
 
-        <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CheckerBundleKeys</span><span class="o">.</span><span class="n">OPTION_SEPARATOR</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="n">abstract_types</span><span class="p">:</span> <span class="n">Mapping</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CheckerBundleKeys</span><span class="o">.</span><span class="n">OPTION_ABSTRACT_TYPES</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="n">stack_index_caller</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CheckerBundleKeys</span><span class="o">.</span><span class="n">OPTION_STACK_INDEX_CALLER</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="n">messages_provider</span><span class="p">:</span> <span class="n">Mapping</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CheckerBundleKeys</span><span class="o">.</span><span class="n">OPTION_MESSAGES_PROVIDER</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">raw_separator</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CheckerBundleKeys</span><span class="o">.</span><span class="n">OPTION_SEPARATOR</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">raw_abstract_types</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CheckerBundleKeys</span><span class="o">.</span><span class="n">OPTION_ABSTRACT_TYPES</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">raw_stack_index</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CheckerBundleKeys</span><span class="o">.</span><span class="n">OPTION_STACK_INDEX_CALLER</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">raw_messages</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">CheckerBundleKeys</span><span class="o">.</span><span class="n">OPTION_MESSAGES_PROVIDER</span><span class="p">)</span> <span class="k">if</span> <span class="n">options</span> <span class="k">else</span> <span class="kc">None</span>
+
+        <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">raw_separator</span> <span class="k">if</span> <span class="n">raw_separator</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">FormatValidator</span><span class="o">.</span><span class="n">EXPECTED_SEPARATOR</span>
+        <span class="n">abstract_types</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">raw_abstract_types</span> <span class="k">if</span> <span class="n">raw_abstract_types</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">TypeValidator</span><span class="o">.</span><span class="n">DEFAULT_TYPES</span>
+        <span class="p">)</span>
+        <span class="n">stack_index_caller</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">raw_stack_index</span> <span class="k">if</span> <span class="n">raw_stack_index</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ContextProvider</span><span class="o">.</span><span class="n">DEFAULT_STACK_INDEX_CALLER</span>
+        <span class="p">)</span>
+        <span class="n">messages_provider</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="n">raw_messages</span> <span class="k">if</span> <span class="n">raw_messages</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">CheckReporter</span><span class="o">.</span><span class="n">DEFAULT_MESSAGES</span>
+        <span class="p">)</span>
 
         <span class="n">format_validator</span><span class="p">:</span> <span class="n">FormatValidator</span> <span class="o">=</span> <span class="n">FormatValidator</span><span class="p">(</span><span class="n">separator</span><span class="o">=</span><span class="n">separator</span><span class="p">)</span>
         <span class="n">type_validator</span><span class="p">:</span> <span class="n">TypeValidator</span> <span class="o">=</span> <span class="n">TypeValidator</span><span class="p">(</span><span class="n">abstract_types</span><span class="o">=</span><span class="n">abstract_types</span><span class="p">)</span>

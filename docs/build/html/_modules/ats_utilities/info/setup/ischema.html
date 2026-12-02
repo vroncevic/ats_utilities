@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    ischema.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -54,21 +54,19 @@
 <span class="sd">    You should have received a copy of the GNU General Public License along</span>
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
-<span class="sd">    Defines the abstract class IInfoSchema with method(s).</span>
-<span class="sd">    Provides an interface for info schema rules, metadata, and constraints.</span>
+<span class="sd">    Defines the IInfoSchema protocol interface.</span>
 <span class="sd">&#39;&#39;&#39;</span>
 
 <span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Sequence</span>
 <span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">MappingProxyType</span>
 <span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -79,170 +77,72 @@
 <span class="nd">@runtime_checkable</span>
 <span class="k">class</span> <span class="nc">IInfoSchema</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">        Defines the abstract class IInfoSchema with method(s).</span>
-<span class="sd">        Provides an interface for info schema rules, metadata, and constraints.</span>
+<span class="sd">        Defines the IInfoSchema protocol interface for info configuration schema.</span>
 
 <span class="sd">        It defines:</span>
 
 <span class="sd">            :methods:</span>
-<span class="sd">                | get_config_keys - Returns a sequence of all information config keys.</span>
-<span class="sd">                | is_registered_config_key - Checks if the key name is a registered config key.</span>
-<span class="sd">                | get_config_keys_to_dependency_keys - Returns mapping of all config keys to their dependency keys.</span>
-<span class="sd">                | get_optional_config_keys - Returns a sequence of all optional keys.</span>
-<span class="sd">                | is_optional_config_key - Checks if the key name is an optional key.</span>
-<span class="sd">                | is_required_config_key - Checks if the key name is a required key.</span>
-<span class="sd">                | get_required_config_keys - Returns a sequence of all required keys.</span>
-<span class="sd">                | get_name_of_config_key - Returns the dependency key for the given config key.</span>
-<span class="sd">                | get_names_of_optional_config_keys - Returns a sequence of all optional keys names.</span>
-<span class="sd">                | get_names_of_required_config_keys - Returns a sequence of all required keys names.</span>
-<span class="sd">                | get_all_names_config_keys - Returns a sequence of all config keys names.</span>
-<span class="sd">                | get_config_key_to_type - Returns mapping of all config keys to their types.</span>
+<span class="sd">                | get_config_keys - Returns all registered configuration keys.</span>
+<span class="sd">                | get_required_config_keys - Returns all required configuration keys.</span>
+<span class="sd">                | is_optional_config_key - Checks whether a key is optional.</span>
+<span class="sd">                | get_field_name - Returns the InfoData field name for a config key.</span>
+<span class="sd">                | get_config_keys_to_field_names - Returns mapping of config keys to field names.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
 
 <div class="viewcode-block" id="IInfoSchema.get_config_keys">
 <a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span> <span class="nf">get_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all information keys.</span>
+<span class="sd">            Returns all registered information configuration keys.</span>
 
-<span class="sd">            :return: The sequence of all keys.</span>
+<span class="sd">            :return: Tuple of all registered configuration keys.</span>
 <span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IInfoSchema.is_registered_config_key">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.is_registered_config_key">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">is_registered_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Checks if the key name is a registered config key.</span>
-
-<span class="sd">            :param name: The name of the key to check.</span>
-<span class="sd">            :return: True if key name is a registered config key, otherwise False.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IInfoSchema.get_config_keys_to_dependency_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys_to_dependency_keys">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_config_keys_to_dependency_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a mapping of all config keys to their dependency keys.</span>
-
-<span class="sd">            :return: The mapping of all config keys to their dependency keys.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IInfoSchema.get_optional_config_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_optional_config_keys">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_optional_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all optional keys.</span>
-
-<span class="sd">            :return: The sequence of all optional keys.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IInfoSchema.is_optional_config_key">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.is_optional_config_key">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">is_optional_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Checks if the key name is an optional key.</span>
-
-<span class="sd">            :param key: The name of the key to check.</span>
-<span class="sd">            :return: True if key name is an optional key, otherwise False.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IInfoSchema.is_required_config_key">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.is_required_config_key">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">is_required_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Checks if the key name is a required key.</span>
-
-<span class="sd">            :param key: The name of the key to check.</span>
-<span class="sd">            :return: True if key name is a required key, otherwise False.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
 
 
 <div class="viewcode-block" id="IInfoSchema.get_required_config_keys">
 <a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_required_config_keys">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_required_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span> <span class="nf">get_required_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all required keys.</span>
+<span class="sd">            Returns all required information configuration keys.</span>
 
-<span class="sd">            :return: The sequence of all required keys.</span>
+<span class="sd">            :return: Tuple of required configuration keys.</span>
 <span class="sd">        &#39;&#39;&#39;</span></div>
 
 
-
-<div class="viewcode-block" id="IInfoSchema.get_name_of_config_key">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_name_of_config_key">[docs]</a>
+<div class="viewcode-block" id="IInfoSchema.is_optional_config_key">
+<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.is_optional_config_key">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_name_of_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">is_optional_config_key</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the dependency key for the given config key.</span>
+<span class="sd">            Checks whether the given key name is an optional configuration key.</span>
 
-<span class="sd">            :param config_key: The config key.</span>
-<span class="sd">            :return: The dependency key.</span>
+<span class="sd">            :param name: The configuration key name to check.</span>
+<span class="sd">            :return: True if optional, False otherwise.</span>
 <span class="sd">        &#39;&#39;&#39;</span></div>
 
 
-
-<div class="viewcode-block" id="IInfoSchema.get_names_of_optional_config_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_names_of_optional_config_keys">[docs]</a>
+<div class="viewcode-block" id="IInfoSchema.get_field_name">
+<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_field_name">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_names_of_optional_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span> <span class="nf">get_field_name</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config_key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all optional config keys names.</span>
+<span class="sd">            Returns the InfoData field name corresponding to a configuration key.</span>
 
-<span class="sd">            :return: The sequence of all optional config keys names.</span>
+<span class="sd">            :param config_key: The configuration key.</span>
+<span class="sd">            :return: The corresponding InfoData field name.</span>
 <span class="sd">        &#39;&#39;&#39;</span></div>
 
 
-
-<div class="viewcode-block" id="IInfoSchema.get_names_of_required_config_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_names_of_required_config_keys">[docs]</a>
+<div class="viewcode-block" id="IInfoSchema.get_config_keys_to_field_names">
+<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys_to_field_names">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_names_of_required_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span> <span class="nf">get_config_keys_to_field_names</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all required config keys names.</span>
+<span class="sd">            Returns the immutable mapping of configuration keys to InfoData field names.</span>
 
-<span class="sd">            :return: The sequence of all required config keys names.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IInfoSchema.get_all_names_config_keys">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_all_names_config_keys">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_all_names_config_keys</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a sequence of all config keys names.</span>
-
-<span class="sd">            :return: The sequence of all config keys names.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="IInfoSchema.get_config_key_to_type">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.ischema.html#ats_utilities.info.setup.ischema.IInfoSchema.get_config_key_to_type">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_config_key_to_type</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns a mapping of all config keys to their types.</span>
-
-<span class="sd">            :return: The mapping of all config keys to their types.</span>
+<span class="sd">            :return: Mapping of configuration keys to field names.</span>
 <span class="sd">        &#39;&#39;&#39;</span></div>
 </div>
 

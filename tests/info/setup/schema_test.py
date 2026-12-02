@@ -1,77 +1,78 @@
 # -*- coding: UTF-8 -*-
 
-import unittest
-from types import MappingProxyType
-from collections.abc import Sequence
+'''
+Module
+    schema_test.py
+Copyright
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
+    ats_utilities is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published by the
+    Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+    ats_utilities is distributed in the hope that it will be useful, but
+    WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU General Public License for more details.
+    You should have received a copy of the GNU General Public License along
+    with this program. If not, see <http://www.gnu.org/licenses/>.
+Info
+    Unit tests for InfoSchema.
+'''
 
-from ats_utilities.exceptions import ATSValueError
-from ats_utilities.info.setup.schema import InfoSchema
-from ats_utilities.info.setup.ischema import IInfoSchema
+from __future__ import annotations
+
+from unittest import TestCase, main
+
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.info.setup.keys import InfoBundleKeys
+from ats_utilities.info.setup.schema import InfoSchema
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-class TestInfoSchema(unittest.TestCase):
-    """Unit test suite covering the InfoSchema concrete implementation."""
+class InfoSchemaTest(TestCase):
+    '''
+        Defines unit tests for InfoSchema.
 
-    def test_protocol_conformance(self):
-        """Test if InfoSchema satisfies the runtime_checkable IInfoSchema protocol interface."""
-        self.assertIsInstance(InfoSchema, IInfoSchema)
+        It defines:
 
-    def test_get_config_keys(self):
-        """Test retrieving all registered config keys."""
-        keys = InfoSchema.get_config_keys()
-        self.assertIsInstance(keys, tuple)
-        self.assertEqual(len(keys), 10)
-        self.assertIn(InfoBundleKeys.ATS_NAME, keys)
+            :methods:
+                | test_keys_and_optional_flags - Verifies config key groups and optionality.
+                | test_get_field_name - Verifies field name lookup and error handling.
+    '''
 
-    def test_is_registered_config_key(self):
-        """Test checking registered vs unregistered config keys."""
-        self.assertTrue(InfoSchema.is_registered_config_key(InfoBundleKeys.ATS_NAME))
-        self.assertFalse(InfoSchema.is_registered_config_key("invalid_key"))
+    def test_keys_and_optional_flags(self) -> None:
+        '''
+            Verifies config keys, required keys, and optional key check.
 
-    def test_get_config_keys_to_dependency_keys(self):
-        """Test retrieving mapping of config keys to dependency keys."""
-        mapping = InfoSchema.get_config_keys_to_dependency_keys()
-        self.assertIsInstance(mapping, MappingProxyType)
-        self.assertEqual(mapping[InfoBundleKeys.ATS_NAME], InfoBundleKeys.DEPENDENCY_NAME)
-
-    def test_optional_and_required_keys(self):
-        """Test identifying optional vs required keys."""
-        optional_keys = InfoSchema.get_optional_config_keys()
-        required_keys = InfoSchema.get_required_config_keys()
-
-        self.assertIn(InfoBundleKeys.ATS_LOGO_PATH, optional_keys)
-        self.assertIn(InfoBundleKeys.ATS_NAME, required_keys)
+            :exceptions: None.
+        '''
+        all_keys = InfoSchema.get_config_keys()
+        req_keys = InfoSchema.get_required_config_keys()
+        self.assertEqual(len(all_keys), 10)
+        self.assertEqual(len(req_keys), 4)
+        self.assertFalse(InfoSchema.is_optional_config_key(InfoBundleKeys.ATS_NAME))
         self.assertTrue(InfoSchema.is_optional_config_key(InfoBundleKeys.ATS_LOGO_PATH))
-        self.assertTrue(InfoSchema.is_required_config_key(InfoBundleKeys.ATS_NAME))
+        self.assertEqual(len(InfoSchema.get_config_keys_to_field_names()), 10)
 
-    def test_get_name_of_config_key_valid(self):
-        """Test retrieving dependency name for a registered config key."""
-        dep_name = InfoSchema.get_name_of_config_key(InfoBundleKeys.ATS_VERSION)
-        self.assertEqual(dep_name, InfoBundleKeys.DEPENDENCY_VERSION)
+    def test_get_field_name(self) -> None:
+        '''
+            Verifies get_field_name returns InfoData field name or raises ATSValueError.
 
-    def test_get_name_of_config_key_invalid_raises_exception(self):
-        """Test retrieving dependency name for an unregistered key raises ATSValueError."""
+            :exceptions: None.
+        '''
+        self.assertEqual(InfoSchema.get_field_name(InfoBundleKeys.ATS_NAME), 'name')
+        self.assertEqual(InfoSchema.get_field_name(InfoBundleKeys.ATS_LOGO_PATH), 'logo')
         with self.assertRaises(ATSValueError):
-            InfoSchema.get_name_of_config_key("unregistered_key")
-
-    def test_get_names_sequences(self):
-        """Test helper sequence getters for optional, required, and all dependency names."""
-        optional_names = InfoSchema.get_names_of_optional_config_keys()
-        required_names = InfoSchema.get_names_of_required_config_keys()
-        all_names = InfoSchema.get_all_names_config_keys()
-
-        self.assertIsInstance(optional_names, Sequence)
-        self.assertIsInstance(required_names, Sequence)
-        self.assertIsInstance(all_names, Sequence)
-        self.assertEqual(len(all_names), len(optional_names) + len(required_names))
-
-    def test_get_config_key_to_type(self):
-        """Test retrieving mapping of config keys to engine type classes."""
-        type_mapping = InfoSchema.get_config_key_to_type()
-        self.assertIsInstance(type_mapping, MappingProxyType)
-        self.assertIn(InfoBundleKeys.ATS_NAME, type_mapping)
+            InfoSchema.get_field_name('unknown_key')
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == '__main__':
+    main()

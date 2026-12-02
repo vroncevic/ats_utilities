@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -35,10 +35,10 @@ from ats_utilities.checker.context.engine import ContextProvider
 from ats_utilities.checker.reporter.engine import CheckReporter
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -76,10 +76,21 @@ class CheckerBundleFactory:
         if options is not None:
             CheckerBundleOptionsValidator.validate(options)
 
-        separator: str | None = options.get(CheckerBundleKeys.OPTION_SEPARATOR) if options else None
-        abstract_types: Mapping | None = options.get(CheckerBundleKeys.OPTION_ABSTRACT_TYPES) if options else None
-        stack_index_caller: int | None = options.get(CheckerBundleKeys.OPTION_STACK_INDEX_CALLER) if options else None
-        messages_provider: Mapping | None = options.get(CheckerBundleKeys.OPTION_MESSAGES_PROVIDER) if options else None
+        raw_separator = options.get(CheckerBundleKeys.OPTION_SEPARATOR) if options else None
+        raw_abstract_types = options.get(CheckerBundleKeys.OPTION_ABSTRACT_TYPES) if options else None
+        raw_stack_index = options.get(CheckerBundleKeys.OPTION_STACK_INDEX_CALLER) if options else None
+        raw_messages = options.get(CheckerBundleKeys.OPTION_MESSAGES_PROVIDER) if options else None
+
+        separator: str = raw_separator if raw_separator is not None else FormatValidator.EXPECTED_SEPARATOR
+        abstract_types: Mapping[str, type] = (
+            raw_abstract_types if raw_abstract_types is not None else TypeValidator.DEFAULT_TYPES
+        )
+        stack_index_caller: int = (
+            raw_stack_index if raw_stack_index is not None else ContextProvider.DEFAULT_STACK_INDEX_CALLER
+        )
+        messages_provider: Mapping[str, str] = (
+            raw_messages if raw_messages is not None else CheckReporter.DEFAULT_MESSAGES
+        )
 
         format_validator: FormatValidator = FormatValidator(separator=separator)
         type_validator: TypeValidator = TypeValidator(abstract_types=abstract_types)

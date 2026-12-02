@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -68,13 +68,13 @@
 <span class="kn">from</span> <span class="nn">ats_utilities.checker.reporter.data_validator</span> <span class="kn">import</span> <span class="n">CheckReporterDataValidator</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_empty</span>
+<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_empty</span><span class="p">,</span> <span class="n">not_none</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -105,27 +105,21 @@
     <span class="p">})</span>
     <span class="n">_message_provider</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message_provider</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message_provider</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">            Initializes the check reporter.</span>
 
-<span class="sd">            :param message_provider: Optional mapping with string keys and string values</span>
-<span class="sd">                                     that are used to build the final message report | None.</span>
+<span class="sd">            :param message_provider: Mapping with string keys and string values</span>
+<span class="sd">                                     used to build the final message report.</span>
 <span class="sd">            :exceptions:</span>
+<span class="sd">                | ATSValueError: The message provider must be provided and not empty.</span>
 <span class="sd">                | ATSTypeError:  The message provider must be a mapping.</span>
-<span class="sd">                | ATSValueError: The message provider must not be empty.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="k">if</span> <span class="n">message_provider</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;check_reporter::init(...)&#39;</span>
-            <span class="n">msg_param_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the message provider must be a mapping&#39;</span>
-            <span class="n">msg_param_empty</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the message provider must not be empty&#39;</span>
-
-            <span class="n">istype</span><span class="p">(</span><span class="n">message_provider</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_param_istype</span><span class="p">)</span>
-            <span class="n">not_empty</span><span class="p">(</span><span class="n">message_provider</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_param_empty</span><span class="p">)</span>
-
-            <span class="bp">self</span><span class="o">.</span><span class="n">_message_provider</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">message_provider</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_message_provider</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">DEFAULT_MESSAGES</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;check_reporter::init(...)&#39;</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">message_provider</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the message provider must be provided&#39;</span><span class="p">)</span>
+        <span class="n">istype</span><span class="p">(</span><span class="n">message_provider</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the message provider must be a mapping&#39;</span><span class="p">)</span>
+        <span class="n">not_empty</span><span class="p">(</span><span class="n">message_provider</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the message provider must not be empty&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_message_provider</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">message_provider</span><span class="p">)</span>
 
 <div class="viewcode-block" id="CheckReporter.build_message">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.reporter.engine.html#ats_utilities.checker.reporter.engine.CheckReporter.build_message">[docs]</a>
@@ -142,7 +136,7 @@
 <span class="sd">                |                respective types.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
         <span class="n">CheckReporterDataValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-        <span class="n">message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">context</span>
+        <span class="n">parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">context</span><span class="p">]</span>
         <span class="n">err_set</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">err_indices</span><span class="p">)</span>
 
         <span class="n">param_fmt</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_message_provider</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
@@ -159,15 +153,15 @@
         <span class="p">)</span>
 
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">pname</span><span class="p">,</span> <span class="n">ptype</span><span class="p">,</span> <span class="n">inst</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">parameters_meta</span><span class="p">):</span>
-            <span class="n">message</span> <span class="o">+=</span> <span class="n">param_fmt</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">pname</span><span class="o">=</span><span class="n">pname</span><span class="p">,</span> <span class="n">ptype</span><span class="o">=</span><span class="n">ptype</span><span class="p">,</span> <span class="n">inst</span><span class="o">=</span><span class="nb">hex</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">inst</span><span class="p">)))</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">param_fmt</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">pname</span><span class="o">=</span><span class="n">pname</span><span class="p">,</span> <span class="n">ptype</span><span class="o">=</span><span class="n">ptype</span><span class="p">,</span> <span class="n">inst</span><span class="o">=</span><span class="nb">hex</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">inst</span><span class="p">))))</span>
 
             <span class="k">if</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">err_set</span><span class="p">:</span>
-                <span class="n">message</span> <span class="o">+=</span> <span class="n">wrong_type_msg</span>
+                <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">wrong_type_msg</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">is_fmt_err</span><span class="p">:</span>
-            <span class="n">message</span> <span class="o">+=</span> <span class="n">fmt_err_msg</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">fmt_err_msg</span><span class="p">)</span>
 
-        <span class="k">return</span> <span class="n">message</span></div>
+        <span class="k">return</span> <span class="s1">&#39;&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span></div>
 
 
     <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>

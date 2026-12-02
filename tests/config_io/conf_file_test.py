@@ -10,7 +10,7 @@ from ats_utilities.reporter.ireporter import IReporter
 from ats_utilities.checker.ichecker import IChecker
 from ats_utilities.logger.ilogger import ILogger
 from ats_utilities.context.bundle import ContextBundle
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 
 class TestConfFile(unittest.TestCase):
@@ -156,13 +156,13 @@ class TestConfFile(unittest.TestCase):
     def test_enter_value_error_exception(
         self, mock_check_exists: MagicMock, mock_file_open: MagicMock
     ) -> None:
-        """Test that ATSValueError raised during __enter__ is caught and sets file to None."""
+        """Test that ATSValueError raised during __enter__ propagates and leaves _file as None."""
         mock_check_exists.side_effect = ATSValueError("file not found")
         conf_file = ConfFile(self.mock_bundle)
         conf_file._reporter = self.mock_reporter
-        
-        result = conf_file.__enter__()
-        self.assertIsNone(result)
+
+        with self.assertRaises(ATSValueError):
+            conf_file.__enter__()
         self.assertIsNone(conf_file._file)
 
     @patch("builtins.open")
@@ -170,14 +170,14 @@ class TestConfFile(unittest.TestCase):
     def test_enter_generic_exception(
         self, mock_check_exists: MagicMock, mock_file_open: MagicMock
     ) -> None:
-        """Test that any generic exception raised during open in __enter__ is caught."""
+        """Test that PermissionError raised during open in __enter__ propagates."""
         mock_check_exists.return_value = None
         mock_file_open.side_effect = PermissionError("no access")
         conf_file = ConfFile(self.mock_bundle)
         conf_file._reporter = self.mock_reporter
-        
-        result = conf_file.__enter__()
-        self.assertIsNone(result)
+
+        with self.assertRaises(PermissionError):
+            conf_file.__enter__()
         self.assertIsNone(conf_file._file)
 
 

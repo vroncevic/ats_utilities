@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -27,7 +27,8 @@ import unittest
 from unittest.mock import patch, MagicMock
 
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.splash.engine import SplashManager
 from ats_utilities.splash.data import CenterData
 from ats_utilities.info.setup.keys import InfoBundleKeys
@@ -54,13 +55,8 @@ class EngineTest(unittest.TestCase):
         self.temp_logo = tempfile.NamedTemporaryFile(delete=False, mode="w", encoding="utf-8")
         self.temp_logo.write("LOGO LINE 1\n\nLOGO LINE 2\n")
         self.temp_logo.close()
-        
-        # Patch ProgressBar.__del__ to prevent non-deterministic GC stdout.write calls
-        self._orig_pb_del = ProgressBar.__del__
-        ProgressBar.__del__ = lambda self: None
 
     def tearDown(self) -> None:
-        ProgressBar.__del__ = self._orig_pb_del
         try:
             os.remove(self.temp_logo.name)
         except OSError:
@@ -91,7 +87,7 @@ class EngineTest(unittest.TestCase):
         bundle = SplashBundleFactory.create_bundle(options)
         splasher = SplashManager(bundle)
         self.assertTrue(splasher.is_initialized())
-        self.assertIs(splasher.get_context(), self.context_bundle)
+        self.assertIs(splasher.get_bundle().context_bundle, self.context_bundle)
         splasher.show()
         mock_write.assert_not_called()
 
@@ -146,16 +142,6 @@ class EngineTest(unittest.TestCase):
         self.assertIn("ats_utilities", printed_content)
         self.assertIn("vroncevic", printed_content)
 
-    @patch("sys.stdout.write")
-    def test_center_disabled_splash(self, mock_write: MagicMock) -> None:
-        prop = {"enabled": False}
-        options = SplashBundleOptions(prop=prop, context_bundle=self.context_bundle)
-        bundle = SplashBundleFactory.create_bundle(options)
-        splasher = SplashManager(bundle)
-        center_data = CenterData(columns=80, additional_shifter=2)
-        splasher.center(center_data, "won't show")
-        mock_write.assert_not_called()
-
     def test_splasher_property_not_validated(self) -> None:
         mock_splash_prop = MagicMock(spec=ISplashProperty)
         mock_splash_prop.is_settings_enabled.return_value = False
@@ -196,37 +182,12 @@ class EngineTest(unittest.TestCase):
         new_options = SplashBundleOptions(prop=prop, context_bundle=new_context)
         new_bundle = SplashBundleFactory.create_bundle(new_options)
         self.assertTrue(splasher.update_bundle(new_bundle))
-        self.assertIs(splasher.get_context(), new_context)
+        self.assertIs(splasher.get_bundle().context_bundle, new_context)
 
-        # Invalid update
+        # Invalid update must preserve previous valid state
         self.assertFalse(splasher.update_bundle("invalid" * 10))  # type: ignore
-
-    @patch("sys.stdout.write")
-    def test_center_empty_or_none_text(self, mock_write: MagicMock) -> None:
-        prop = self._get_valid_prop()
-        options = SplashBundleOptions(prop=prop, context_bundle=self.context_bundle)
-        bundle = SplashBundleFactory.create_bundle(options)
-        splasher = SplashManager(bundle)
-        
-        center_data = CenterData(columns=80, additional_shifter=0)
-        # Empty text
-        splasher.center(center_data, "")
-        mock_write.assert_not_called()
-        # None text
-        splasher.center(center_data, None)
-        mock_write.assert_not_called()
-
-    @patch("sys.stdout.write")
-    def test_center_invalid_position(self, mock_write: MagicMock) -> None:
-        prop = self._get_valid_prop()
-        options = SplashBundleOptions(prop=prop, context_bundle=self.context_bundle)
-        bundle = SplashBundleFactory.create_bundle(options)
-        splasher = SplashManager(bundle)
-        
-        # Invalid CenterData (e.g. columns is string)
-        center_data = CenterData(columns="invalid", additional_shifter=0)  # type: ignore
-        splasher.center(center_data, "hello")
-        mock_write.assert_not_called()
+        self.assertTrue(splasher.is_initialized())
+        self.assertIs(splasher.get_bundle().context_bundle, new_context)
 
     @patch("sys.stdout.write")
     @patch("sys.stdout.flush")
@@ -238,7 +199,7 @@ class EngineTest(unittest.TestCase):
         splasher = SplashManager(bundle)
         
         # Mock get_logo to return None
-        splasher._splash_property.get_logo = MagicMock(return_value=None)
+        splasher.get_bundle().splash_property.get_logo = MagicMock(return_value=None)
         splasher.show()
         
         # Verify it still prints info/issue/author texts, but does not read from file

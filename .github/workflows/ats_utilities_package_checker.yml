@@ -5,13 +5,13 @@ on:
     paths:
       - 'ats_utilities/**'
       - 'tests/**'
-      - 'setup.py'
+      - 'pyproject.toml'
   pull_request:
     branches: [ master ]
     paths:
       - 'ats_utilities/**'
       - 'tests/**'
-      - 'setup.py'
+      - 'pyproject.toml'
 permissions:
   contents: read
 jobs:

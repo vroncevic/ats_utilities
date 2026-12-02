@@ -9,16 +9,15 @@ Info
 
 from __future__ import annotations
 
-import unittest
 from collections.abc import Sequence
-from typing import Any
+from unittest import TestCase, main
 
 from ats_utilities.option.strategy.iparser_strategy import IParserStrategy
 
 
 class MockNamespace:
     '''Helper class for representing parsed results.'''
-    def __init__(self, **kwargs: Any) -> None:
+    def __init__(self, **kwargs: object) -> None:
         self.__dict__.update(kwargs)
 
 
@@ -26,28 +25,20 @@ class ConcreteParserStrategy:
     '''Mock implementation of IParserStrategy protocol for testing purposes.'''
 
     def __init__(self) -> None:
-        self.arguments: list[tuple[tuple[str, ...], dict[str, Any]]] = []
-        self.version: str | None = None
-        self.registered_commands: list[Any] = []
-        self._initialized: bool = True
+        self.arguments: list[tuple[tuple[str, ...], dict[str, object]]] = []
+        self.registered_commands: list[object] = []
 
     def add_argument(self, *args: str, **kwargs: object) -> None:
         self.arguments.append((args, kwargs))
 
-    def add_version(self, version: str | None) -> None:
-        self.version = version
-
     def parse(self, arguments: list[str], known_only: bool = False) -> MockNamespace:
         return MockNamespace(raw_args=arguments, known_only=known_only)
 
-    def register_commands(self, commands: Sequence[Any]) -> None:
+    def register_commands(self, commands: Sequence[object]) -> None:
         self.registered_commands.extend(commands)
 
-    def parse_command(self, arguments: list[str] | None = None) -> dict[str, Any]:
+    def parse_command(self, arguments: list[str] | None = None) -> dict[str, object]:
         return {"command": "run", "parsed_args": arguments or []}
-
-    def is_initialized(self) -> bool:
-        return self._initialized
 
     def __str__(self) -> str:
         return "ConcreteParserStrategy"
@@ -56,11 +47,11 @@ class ConcreteParserStrategy:
 class IncompleteParserStrategy:
     '''Incomplete class that is missing key protocol methods.'''
 
-    def is_initialized(self) -> bool:
-        return False
+    def add_argument(self, *args: str, **kwargs: object) -> None:
+        return None
 
 
-class TestIParserStrategy(unittest.TestCase):
+class TestIParserStrategy(TestCase):
     '''Test suite for IParserStrategy protocol using the unittest framework.'''
 
     def setUp(self) -> None:
@@ -84,14 +75,6 @@ class TestIParserStrategy(unittest.TestCase):
         self.assertEqual(args, ("-f", "--file"))
         self.assertEqual(kwargs, {"type": str, "required": True})
 
-    def test_add_version(self) -> None:
-        '''Tests the add_version method for setting version information.'''
-        self.strategy.add_version("3.4.7")
-        self.assertEqual(self.strategy.version, "3.4.7")
-
-        self.strategy.add_version(None)
-        self.assertIsNone(self.strategy.version)
-
     def test_parse(self) -> None:
         '''Tests the parse method with and without known_only flag.'''
         res = self.strategy.parse(["--file", "test.txt"], known_only=True)
@@ -110,16 +93,10 @@ class TestIParserStrategy(unittest.TestCase):
         self.assertEqual(res["command"], "run")
         self.assertEqual(res["parsed_args"], ["build", "--verbose"])
 
-    def test_is_initialized(self) -> None:
-        '''Tests the is_initialized method for verifying strategy state.'''
-        self.assertTrue(self.strategy.is_initialized())
-        self.strategy._initialized = False
-        self.assertFalse(self.strategy.is_initialized())
-
     def test_string_representation(self) -> None:
         '''Tests the __str__ method.'''
         self.assertEqual(str(self.strategy), "ConcreteParserStrategy")
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()

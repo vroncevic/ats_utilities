@@ -10,7 +10,6 @@ Info
 from __future__ import annotations
 
 import unittest
-from typing import Any
 
 from ats_utilities.generation.tar.itar_processor import ITarProcessor
 
@@ -19,14 +18,14 @@ class ConcreteTarProcessor:
     '''Mock implementation of ITarProcessor protocol for testing purposes.'''
 
     def __init__(self) -> None:
-        self.processed_members: list[Any] = []
-        self.processed_tars: list[Any] = []
+        self.processed_members: list[object] = []
+        self.processed_tars: list[object] = []
         self._initialized = True
 
-    def process_tar_member(self, tar_process_member_bundle: Any) -> None:
+    def process_tar_member(self, tar_process_member_bundle: object) -> None:
         self.processed_members.append(tar_process_member_bundle)
 
-    def process(self, tar_process_bundle: Any) -> None:
+    def process(self, tar_process_bundle: object) -> None:
         self.processed_tars.append(tar_process_bundle)
 
     def is_initialized(self) -> bool:
@@ -39,7 +38,7 @@ class ConcreteTarProcessor:
 class IncompleteTarProcessor:
     '''Incomplete class missing process_tar_member method.'''
 
-    def process(self, tar_process_bundle: Any) -> None:
+    def process(self, tar_process_bundle: object) -> None:
         pass
 
 

@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,8 @@ import logging
 import unittest
 from unittest.mock import MagicMock, patch
 
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.logger.engine import Logger
 from ats_utilities.logger.setup.bundle import LoggerBundle
 from ats_utilities.logger.underlying.iunderlying import IUnderlyingLogger
@@ -62,7 +63,6 @@ class EngineTest(unittest.TestCase):
 
     def test_init_success(self) -> None:
         logger = Logger(self.valid_bundle)
-        self.assertTrue(logger.is_initialized())
         self.assertIs(logger.get_bundle().logger, self.mock_logger)
 
     def test_init_invalid_bundle(self) -> None:
@@ -88,28 +88,28 @@ class EngineTest(unittest.TestCase):
         )
         logger = Logger(bundle)
         logger.write_log(logging.WARNING, "buffered alert")
-        self.mock_buffer.add.assert_called_once_with("buffered alert", logging.WARNING)
+        self.mock_buffer.add.assert_called_once_with(logging.WARNING, "buffered alert")
 
     def test_set_level(self) -> None:
         logger = Logger(self.valid_bundle)
-        logger.set_level(logging.DEBUG)
+        logger.configure_output(level=logging.DEBUG)
         self.mock_logger.set_level.assert_called_once_with(logging.DEBUG)
 
     def test_set_log_file(self) -> None:
         logger = Logger(self.valid_bundle)
         self.mock_handler_manager.set_log_file.return_value = True
-        self.assertTrue(logger.set_log_file("test.log"))
+        self.assertTrue(logger.configure_output(log_file="test.log"))
         self.mock_handler_manager.set_log_file.assert_called_once_with("test.log")
 
     def test_set_stdout(self) -> None:
         logger = Logger(self.valid_bundle)
         self.mock_handler_manager.set_stdout.return_value = True
-        self.assertTrue(logger.set_stdout())
+        self.assertTrue(logger.configure_output(use_stdout=True))
         self.mock_handler_manager.set_stdout.assert_called_once()
 
     def test_stop_buffering(self) -> None:
         logger = Logger(self.valid_bundle)
-        logger.stop_buffering()
+        logger.configure_output(stop_buffering=True)
         self.mock_buffer.clear.assert_called_once()
 
     def test_update_bundle(self) -> None:
@@ -134,12 +134,12 @@ class EngineTest(unittest.TestCase):
     def test_set_log_file_fail(self) -> None:
         logger = Logger(self.valid_bundle)
         self.mock_handler_manager.set_log_file.return_value = False
-        self.assertFalse(logger.set_log_file("test.log"))
+        self.assertFalse(logger.configure_output(log_file="test.log"))
 
     def test_set_stdout_fail(self) -> None:
         logger = Logger(self.valid_bundle)
         self.mock_handler_manager.set_stdout.return_value = False
-        self.assertFalse(logger.set_stdout())
+        self.assertFalse(logger.configure_output(use_stdout=True))
 
     def test_write_log_invalid_message(self) -> None:
         logger = Logger(self.valid_bundle)
@@ -165,7 +165,12 @@ class EngineTest(unittest.TestCase):
             message_processor=self.mock_message_processor
         )
         logger = Logger(bundle)
-        logger._flush_buffer()
+        logger.configure_output(stop_buffering=True)
+        self.mock_buffer.flush.assert_not_called()
+
+        self.mock_handler_manager.set_log_file.return_value = True
+        self.mock_handler_manager.set_stdout.return_value = True
+        self.assertTrue(logger.configure_output(log_file="app.log", use_stdout=True))
         self.mock_buffer.flush.assert_not_called()
 
 

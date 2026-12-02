@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>iexpose.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -64,31 +64,21 @@ See the GNU General Public License for more details.
 You should have received a copy of the GNU General Public License along
 with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
 </dd>
-<dt>Info</dt><dd><p>Defines the abstract class IInfoExpose with method(s).
-Provides an interface for exposing helper methods to extract configuration properties.</p>
+<dt>Info</dt><dd><p>Defines the IInfoExpose protocol interface.</p>
 </dd>
 </dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.info.setup.iexpose.</span></span><span class="sig-name descname"><span class="pre">IInfoExpose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
-<p>Defines the abstract class IInfoExpose with method(s).
-Provides an interface for exposing helper methods to extract configuration properties.</p>
+<p>Defines the IInfoExpose protocol interface for safe config extraction.</p>
 <p>It defines:</p>
 <blockquote>
 <div><dl class="field-list">
 <dt class="field-odd">methods<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">get_name - Returns the name of the application from the config.</div>
-<div class="line">get_version - Returns the version of the application from the config.</div>
-<div class="line">get_build_date - Returns the build date of the application from the config.</div>
-<div class="line">get_licence - Returns the licence of the application from the config.</div>
-<div class="line">get_repository - Returns the repository of the application from the config.</div>
-<div class="line">get_organization - Returns the organization of the application from the config.</div>
-<div class="line">get_use_github_infrastructure - Returns the use github infrastructure of the application from the config.</div>
-<div class="line">get_logo_path - Returns the logo path of the application from the config.</div>
-<div class="line">get_log_file - Returns the log file of the application from the config.</div>
-<div class="line">get_info_ok - Returns the info ok of the application from the config.</div>
+<div class="line">get_required - Returns a required property value from config mapping.</div>
+<div class="line">get_optional - Returns an optional property value or default from config mapping.</div>
 </div>
 </dd>
 </dl>
@@ -109,141 +99,35 @@ Provides an interface for exposing helper methods to extract configuration prope
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_build_date">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_build_date</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_build_date"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_build_date" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the build date of the application from the config.</p>
+<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_optional">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_optional</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_optional"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_optional" title="Link to this definition">¶</a></dt>
+<dd><p>Returns an optional property value from the configuration mapping.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> – The configuration key to extract.</p></li>
+<li><p><strong>default</strong> – Fallback value when key is absent.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The build date of the application if defined.</p>
+<dd class="field-even"><p>The value associated with key, or default if absent.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_info_ok">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_info_ok</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_info_ok"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_info_ok" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the info ok of the application from the config.</p>
+<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_required">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_required</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">object</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_required"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_required" title="Link to this definition">¶</a></dt>
+<dd><p>Returns a required property value from the configuration mapping.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>config</strong> – The configuration mapping.</p></li>
+<li><p><strong>key</strong> – The configuration key to extract.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The info ok of the application if defined.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_licence">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_licence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_licence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_licence" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the licence of the application from the config.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The licence of the application if defined.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_log_file">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_log_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_log_file"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_log_file" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the log file of the application from the config.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The log file of the application if defined.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_logo_path">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_logo_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_logo_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_logo_path" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the logo path of the application from the config.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The logo path of the application if defined.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_name">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_name" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the name of the application from the config.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The name of the application if defined.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_organization">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_organization</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_organization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_organization" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the organization of the application from the config.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The organization of the application if defined.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_repository">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_repository</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_repository"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_repository" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the repository of the application from the config.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The repository of the application if defined.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_use_github_infrastructure">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_use_github_infrastructure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_use_github_infrastructure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_use_github_infrastructure" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the use github infrastructure of the application from the config.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The use github infrastructure of the application if defined.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.iexpose.IInfoExpose.get_version">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/iexpose.html#IInfoExpose.get_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_version" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the version of the application from the config.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config</strong> – The configuration mapping.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The version of the application if defined.</p>
+<dd class="field-even"><p>The value associated with key.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -267,16 +151,8 @@ Provides an interface for exposing helper methods to extract configuration prope
 <li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose._abc_impl"><code class="docutils literal notranslate"><span class="pre">IInfoExpose._abc_impl</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose._is_protocol"><code class="docutils literal notranslate"><span class="pre">IInfoExpose._is_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose._is_runtime_protocol"><code class="docutils literal notranslate"><span class="pre">IInfoExpose._is_runtime_protocol</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_build_date"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_build_date()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_info_ok"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_info_ok()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_licence"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_licence()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_log_file"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_log_file()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_logo_path"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_logo_path()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_name"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_name()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_organization"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_organization()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_repository"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_repository()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_use_github_infrastructure"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_use_github_infrastructure()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_version"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_version()</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_optional"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_optional()</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.info.setup.iexpose.IInfoExpose.get_required"><code class="docutils literal notranslate"><span class="pre">IInfoExpose.get_required()</span></code></a></li>
 </ul>
 </li>
 </ul>

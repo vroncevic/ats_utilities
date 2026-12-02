@@ -5,7 +5,7 @@ from unittest.mock import Mock, call
 
 from ats_utilities.logger.buffer.engine import LogBuffer
 from ats_utilities.logger.buffer.ibuffer import ILogBuffer
-from ats_utilities.exceptions import ATSTypeError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 
 class TestLogBuffer(unittest.TestCase):
@@ -13,7 +13,7 @@ class TestLogBuffer(unittest.TestCase):
 
     def test_initialization_defaults(self):
         """Test default initialization behavior."""
-        log_buffer = LogBuffer(limit=None)
+        log_buffer = LogBuffer(limit=LogBuffer.DEFAULT_LIMIT)
         
         self.assertTrue(log_buffer.is_enabled)
         self.assertEqual(log_buffer._limit, LogBuffer.DEFAULT_LIMIT)
@@ -56,13 +56,13 @@ class TestLogBuffer(unittest.TestCase):
         mock_writer = Mock()
         log_buffer.flush(mock_writer)
 
-        # Ensure the writer callback received the expected entries in order
+        # Ensure the writer received the expected entries in order
         expected_calls = [
             call(20, "First message"),
             call(40, "Second message")
         ]
-        mock_writer.assert_has_calls(expected_calls)
-        self.assertEqual(mock_writer.call_count, 2)
+        mock_writer.log.assert_has_calls(expected_calls)
+        self.assertEqual(mock_writer.log.call_count, 2)
 
         # Buffer should be empty and buffering disabled after flush
         self.assertEqual(len(log_buffer._buffer), 0)

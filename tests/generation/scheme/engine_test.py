@@ -8,7 +8,7 @@ from collections.abc import Mapping
 from ats_utilities.generation.scheme.engine import SchemeLoader
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.config_io.loader.engine import Loader
-from ats_utilities.exceptions import ATSGeneratorError
+from ats_utilities.exceptions.ats_generator_error import ATSGeneratorError
 
 
 class TestSchemeLoader(unittest.TestCase):

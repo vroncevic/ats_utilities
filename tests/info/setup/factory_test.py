@@ -4,7 +4,7 @@
 Module
     factory_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -16,63 +16,72 @@ Copyright
     You should have received a copy of the GNU General Public License along
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Unit tests for InfoBundleFactory class.
+    Unit tests for InfoBundleFactory.
 '''
 
 from __future__ import annotations
 
-import unittest
-from unittest.mock import MagicMock, patch
+from unittest import TestCase, main
 
+from ats_utilities.context.factory import ContextBundleFactory
+from ats_utilities.info.setup.bundle import InfoBundle
 from ats_utilities.info.setup.factory import InfoBundleFactory
 from ats_utilities.info.setup.keys import InfoBundleKeys
 from ats_utilities.info.setup.options import InfoBundleOptions
-from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.info.setup.bundle import InfoBundle
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-class TestInfoFactory(unittest.TestCase):
-    """Unit tests for the InfoBundleFactory class."""
+class InfoBundleFactoryTest(TestCase):
+    '''
+        Defines unit tests for InfoBundleFactory.
 
-    def setUp(self) -> None:
-        """Set up options and mock objects for testing."""
-        self.context_bundle = ContextBundleFactory.create_bundle()
-        self.info_data = {
-            InfoBundleKeys.ATS_NAME: "ats_utilities",
-            InfoBundleKeys.ATS_VERSION: "3.4.7",
-            InfoBundleKeys.ATS_BUILD_DATE: "2026-08-01",
-            InfoBundleKeys.ATS_LICENCE: "GPL-3.0",
-            InfoBundleKeys.ATS_INFO_OK: True
-        }
+        It defines:
 
-        self.options = InfoBundleOptions(
-            info=self.info_data,
-            context_bundle=self.context_bundle
-        )
+            :methods:
+                | test_create_bundle - Verifies creation of InfoBundle with string bool parsing.
+                | test_get_version - Verifies factory version string.
+    '''
 
-    @patch("ats_utilities.info.setup.factory.InfoBundleRegistry")
-    @patch("ats_utilities.info.setup.factory.InfoBundleOptionsValidator")
-    def test_create_bundle(self, mock_val: MagicMock, mock_registry: MagicMock) -> None:
-        """Test that create_bundle converts options correctly and calls InfoBundleRegistry."""
-        mock_bundle = MagicMock(spec=InfoBundle)
-        mock_registry.create_bundle.return_value = mock_bundle
-
-        result = InfoBundleFactory.create_bundle(self.options)
-
-        mock_val.validate.assert_called_once_with(self.options)
-        mock_registry.create_bundle.assert_called_once()
-        self.assertEqual(result, mock_bundle)
-
-
-    def test_get_version(self, *args: object) -> None:
+    def test_create_bundle(self) -> None:
         '''
-            Tests get_version method.
+            Verifies InfoBundleFactory builds InfoBundle and parses string use_github.
 
             :exceptions: None.
         '''
-        version = InfoBundleFactory.get_version()
-        self.assertIsInstance(version, str)
+        opts = InfoBundleOptions(
+            info={
+                InfoBundleKeys.ATS_NAME: 'mytool',
+                InfoBundleKeys.ATS_VERSION: '1.2.3',
+                InfoBundleKeys.ATS_BUILD_DATE: '2026-12-01',
+                InfoBundleKeys.ATS_LICENCE: 'GPLv3',
+                InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE: 'True',
+                InfoBundleKeys.ATS_LOGO_PATH: 'logo.txt'
+            },
+            context_bundle=ContextBundleFactory.create_bundle()
+        )
+        bundle = InfoBundleFactory.create_bundle(opts)
+        self.assertIsInstance(bundle, InfoBundle)
+        self.assertEqual(bundle.data.name, 'mytool')
+        self.assertTrue(bundle.data.use_github)
+        self.assertTrue(bundle.data.info_ok)
+        self.assertEqual(bundle.data.logo, 'logo.txt')
+
+    def test_get_version(self) -> None:
+        '''
+            Verifies get_version returns version string.
+
+            :exceptions: None.
+        '''
+        self.assertIsInstance(InfoBundleFactory.get_version(), str)
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()

@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -22,7 +22,7 @@ Info
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from types import MappingProxyType
 from typing import Final
 
@@ -32,10 +32,10 @@ from ats_utilities.validation.check_value import not_none, not_satisfied
 from ats_utilities.validation.check_type import istype
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -54,6 +54,7 @@ class ConsoleTheme:
             :methods:
                 | __init__ - Initializes the ConsoleTheme.
                 | get_color - Returns the color code from the palette.
+                | format_message - Formats a sequence of message items with color and reset codes.
                 | __str__ - Returns the console theme as a string representation.
     '''
 
@@ -67,24 +68,19 @@ class ConsoleTheme:
 
     _palette: Mapping[str, str]
 
-    def __init__(self, palette: Mapping[str, str] | None = None) -> None:
+    def __init__(self, palette: Mapping[str, str]) -> None:
         '''
             Initializes the ConsoleTheme.
 
-            :param palette: The mapping with color codes or None.
+            :param palette: The mapping with color codes.
             :exceptions:
-                | ATSTypeError: The palette must be a mapping.
+                | ATSValueError: The palette must be provided.
+                | ATSTypeError:  The palette must be a mapping.
         '''
-        if palette is not None:
-            ctx: str = 'console_theme::init(...)'
-            msg_pallete_istype: str = 'the palette must be a mapping'
-
-            istype(palette, Mapping, ctx, msg_pallete_istype)
-
-            self._palette = MappingProxyType(palette)
-        else:
-            # No dependency injection then use default ones.
-            self._palette = self.DEFAULT_PALETTE_COLORS
+        ctx: str = 'console_theme::init(...)'
+        not_none(palette, ctx, 'the palette must be provided')
+        istype(palette, Mapping, ctx, 'the palette must be a mapping')
+        self._palette = MappingProxyType(palette)
 
     @has_attrs('_palette')
     def get_color(self, color_type: str) -> str:
@@ -108,6 +104,25 @@ class ConsoleTheme:
         not_satisfied(color_type not in self._palette, ctx, msg_color_type_not_found)
 
         return self._palette[color_type]
+
+    def format_message(self, message: Sequence[object], color_type: str) -> str:
+        '''
+            Formats a sequence of message items wrapped in color and reset codes.
+
+            :param message: The sequence of message components.
+            :param color_type: The palette key for the message color.
+            :return: The formatted message string, or empty string if message is empty.
+            :exceptions:
+                | ATSValueError: The color type must be provided and found in palette.
+                | ATSTypeError:  The color type must be a string.
+        '''
+        message_out: str = ' '.join(str(item) for item in message)
+        if not message_out:
+            return ''
+
+        color: str = self.get_color(color_type)
+        reset: str = self.get_color(MessageKey.RESET)
+        return f'{color}{message_out}{reset}'
 
     def __str__(self) -> str:
         '''

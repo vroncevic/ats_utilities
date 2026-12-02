@@ -51,7 +51,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>engine.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -78,10 +78,9 @@ Implements an API for the reporting of messages.</p>
 <div><dl class="field-list">
 <dt class="field-odd">attributes<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">_checker - The parameters checker.</div>
-<div class="line">_theme - The theme for the styling of messages.</div>
-<div class="line">_logger - The logger for the reporting of messages.</div>
-<div class="line">_is_initialized - The indication of whether the reporter is initialized.</div>
+<div class="line">LEVEL_MAP - Mapping of MessageKey severities to logging levels.</div>
+<div class="line">_bundle - The immutable ReporterBundle containing checker, theme, and logger.</div>
+<div class="line">_is_initialized - Indicates whether the reporter is initialized.</div>
 </div>
 </dd>
 <dt class="field-even">methods<span class="colon">:</span></dt>
@@ -89,89 +88,27 @@ Implements an API for the reporting of messages.</p>
 <div class="line">__init__ - Initializes the reporter.</div>
 <div class="line">get_bundle - Gets the current reporter configuration bundle.</div>
 <div class="line">update_bundle - Updates the reporter configuration bundle.</div>
-<div class="line">_apply_bundle - Applies the bundle configuration to the instance attributes.</div>
-<div class="line">_report - Utility method for the reporting of messages.</div>
-<div class="line">verbose - Reports a verbose message.</div>
-<div class="line">success - Reports a success message.</div>
-<div class="line">warning - Reports a warning message.</div>
-<div class="line">error - Reports an error message.</div>
-<div class="line">set_level - Sets the message reporting level.</div>
+<div class="line">report - Formats and logs a message for the given MessageKey.</div>
 <div class="line">is_initialized - Checks if the reporter is initialized.</div>
 <div class="line">__str__ - Returns the reporter as a string representation.</div>
 </div>
 </dd>
 </dl>
 </div></blockquote>
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter._apply_bundle">
-<span class="sig-name descname"><span class="pre">_apply_bundle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bundle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.reporter.setup.bundle.html#ats_utilities.reporter.setup.bundle.ReporterBundle" title="ats_utilities.reporter.setup.bundle.ReporterBundle"><span class="pre">ReporterBundle</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/engine.html#Reporter._apply_bundle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter._apply_bundle" title="Link to this definition">¶</a></dt>
-<dd><p>Applies the bundle configuration to the instance attributes.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>bundle</strong> – The reporter bundle with reporter and reporting parameters.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter.LEVEL_MAP">
+<span class="sig-name descname"><span class="pre">LEVEL_MAP</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="ats_utilities.reporter.theme.types.html#ats_utilities.reporter.theme.types.MessageKey" title="ats_utilities.reporter.theme.types.MessageKey"><span class="pre">MessageKey</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">mappingproxy({&lt;MessageKey.VERBOSE:</span> <span class="pre">'verbose'&gt;:</span> <span class="pre">10,</span> <span class="pre">&lt;MessageKey.SUCCESS:</span> <span class="pre">'success'&gt;:</span> <span class="pre">20,</span> <span class="pre">&lt;MessageKey.WARNING:</span> <span class="pre">'warning'&gt;:</span> <span class="pre">30,</span> <span class="pre">&lt;MessageKey.ERROR:</span> <span class="pre">'error'&gt;:</span> <span class="pre">40})</span></em><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter.LEVEL_MAP" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter._checker">
-<span class="sig-name descname"><span class="pre">_checker</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.checker.ichecker.html#ats_utilities.checker.ichecker.IChecker" title="ats_utilities.checker.ichecker.IChecker"><span class="pre">IChecker</span></a></em><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter._checker" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter._bundle">
+<span class="sig-name descname"><span class="pre">_bundle</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.reporter.setup.bundle.html#ats_utilities.reporter.setup.bundle.ReporterBundle" title="ats_utilities.reporter.setup.bundle.ReporterBundle"><span class="pre">ReporterBundle</span></a></em><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter._bundle" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter._is_initialized">
 <span class="sig-name descname"><span class="pre">_is_initialized</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter._is_initialized" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter._logger">
-<span class="sig-name descname"><span class="pre">_logger</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger" title="ats_utilities.logger.ilogger.ILogger"><span class="pre">ILogger</span></a></em><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter._logger" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter._report">
-<span class="sig-name descname"><span class="pre">_report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctrl</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/engine.html#Reporter._report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter._report" title="Link to this definition">¶</a></dt>
-<dd><p>Utility method for the reporting of the message to the log and console.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>message</strong> – The sequence with the message components.</p></li>
-<li><p><strong>color</strong> – The theme color for the message.</p></li>
-<li><p><strong>ctrl</strong> – The log control flag.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter._theme">
-<span class="sig-name descname"><span class="pre">_theme</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="ats_utilities.reporter.theme.iconsole_theme.html#ats_utilities.reporter.theme.iconsole_theme.IConsoleTheme" title="ats_utilities.reporter.theme.iconsole_theme.IConsoleTheme"><span class="pre">IConsoleTheme</span></a></em><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter._theme" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter.error">
-<span class="sig-name descname"><span class="pre">error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/engine.html#Reporter.error"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter.error" title="Link to this definition">¶</a></dt>
-<dd><p>Reports an error message to the console.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>message</strong> – The sequence with the message components.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><div class="line-block">
-<div class="line">ATSTypeError:      The parameter type validation failed.</div>
-<div class="line">ATSValueError:     The parameter format validation failed.</div>
-<div class="line">ATSRuntimeError:   The decorator was used on a non-class method.</div>
-<div class="line">ATSAttributeError: The class does not provide a ‘_checker’ object.</div>
-</div>
-</dd>
-</dl>
-</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter.get_bundle">
@@ -202,38 +139,20 @@ Implements an API for the reporting of messages.</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter.set_level">
-<span class="sig-name descname"><span class="pre">set_level</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/engine.html#Reporter.set_level"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter.set_level" title="Link to this definition">¶</a></dt>
-<dd><p>Sets the log level.</p>
+<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter.report">
+<span class="sig-name descname"><span class="pre">report</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="ats_utilities.reporter.theme.types.html#ats_utilities.reporter.theme.types.MessageKey" title="ats_utilities.reporter.theme.types.MessageKey"><span class="pre">MessageKey</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/engine.html#Reporter.report"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter.report" title="Link to this definition">¶</a></dt>
+<dd><p>Formats and logs a message for the given MessageKey.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>level</strong> – The log level.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>key</strong> – The message severity key (VERBOSE, SUCCESS, WARNING, ERROR).</p></li>
+<li><p><strong>message</strong> – The sequence with the message components.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Exceptions<span class="colon">:</span></dt>
 <dd class="field-even"><div class="line-block">
-<div class="line">ATSTypeError:      The parameter type validation failed.</div>
-<div class="line">ATSValueError:     The parameter format validation failed.</div>
-<div class="line">ATSRuntimeError:   The decorator was used on a non-class method.</div>
-<div class="line">ATSAttributeError: The class does not provide a ‘_checker’ object.</div>
-</div>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter.success">
-<span class="sig-name descname"><span class="pre">success</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/engine.html#Reporter.success"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter.success" title="Link to this definition">¶</a></dt>
-<dd><p>Reports a success message to the console.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>message</strong> – The sequence with the message components.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><div class="line-block">
-<div class="line">ATSTypeError:      The parameter type validation failed.</div>
-<div class="line">ATSValueError:     The parameter format validation failed.</div>
-<div class="line">ATSRuntimeError:   The decorator was used on a non-class method.</div>
-<div class="line">ATSAttributeError: The class does not provide a ‘_checker’ object.</div>
+<div class="line">ATSValueError: The key or message must be provided.</div>
+<div class="line">ATSTypeError:  The key must be a MessageKey and message a Sequence.</div>
 </div>
 </dd>
 </dl>
@@ -256,47 +175,6 @@ Implements an API for the reporting of messages.</p>
 </dl>
 </dd></dl>
 
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter.verbose">
-<span class="sig-name descname"><span class="pre">verbose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_verbose</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/engine.html#Reporter.verbose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter.verbose" title="Link to this definition">¶</a></dt>
-<dd><p>Reports a verbose message to the console.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>is_verbose</strong> – The Enable/Disable the verbose option.</p></li>
-<li><p><strong>message</strong> – The sequence with the message components.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><div class="line-block">
-<div class="line">ATSTypeError:      The parameter type validation failed.</div>
-<div class="line">ATSValueError:     The parameter format validation failed.</div>
-<div class="line">ATSRuntimeError:   The decorator was used on a non-class method.</div>
-<div class="line">ATSAttributeError: The class does not provide a ‘_checker’ object.</div>
-</div>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.reporter.engine.Reporter.warning">
-<span class="sig-name descname"><span class="pre">warning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">object</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/reporter/engine.html#Reporter.warning"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.reporter.engine.Reporter.warning" title="Link to this definition">¶</a></dt>
-<dd><p>Reports a warning message to the console.</p>
-<dl class="field-list">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>message</strong> – The sequence with the message components.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><div class="line-block">
-<div class="line">ATSTypeError:      The parameter type validation failed.</div>
-<div class="line">ATSValueError:     The parameter format validation failed.</div>
-<div class="line">ATSRuntimeError:   The decorator was used on a non-class method.</div>
-<div class="line">ATSAttributeError: The class does not provide a ‘_checker’ object.</div>
-</div>
-</dd>
-</dl>
-</dd></dl>
-
 </dd></dl>
 
 </section>
@@ -313,20 +191,13 @@ Implements an API for the reporting of messages.</p>
     <ul>
 <li><a class="reference internal" href="#">ats_utilities.reporter.engine module</a><ul>
 <li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter"><code class="docutils literal notranslate"><span class="pre">Reporter</span></code></a><ul>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter._apply_bundle"><code class="docutils literal notranslate"><span class="pre">Reporter._apply_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter._checker"><code class="docutils literal notranslate"><span class="pre">Reporter._checker</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.LEVEL_MAP"><code class="docutils literal notranslate"><span class="pre">Reporter.LEVEL_MAP</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter._bundle"><code class="docutils literal notranslate"><span class="pre">Reporter._bundle</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter._is_initialized"><code class="docutils literal notranslate"><span class="pre">Reporter._is_initialized</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter._logger"><code class="docutils literal notranslate"><span class="pre">Reporter._logger</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter._report"><code class="docutils literal notranslate"><span class="pre">Reporter._report()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter._theme"><code class="docutils literal notranslate"><span class="pre">Reporter._theme</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.error"><code class="docutils literal notranslate"><span class="pre">Reporter.error()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.get_bundle"><code class="docutils literal notranslate"><span class="pre">Reporter.get_bundle()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.is_initialized"><code class="docutils literal notranslate"><span class="pre">Reporter.is_initialized()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.set_level"><code class="docutils literal notranslate"><span class="pre">Reporter.set_level()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.success"><code class="docutils literal notranslate"><span class="pre">Reporter.success()</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.report"><code class="docutils literal notranslate"><span class="pre">Reporter.report()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.update_bundle"><code class="docutils literal notranslate"><span class="pre">Reporter.update_bundle()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.verbose"><code class="docutils literal notranslate"><span class="pre">Reporter.verbose()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.reporter.engine.Reporter.warning"><code class="docutils literal notranslate"><span class="pre">Reporter.warning()</span></code></a></li>
 </ul>
 </li>
 </ul>

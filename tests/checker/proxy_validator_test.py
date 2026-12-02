@@ -4,7 +4,7 @@
 Module
     proxy_validator_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -28,7 +28,9 @@ from ats_utilities.checker.setup.factory import CheckerBundleFactory
 from ats_utilities.checker.engine import Checker
 from ats_utilities.checker.setup.types import CheckerErrorType
 from ats_utilities.checker.proxy_validator import mcheck, fcheck
-from ats_utilities.exceptions import ATSRuntimeError, ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 
 class DummyClass:
@@ -55,17 +57,20 @@ def invalid_vcheck_free_no_args() -> str:
     return "no_args"
 
 
-@fcheck([('str:name', None), ('int:value', None)])
+_TEST_CHECKER = Checker(CheckerBundleFactory.create_bundle())
+
+
+@fcheck([('str:name', None), ('int:value', None)], _TEST_CHECKER)
 def my_helper(name: str, value: int) -> str:
     return f"{name}-{value}"
 
 
-@fcheck([('str | None:name', None)])
+@fcheck([('str | None:name', None)], _TEST_CHECKER)
 def my_optional_helper(name: str | None = None) -> str | None:
     return name
 
 
-@fcheck([('str:name', None), ('int:nonexistent_param', None)])
+@fcheck([('str:name', None), ('int:nonexistent_param', None)], _TEST_CHECKER)
 def helper_unbound(name: str) -> str:
     return name
 
@@ -143,7 +148,7 @@ class ProxyValidatorTest(unittest.TestCase):
             my_helper("test", "not_int")  # type: ignore
 
     def test_fcheck_invalid_format(self) -> None:
-        @fcheck([('invalid_format', None)])
+        @fcheck([('invalid_format', None)], _TEST_CHECKER)
         def bad_helper(name: str) -> str:
             return name
 
@@ -185,9 +190,35 @@ class ProxyValidatorTest(unittest.TestCase):
 
     def test_validate_specs_invalid_item_length(self) -> None:
         with self.assertRaises(ATSValueError):
-            @fcheck([('str:name',)])  # type: ignore
+            @fcheck([('str:name',)], _TEST_CHECKER)  # type: ignore
             def my_bad_func(name):
                 pass
+
+    def test_fcheck_optional_union_variants(self) -> None:
+        '''
+            Verifies optional union parsing handles 'None | str' and 'str|None'.
+
+            :exceptions: None.
+        '''
+        @fcheck([('None | str:first', None), ('str|None:second', None)], _TEST_CHECKER)
+        def helper_union(first: str | None = None, second: str | None = None) -> tuple[str | None, str | None]:
+            return first, second
+
+        self.assertEqual(helper_union(None, None), (None, None))
+        self.assertEqual(helper_union('a', 'b'), ('a', 'b'))
+        with self.assertRaises(ATSTypeError):
+            helper_union(123, 'b')  # type: ignore
+
+    def test_fcheck_missing_checker(self) -> None:
+        '''
+            Verifies fcheck requires an explicit IChecker instance.
+
+            :exceptions: None.
+        '''
+        with self.assertRaises(ATSValueError):
+            fcheck([('str:name', None)], None)  # type: ignore
+        with self.assertRaises(ATSTypeError):
+            fcheck([('str:name', None)], 'not_a_checker')  # type: ignore
 
 
 if __name__ == "__main__":

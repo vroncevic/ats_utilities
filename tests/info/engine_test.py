@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -16,261 +16,143 @@ Copyright
     You should have received a copy of the GNU General Public License along
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Unit tests for InfoManager class.
+    Unit tests for InfoManager engine.
 '''
 
 from __future__ import annotations
 
-import unittest
-from unittest.mock import MagicMock, patch
+from unittest import TestCase, main
 
-from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSAttributeError, ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.info.data import InfoData
 from ats_utilities.info.engine import InfoManager
 from ats_utilities.info.setup.bundle import InfoBundle
-from ats_utilities.info.setup.keys import InfoBundleKeys
-from ats_utilities.info.setup.schema import InfoSchema
 from ats_utilities.info.setup.factory import InfoBundleFactory
+from ats_utilities.info.setup.keys import InfoBundleKeys
+
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
 
-class EngineTest(unittest.TestCase):
+class InfoManagerTest(TestCase):
     '''
-        Defines class EngineTest with attribute(s) and method(s).
-        Tests InfoManager logic.
+        Defines unit tests for InfoManager.
+
+        It defines:
+
+            :methods:
+                | setUp - Prepares default valid InfoBundle.
+                | test_init_valid_and_invalid - Verifies initialization behavior.
+                | test_get_bundle_and_get_info - Verifies bundle and info retrieval.
+                | test_update_bundle_atomic - Verifies valid and invalid bundle updates preserve state.
+                | test_is_initialized_and_str - Verifies status and string representation.
     '''
 
-    def _get_valid_info_data(self) -> dict[str, object]:
-        return {
-            InfoBundleKeys.ATS_NAME: "ats_utilities",
-            InfoBundleKeys.ATS_VERSION: "3.4.7",
-            InfoBundleKeys.ATS_BUILD_DATE: "2026-07-18",
-            InfoBundleKeys.ATS_LICENCE: "GPLv3",
-            InfoBundleKeys.ATS_REPOSITORY: "https://github.com/vroncevic/ats_utilities",
-            InfoBundleKeys.ATS_ORGANIZATION: "vroncevic",
-            InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE: "True",
-            InfoBundleKeys.ATS_LOGO_PATH: "/path/to/logo.png",
-            InfoBundleKeys.ATS_LOG_FILE: "/path/to/run.log",
-            InfoBundleKeys.ATS_INFO_OK: True
+    def setUp(self) -> None:
+        '''
+            Prepares default valid InfoBundle for tests.
+
+            :exceptions: None.
+        '''
+        self.context_bundle = ContextBundleFactory.create_bundle()
+        self.info_cfg = {
+            InfoBundleKeys.ATS_NAME: 'mytool',
+            InfoBundleKeys.ATS_VERSION: '1.0.0',
+            InfoBundleKeys.ATS_LICENCE: 'GPLv3',
+            InfoBundleKeys.ATS_BUILD_DATE: '2026-12-01'
         }
-
-    def _get_bundle(self, context_bundle: ContextBundle) -> InfoBundle:
-        return InfoBundleFactory.create_bundle({
-            "info": self._get_valid_info_data(),
-            "context_bundle": context_bundle
+        self.bundle = InfoBundleFactory.create_bundle({
+            InfoBundleKeys.OPTION_INFO: self.info_cfg,
+            InfoBundleKeys.OPTION_CONTEXT_BUNDLE: self.context_bundle
         })
 
-    def test_init(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        self.assertIsInstance(manager, InfoManager)
+    def test_init_valid_and_invalid(self) -> None:
+        '''
+            Verifies initialization with valid and invalid bundles.
+
+            :exceptions: None.
+        '''
+        manager = InfoManager(self.bundle)
         self.assertTrue(manager.is_initialized())
-
-    def test_init_invalid(self) -> None:
         with self.assertRaises(ATSValueError):
-            InfoManager(None)  # type: ignore
-
+            InfoManager(None)  # type: ignore[arg-type]
         with self.assertRaises(ATSTypeError):
-            InfoManager(object())  # type: ignore
+            InfoManager('invalid')  # type: ignore[arg-type]
 
-    def test_get_context(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        self.assertIs(manager.get_context(), context_bundle)
+    def test_get_bundle_and_get_info(self) -> None:
+        '''
+            Verifies get_bundle and get_info return expected immutable data.
 
-    def test_set_and_get_info(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
+            :exceptions: None.
+        '''
+        manager = InfoManager(self.bundle)
+        self.assertIs(manager.get_bundle(), self.bundle)
+        info = manager.get_info()
+        self.assertEqual(info[InfoBundleKeys.ATS_NAME], 'mytool')
+        self.assertEqual(info[InfoBundleKeys.ATS_VERSION], '1.0.0')
 
-        new_info = {
-            InfoBundleKeys.ATS_NAME: "new_name",
-            InfoBundleKeys.ATS_VERSION: "1.0.0",
-            InfoBundleKeys.ATS_BUILD_DATE: "2026-07-19",
-            InfoBundleKeys.ATS_LICENCE: "MIT",
-            InfoBundleKeys.ATS_REPOSITORY: "https://github.com/vroncevic/new_repo",
-            InfoBundleKeys.ATS_ORGANIZATION: "new_org",
-            InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE: "True",
-            InfoBundleKeys.ATS_LOGO_PATH: "/new/logo.png",
-            InfoBundleKeys.ATS_LOG_FILE: "/new/run.log",
-            InfoBundleKeys.ATS_INFO_OK: True
-        }
+    def test_update_bundle_atomic(self) -> None:
+        '''
+            Verifies failed update_bundle preserves previous valid state and initialization flag.
 
-        manager.set_info(new_info)
-        retrieved = manager.get_info()
-        self.assertEqual(retrieved[InfoBundleKeys.ATS_NAME], "new_name")
-        self.assertEqual(retrieved[InfoBundleKeys.ATS_VERSION], "1.0.0")
-        self.assertEqual(retrieved[InfoBundleKeys.ATS_LOG_FILE], "/new/run.log")
-        self.assertTrue(retrieved[InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE])
-
-        # Test log file None and github infrastructure "False"
-        another_info = new_info.copy()
-        another_info[InfoBundleKeys.ATS_LOG_FILE] = None
-        another_info[InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE] = "False"
-        manager.set_info(another_info)
-        self.assertFalse(manager.use_github)
-
-        # Test github infrastructure as direct boolean to bypass isinstance(val, str)
-        third_info = new_info.copy()
-        third_info[InfoBundleKeys.ATS_LOG_FILE] = "/new/run2.log"
-        third_info[InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE] = False
-        manager.set_info(third_info)
-        self.assertFalse(manager.use_github)
-
-    def test_set_info_invalid(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-
-        # Missing key
-        invalid_info_1 = self._get_valid_info_data().copy()
-        del invalid_info_1[InfoBundleKeys.ATS_NAME]
-        with self.assertRaises(ATSValueError):
-            manager.set_info(invalid_info_1)
-
-        # Null value for required key
-        invalid_info_2 = self._get_valid_info_data().copy()
-        invalid_info_2[InfoBundleKeys.ATS_NAME] = None  # type: ignore
-        with self.assertRaises(ATSValueError):
-            manager.set_info(invalid_info_2)
-
-    def test_dynamic_attributes(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-
-        # Get managed attribute
-        self.assertEqual(manager.name, "ats_utilities")
-        self.assertEqual(manager.version, "3.4.7")
-
-        # Set managed attribute
-        manager.name = "changed_name"
-        self.assertEqual(manager.name, "changed_name")
-        self.assertEqual(bundle.name.name, "changed_name")
-
-    def test_dynamic_attributes_invalid(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-
-        # Get invalid attribute
-        result = manager.invalid_attr
-        self.assertIsNone(result)
-
-    def test_is_initialized(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
+            :exceptions: None.
+        '''
+        manager = InfoManager(self.bundle)
+        self.assertFalse(manager.update_bundle(None))  # type: ignore[arg-type]
         self.assertTrue(manager.is_initialized())
+        self.assertIs(manager.get_bundle(), self.bundle)
 
-        # If we unset a required field, info_ok should refresh to False
-        bundle.name._name = None  # Bypass decorator to set to None
-        manager.refresh_status()
-        self.assertFalse(manager.is_initialized())
-
-    def test_str(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        self.assertIn("InfoManager", str(manager))
-
-    def test_setattr_edge_cases(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-
-        # Set a private/protected attribute on manager itself (starts with '_')
-        manager._some_custom_attr = "hello"
-        self.assertEqual(manager._some_custom_attr, "hello")
-
-        # Replace _components with object() that has no attributes,
-        # then set a managed attribute (e.g. name) to hit component=None branch
-        manager._components = object()
-        with self.assertRaises(ATSAttributeError):
-            manager.name = "new_name"
-
-    def test_get_bundle(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        self.assertIs(manager.get_bundle(), bundle)
-
-    def test_update_bundle(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        
-        # Valid update
-        new_bundle = self._get_bundle(context_bundle)
+        new_bundle = InfoBundle(
+            data=InfoData(
+                name='newtool',
+                version='2.0.0',
+                licence='MIT',
+                build_date='2026',
+                repository=None,
+                organization=None,
+                use_github=False,
+                logo=None,
+                log_file=None,
+                info_ok=True
+            ),
+            context_bundle=self.context_bundle
+        )
         self.assertTrue(manager.update_bundle(new_bundle))
-        self.assertIs(manager.get_bundle(), new_bundle)
+        self.assertEqual(manager.get_info()[InfoBundleKeys.ATS_NAME], 'newtool')
 
-        # Invalid update
-        self.assertFalse(manager.update_bundle("invalid" * 10))  # type: ignore
+    def test_is_initialized_and_str(self) -> None:
+        '''
+            Verifies is_initialized reflects info_ok and __str__ returns string representation.
 
-    def test_is_initialized_false(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        
-        manager._is_initialized = False
+            :exceptions: None.
+        '''
+        incomplete_bundle = InfoBundle(
+            data=InfoData(
+                name='partial',
+                version='1.0.0',
+                licence='GPLv3',
+                build_date='2026',
+                repository=None,
+                organization=None,
+                use_github=False,
+                logo=None,
+                log_file=None,
+                info_ok=False
+            ),
+            context_bundle=self.context_bundle
+        )
+        manager = InfoManager(incomplete_bundle)
         self.assertFalse(manager.is_initialized())
-        
-        manager._is_initialized = True
-        manager._components = None  # type: ignore
-        self.assertFalse(manager.is_initialized())
-
-    def test_refresh_status_none(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        manager._components = None  # type: ignore
-        # Should not raise exception
-        manager.refresh_status()
-
-    def test_refresh_status_info_ok_none(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        # Delete info_ok attribute from bundle
-        object.__delattr__(bundle, InfoBundleKeys.DEPENDENCY_INFO_OK)
-        # Should not raise exception
-        manager.refresh_status()
-
-    def test_get_info_missing_components(self) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        
-        # Set some component to None
-        object.__setattr__(bundle, "logo", None)
-        info = manager.get_info()
-        self.assertNotIn(InfoBundleKeys.ATS_LOGO_PATH, info)
-
-        # Set component attribute to None
-        class DummyLogo:
-            logo = None
-        object.__setattr__(bundle, "logo", DummyLogo())
-        info = manager.get_info()
-        self.assertNotIn(InfoBundleKeys.ATS_LOGO_PATH, info)
-
-        # Required component itself is None
-        object.__setattr__(bundle, "version", None)
-        manager.refresh_status()
-        self.assertFalse(manager.is_initialized())
-
-    @patch("ats_utilities.info.engine.InfoSchema.get_names_of_required_config_keys")
-    def test_refresh_status_required_keys_contains_info_ok(self, mock_get_req_keys: MagicMock) -> None:
-        context_bundle = ContextBundleFactory.create_bundle()
-        bundle = self._get_bundle(context_bundle)
-        manager = InfoManager(bundle)
-        
-        # Force required keys to contain info_ok to trigger the continue branch
-        mock_get_req_keys.return_value = [InfoBundleKeys.DEPENDENCY_INFO_OK]
-        manager.refresh_status()
+        self.assertIn('InfoManager', str(manager))
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == '__main__':
+    main()

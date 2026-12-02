@@ -109,7 +109,7 @@ class TestLoader(unittest.TestCase):
         mock_conf_file_cls.return_value = mock_conf_file
         
         loader = Loader(self.mock_component_bundle)
-        mock_conf_file.__enter__.side_effect = RuntimeError("File reading blocked")
+        mock_conf_file.__enter__.side_effect = OSError("File reading blocked")
 
         # Act
         result = loader.load_configuration()

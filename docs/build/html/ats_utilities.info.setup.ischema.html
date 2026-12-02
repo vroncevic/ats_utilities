@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>ischema.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -64,33 +64,24 @@ See the GNU General Public License for more details.
 You should have received a copy of the GNU General Public License along
 with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
 </dd>
-<dt>Info</dt><dd><p>Defines the abstract class IInfoSchema with method(s).
-Provides an interface for info schema rules, metadata, and constraints.</p>
+<dt>Info</dt><dd><p>Defines the IInfoSchema protocol interface.</p>
 </dd>
 </dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.info.setup.ischema.</span></span><span class="sig-name descname"><span class="pre">IInfoSchema</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Protocol</span></code></p>
-<p>Defines the abstract class IInfoSchema with method(s).
-Provides an interface for info schema rules, metadata, and constraints.</p>
+<p>Defines the IInfoSchema protocol interface for info configuration schema.</p>
 <p>It defines:</p>
 <blockquote>
 <div><dl class="field-list">
 <dt class="field-odd">methods<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">get_config_keys - Returns a sequence of all information config keys.</div>
-<div class="line">is_registered_config_key - Checks if the key name is a registered config key.</div>
-<div class="line">get_config_keys_to_dependency_keys - Returns mapping of all config keys to their dependency keys.</div>
-<div class="line">get_optional_config_keys - Returns a sequence of all optional keys.</div>
-<div class="line">is_optional_config_key - Checks if the key name is an optional key.</div>
-<div class="line">is_required_config_key - Checks if the key name is a required key.</div>
-<div class="line">get_required_config_keys - Returns a sequence of all required keys.</div>
-<div class="line">get_name_of_config_key - Returns the dependency key for the given config key.</div>
-<div class="line">get_names_of_optional_config_keys - Returns a sequence of all optional keys names.</div>
-<div class="line">get_names_of_required_config_keys - Returns a sequence of all required keys names.</div>
-<div class="line">get_all_names_config_keys - Returns a sequence of all config keys names.</div>
-<div class="line">get_config_key_to_type - Returns mapping of all config keys to their types.</div>
+<div class="line">get_config_keys - Returns all registered configuration keys.</div>
+<div class="line">get_required_config_keys - Returns all required configuration keys.</div>
+<div class="line">is_optional_config_key - Checks whether a key is optional.</div>
+<div class="line">get_field_name - Returns the InfoData field name for a config key.</div>
+<div class="line">get_config_keys_to_field_names - Returns mapping of config keys to field names.</div>
 </div>
 </dd>
 </dl>
@@ -111,145 +102,62 @@ Provides an interface for info schema rules, metadata, and constraints.</p>
 <dd></dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_all_names_config_keys">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_all_names_config_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_all_names_config_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_all_names_config_keys" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a sequence of all config keys names.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The sequence of all config keys names.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_config_key_to_type">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_config_key_to_type</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">mappingproxy</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">type</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_config_key_to_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_key_to_type" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a mapping of all config keys to their types.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The mapping of all config keys to their types.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_config_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_config_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a sequence of all information keys.</p>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_config_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_config_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys" title="Link to this definition">¶</a></dt>
+<dd><p>Returns all registered information configuration keys.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The sequence of all keys.</p>
+<dd class="field-odd"><p>Tuple of all registered configuration keys.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys_to_dependency_keys">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_config_keys_to_dependency_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">mappingproxy</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_config_keys_to_dependency_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys_to_dependency_keys" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a mapping of all config keys to their dependency keys.</p>
+<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys_to_field_names">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_config_keys_to_field_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">mappingproxy</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_config_keys_to_field_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys_to_field_names" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the immutable mapping of configuration keys to InfoData field names.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The mapping of all config keys to their dependency keys.</p>
+<dd class="field-odd"><p>Mapping of configuration keys to field names.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_name_of_config_key">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_name_of_config_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_name_of_config_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_name_of_config_key" title="Link to this definition">¶</a></dt>
-<dd><p>Returns the dependency key for the given config key.</p>
+<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_field_name">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_field_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">config_key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_field_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_field_name" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the InfoData field name corresponding to a configuration key.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>config_key</strong> – The config key.</p>
+<dd class="field-odd"><p><strong>config_key</strong> – The configuration key.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The dependency key.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_names_of_optional_config_keys">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_names_of_optional_config_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_names_of_optional_config_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_names_of_optional_config_keys" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a sequence of all optional config keys names.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The sequence of all optional config keys names.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_names_of_required_config_keys">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_names_of_required_config_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_names_of_required_config_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_names_of_required_config_keys" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a sequence of all required config keys names.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The sequence of all required config keys names.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_optional_config_keys">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_optional_config_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_optional_config_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_optional_config_keys" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a sequence of all optional keys.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The sequence of all optional keys.</p>
+<dd class="field-even"><p>The corresponding InfoData field name.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.get_required_config_keys">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_required_config_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_required_config_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_required_config_keys" title="Link to this definition">¶</a></dt>
-<dd><p>Returns a sequence of all required keys.</p>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_required_config_keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.get_required_config_keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_required_config_keys" title="Link to this definition">¶</a></dt>
+<dd><p>Returns all required information configuration keys.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The sequence of all required keys.</p>
+<dd class="field-odd"><p>Tuple of required configuration keys.</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.is_optional_config_key">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_optional_config_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.is_optional_config_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.is_optional_config_key" title="Link to this definition">¶</a></dt>
-<dd><p>Checks if the key name is an optional key.</p>
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_optional_config_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.is_optional_config_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.is_optional_config_key" title="Link to this definition">¶</a></dt>
+<dd><p>Checks whether the given key name is an optional configuration key.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>key</strong> – The name of the key to check.</p>
+<dd class="field-odd"><p><strong>name</strong> – The configuration key name to check.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if key name is an optional key, otherwise False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.is_registered_config_key">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_registered_config_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.is_registered_config_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.is_registered_config_key" title="Link to this definition">¶</a></dt>
-<dd><p>Checks if the key name is a registered config key.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>name</strong> – The name of the key to check.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if key name is a registered config key, otherwise False.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.info.setup.ischema.IInfoSchema.is_required_config_key">
-<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">is_required_config_key</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/ischema.html#IInfoSchema.is_required_config_key"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.ischema.IInfoSchema.is_required_config_key" title="Link to this definition">¶</a></dt>
-<dd><p>Checks if the key name is a required key.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>key</strong> – The name of the key to check.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>True if key name is a required key, otherwise False.</p>
+<dd class="field-even"><p>True if optional, False otherwise.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -273,18 +181,11 @@ Provides an interface for info schema rules, metadata, and constraints.</p>
 <li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema._abc_impl"><code class="docutils literal notranslate"><span class="pre">IInfoSchema._abc_impl</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema._is_protocol"><code class="docutils literal notranslate"><span class="pre">IInfoSchema._is_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema._is_runtime_protocol"><code class="docutils literal notranslate"><span class="pre">IInfoSchema._is_runtime_protocol</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_all_names_config_keys"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_all_names_config_keys()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_key_to_type"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_config_key_to_type()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_config_keys()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys_to_dependency_keys"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_config_keys_to_dependency_keys()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_name_of_config_key"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_name_of_config_key()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_names_of_optional_config_keys"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_names_of_optional_config_keys()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_names_of_required_config_keys"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_names_of_required_config_keys()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_optional_config_keys"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_optional_config_keys()</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_config_keys_to_field_names"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_config_keys_to_field_names()</span></code></a></li>
+<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_field_name"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_field_name()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.get_required_config_keys"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.get_required_config_keys()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.is_optional_config_key"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.is_optional_config_key()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.is_registered_config_key"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.is_registered_config_key()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.info.setup.ischema.IInfoSchema.is_required_config_key"><code class="docutils literal notranslate"><span class="pre">IInfoSchema.is_required_config_key()</span></code></a></li>
 </ul>
 </li>
 </ul>

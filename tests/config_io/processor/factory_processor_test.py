@@ -44,33 +44,18 @@ class TestConfigProcessorFactory(unittest.TestCase):
         with self.assertRaises(Exception):
             ConfigProcessorFactory.get_processor_class(".invalid_ext")
 
-    def test_create_from_extension_with_injected_processor(self) -> None:
-        """Test that create_from_extension immediately returns an injected processor."""
-        with patch("ats_utilities.config_io.processor.factory_processor.validate_component") as mock_validate:
-            result = ConfigProcessorFactory.create_from_extension(
-                processor=self.mock_processor
-            )
-            mock_validate.assert_called_once_with(
-                instance=self.mock_processor,
-                expected_class=IConfigProcessor,
-                exc_context='config_processor_factory::create_from_extension(...)',
-                exc_message='the provided processor must implement IConfigProcessor'
-            )
-            self.assertEqual(result, self.mock_processor)
-
     @patch("ats_utilities.config_io.processor.factory_processor.validate_component")
     @patch("ats_utilities.config_io.processor.factory_processor.make_component")
     def test_create_from_extension_builds_new_component(
         self, mock_make: MagicMock, mock_validate: MagicMock
     ) -> None:
-        """Test create_from_extension builds a fresh component when processor is None."""
+        """Test create_from_extension builds a fresh component for the given extension and scheme."""
         mock_resolved_instance = MagicMock(spec=JSONProcessor)
         mock_make.return_value = mock_resolved_instance
         self.mock_scheme.__len__.return_value = 1
         result = ConfigProcessorFactory.create_from_extension(
             extension=".json",
-            scheme=self.mock_scheme,
-            processor=None
+            scheme=self.mock_scheme
         )
         mock_make.assert_called_once_with(
             passed_obj=None,
@@ -85,12 +70,6 @@ class TestConfigProcessorFactory(unittest.TestCase):
         )
         self.assertEqual(result, mock_resolved_instance)
 
-    def test_create_from_file_path_with_injected_processor(self) -> None:
-        """Test create_from_file_path immediately proxies if a processor is supplied."""
-        with patch.object(ConfigProcessorFactory, "create_from_extension") as mock_create_ext:
-            ConfigProcessorFactory.create_from_file_path(processor=self.mock_processor)
-            mock_create_ext.assert_called_once_with(processor=self.mock_processor)
-
     @patch("ats_utilities.config_io.processor.factory_processor.check_file_exists")
     @patch.object(ConfigProcessorFactory, "create_from_extension")
     def test_create_from_file_path_resolves_suffix(
@@ -100,8 +79,7 @@ class TestConfigProcessorFactory(unittest.TestCase):
         file_path = "/path/to/config.yaml"
         ConfigProcessorFactory.create_from_file_path(
             file_path=file_path,
-            scheme=self.mock_scheme,
-            processor=None
+            scheme=self.mock_scheme
         )
         mock_check_exists.assert_called_once_with(
             file_path,
@@ -110,8 +88,7 @@ class TestConfigProcessorFactory(unittest.TestCase):
         )
         mock_create_ext.assert_called_once_with(
             extension=".yaml",
-            scheme=self.mock_scheme,
-            processor=None
+            scheme=self.mock_scheme
         )
 
 

@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -36,6 +36,7 @@ from ats_utilities.config_io.setup.options import ConfigIOBundleOptions
 from ats_utilities.info.engine import InfoManager
 from ats_utilities.info.imanager import IInfoManager
 from ats_utilities.info.setup.factory import InfoBundleFactory
+from ats_utilities.info.setup.keys import InfoBundleKeys
 from ats_utilities.info.setup.options import InfoBundleOptions
 from ats_utilities.option.engine import OptionManager
 from ats_utilities.option.imanager import IOptionManager
@@ -52,10 +53,10 @@ from ats_utilities.generation.setup.options import GeneratorBundleOptions
 from ats_utilities.utils.dicts import get_first_available
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -104,16 +105,18 @@ class BaseBundleFactory:
         config_data: dict[str, object] = config_loader.load_configuration()
         log_file: str = get_first_available(config_data, ('ats_log_path', 'ats_log_file'))
 
-        if log_file and hasattr(context_bundle.logger, 'set_log_file'):
-            context_bundle.logger.set_log_file(log_file)
+        if log_file:
+            context_bundle.logger.configure_output(log_file=log_file)
+
+        logo_path: object = config_data.get(InfoBundleKeys.ATS_LOGO_PATH)
+        if isinstance(logo_path, str) and logo_path:
+            config_data[InfoBundleKeys.ATS_LOGO_PATH] = f'{dirname(info_file)}/{logo_path}'
 
         info_manager: IInfoManager = InfoManager(
             own=InfoBundleFactory.create_bundle(
                 options=InfoBundleOptions(info=config_data, context_bundle=context_bundle)
             )
         )
-        logo_path: str = info_manager.logo
-        info_manager.logo = f'{dirname(info_file)}/{logo_path}'
 
         splash_manager: ISplashManager = SplashManager(
             own=SplashBundleFactory.create_bundle(
@@ -133,8 +136,7 @@ class BaseBundleFactory:
             )
         ) if use_generator else None
 
-        if hasattr(context_bundle.logger, 'stop_buffering'):
-            context_bundle.logger.stop_buffering()
+        context_bundle.logger.configure_output(stop_buffering=True)
 
         return BaseBundleRegistry.create_bundle(
             BaseBundleDependencies(

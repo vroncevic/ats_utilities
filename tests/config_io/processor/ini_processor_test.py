@@ -29,9 +29,9 @@ class TestINIProcessor(unittest.TestCase):
 
     def test_initialization_without_scheme(self) -> None:
         """Test instantiation with no validation scheme provided."""
-        processor = INIProcessor()
+        processor = INIProcessor({})
         self.assertIsInstance(processor._config, ConfigParser)
-        self.assertIsNone(processor._scheme)
+        self.assertEqual(processor._scheme, {})
 
     def test_initialization_with_scheme(self) -> None:
         """Test instantiation with an explicit validation scheme."""
@@ -59,7 +59,7 @@ class TestINIProcessor(unittest.TestCase):
 
     def test_deserialize_catches_parsing_errors(self) -> None:
         """Test that deserialization returns False on bad content formats."""
-        processor = INIProcessor()
+        processor = INIProcessor({})
         bad_content = "not_a_section_error = true\n"  # Missing initial section header
         
         success = processor.deserialize(bad_content)
@@ -75,7 +75,7 @@ class TestINIProcessor(unittest.TestCase):
 
     def test_serialize_formats_correctly(self) -> None:
         """Test that serialize exports inner config structure into structured text strings."""
-        processor = INIProcessor()
+        processor = INIProcessor({})
         processor._config.add_section("database")
         processor._config.set("database", "user", "admin")
         
@@ -86,7 +86,7 @@ class TestINIProcessor(unittest.TestCase):
     @patch("configparser.ConfigParser.write")
     def test_serialize_handles_exceptions_safely(self, mock_write: MagicMock) -> None:
         """Test that serialize swallows operational exceptions safely and returns an empty string."""
-        processor = INIProcessor()
+        processor = INIProcessor({})
         mock_write.side_effect = ConfigParserError("Simulated writer block error")
         
         output = processor.serialize()
@@ -94,7 +94,7 @@ class TestINIProcessor(unittest.TestCase):
 
     def test_update_data_with_no_scheme(self) -> None:
         """Test updating data returns False immediately if there is no scheme present."""
-        processor = INIProcessor(scheme=None)
+        processor = INIProcessor(scheme={})
         success = processor.update_data({"key": "value"})
         self.assertFalse(success)
 
@@ -115,17 +115,18 @@ class TestINIProcessor(unittest.TestCase):
         processor = INIProcessor(scheme=self.sample_scheme)
         processor.deserialize(self.valid_ini_content)
 
-        # Force validation to fail to check transaction isolation integrity
-        with patch.object(processor, 'validate_by_scheme', return_value=False):
+        with patch(
+            'ats_utilities.config_io.processor.ini_processor.SchemeValidator.validate_ini',
+            return_value=False
+        ):
             success = processor.update_data({"ats_version": "9.9.9"})
-            
+
             self.assertFalse(success)
-            # Verify the value was rolled back to its initial state
             self.assertEqual(processor._config.get("ats_info", "ats_version"), "1.0.0")
 
     def test_to_dict_empty_config(self) -> None:
         """Test that to_dict returns an empty dictionary when no sections are populated."""
-        processor = INIProcessor()
+        processor = INIProcessor({})
         self.assertEqual(processor.to_dict(), {})
 
     def test_to_dict_with_scheme(self) -> None:
@@ -143,24 +144,12 @@ class TestINIProcessor(unittest.TestCase):
 
     def test_to_dict_without_scheme(self) -> None:
         """Test dictionary mapping falls back onto exporting the first section if no scheme exists."""
-        processor = INIProcessor(scheme=None)
+        processor = INIProcessor(scheme={})
         processor.deserialize("[first_sec]\nkey1 = val1\nkey2 = val2\n[second_sec]\nkey3 = val3")
 
         result_dict = processor.to_dict()
         # Should cleanly collect items from 'first_sec' only
         self.assertEqual(result_dict, {"key1": "val1", "key2": "val2"})
-
-    def test_validate_by_scheme_without_scheme(self) -> None:
-        """Test that validation returns True by default when scheme is None."""
-        processor = INIProcessor(scheme=None)
-        self.assertTrue(processor.validate_by_scheme())
-
-    def test_validate_by_scheme_missing_options(self) -> None:
-        """Test validation tracking when a matching section exists but missing target option keys."""
-        processor = INIProcessor(scheme={"missing_key": "ats_info"})
-        processor.deserialize("[ats_info]\nats_name = test_app")
-        
-        self.assertFalse(processor.validate_by_scheme())
 
     def test_update_data_creates_missing_section(self) -> None:
         """Test update_data creates missing section if not in config."""
@@ -205,24 +194,10 @@ class TestINIProcessor(unittest.TestCase):
         self.assertEqual(result["flat_key"], "flat_val")
         self.assertEqual(result["missing_flat"], "")
 
-    def test_validate_by_scheme_missing_section(self) -> None:
-        """Test validate_by_scheme returns False if section is missing."""
-        processor = INIProcessor(scheme=self.sample_scheme)
-        # connection section is missing
-        processor.deserialize("[ats_info]\nats_name = test\nats_version = 1.0.0")
-        self.assertFalse(processor.validate_by_scheme())
-
-    def test_validate_by_scheme_missing_flat_key(self) -> None:
-        """Test validate_by_scheme returns False if flat key is missing in all sections."""
-        flat_scheme = {"flat_key": ""}
-        processor = INIProcessor(scheme=flat_scheme)
-        processor.deserialize("[sec1]\nkey1 = val1\n")
-        self.assertFalse(processor.validate_by_scheme())
-
     @patch("ats_utilities.config_io.processor.ini_processor.to_str")
     def test_string_representation(self, mock_to_str: MagicMock) -> None:
         """Test that __str__ structural serialization targets generic class converters."""
-        processor = INIProcessor()
+        processor = INIProcessor({})
         mock_to_str.return_value = "INIProcessor{sections=[]}"
 
         result = str(processor)

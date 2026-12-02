@@ -13,6 +13,7 @@ Submodules
    ats_utilities.config_io.processor.ifactory_processor
    ats_utilities.config_io.processor.ini_processor
    ats_utilities.config_io.processor.json_processor
+   ats_utilities.config_io.processor.scheme_validator
    ats_utilities.config_io.processor.xml_processor
    ats_utilities.config_io.processor.yaml_processor
 

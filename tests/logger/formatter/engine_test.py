@@ -2,7 +2,8 @@
 
 import unittest
 
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.logger.formatter.engine import LogFormatter
 from ats_utilities.logger.formatter.iformatter import ILogFormatter
 
@@ -12,7 +13,7 @@ class TestLogFormatter(unittest.TestCase):
 
     def test_initialization_defaults(self):
         """Test initializing with None values sets standard defaults."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
 
         self.assertEqual(formatter.get_format(), LogFormatter.DEFAULT_LOG_FORMAT)
         self.assertEqual(formatter.get_date_format(), LogFormatter.DEFAULT_LOG_DATEFMT)
@@ -45,7 +46,7 @@ class TestLogFormatter(unittest.TestCase):
 
     def test_set_and_get_format_success(self):
         """Test setting and retrieving a valid log format string."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
         new_format = "[%(asctime)s] %(message)s"
 
         formatter.set_format(new_format)
@@ -53,28 +54,28 @@ class TestLogFormatter(unittest.TestCase):
 
     def test_set_format_none_raises_exception(self):
         """Test setting format to None raises ATSValueError."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
 
         with self.assertRaises(ATSValueError):
             formatter.set_format(None)  # type: ignore
 
     def test_set_format_invalid_type(self):
         """Test setting format to a non-string value raises ATSTypeError."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
 
         with self.assertRaises(ATSTypeError):
             formatter.set_format(100)  # type: ignore
 
     def test_set_format_empty_string(self):
         """Test setting format to an empty string raises ATSValueError."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
 
         with self.assertRaises(ATSValueError):
             formatter.set_format("")
 
     def test_set_and_get_date_format_success(self):
         """Test setting and retrieving a valid date format string."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
         new_date_format = "%Y/%m/%d %H:%M"
 
         formatter.set_date_format(new_date_format)
@@ -82,33 +83,33 @@ class TestLogFormatter(unittest.TestCase):
 
     def test_set_date_format_none_raises_exception(self):
         """Test setting date format to None raises ATSValueError."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
 
         with self.assertRaises(ATSValueError):
             formatter.set_date_format(None)  # type: ignore
 
     def test_set_date_format_invalid_type(self):
         """Test setting date format to a non-string value raises ATSTypeError."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
 
         with self.assertRaises(ATSTypeError):
             formatter.set_date_format(["invalid_type"])  # type: ignore
 
     def test_set_date_format_empty_string(self):
         """Test setting date format to an empty string raises ATSValueError."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
 
         with self.assertRaises(ATSValueError):
             formatter.set_date_format("")
 
     def test_protocol_conformance(self):
         """Test if LogFormatter satisfies the ILogFormatter protocol."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
         self.assertIsInstance(formatter, ILogFormatter)
 
     def test_string_representation(self):
         """Test __str__ output via to_str helper."""
-        formatter = LogFormatter(log_format=None, log_datefmt=None)
+        formatter = LogFormatter(log_format=LogFormatter.DEFAULT_LOG_FORMAT, log_datefmt=LogFormatter.DEFAULT_LOG_DATEFMT)
         result = str(formatter)
 
         self.assertIsInstance(result, str)

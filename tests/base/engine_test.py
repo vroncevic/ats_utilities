@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -31,7 +31,8 @@ from ats_utilities.info.imanager import IInfoManager
 from ats_utilities.option.imanager import IOptionManager
 from ats_utilities.splash.imanager import ISplashManager
 from ats_utilities.generation.imanager import IGeneratorManager
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 
 class ConcreteBase(Base):
@@ -71,18 +72,18 @@ class TestBaseEngine(unittest.TestCase):
         """Test successful initialization and readiness flags when the generator is enabled."""
         base_instance = ConcreteBase(self.mock_bundle)
 
-        self.assertEqual(base_instance.get_context(), self.mock_context)
+        self.assertEqual(base_instance.get_bundle().context_bundle, self.mock_context)
         self.assertTrue(base_instance.is_initialized())
-        self.assertEqual(base_instance._generation_manager, self.mock_generation_manager)
+        self.assertEqual(base_instance.get_bundle().generation_manager, self.mock_generation_manager)
 
     def test_initialization_success_without_generator(self, mock_val: MagicMock) -> None:
         """Test successful initialization and readiness flags when the generator is None."""
         self.mock_bundle.generation_manager = None
         base_instance = ConcreteBase(self.mock_bundle)
 
-        self.assertEqual(base_instance.get_context(), self.mock_context)
+        self.assertEqual(base_instance.get_bundle().context_bundle, self.mock_context)
         self.assertTrue(base_instance.is_initialized())
-        self.assertIsNone(base_instance._generation_manager)
+        self.assertIsNone(base_instance.get_bundle().generation_manager)
 
     def test_initialization_fails_when_component_uninitialized(self, mock_val: MagicMock) -> None:
         """Test that if any sub-component is uninitialized, the engine reports uninitialized."""
@@ -130,7 +131,7 @@ class TestBaseEngine(unittest.TestCase):
 
         mock_val.validate.side_effect = None
         self.assertTrue(base_instance.update_bundle(new_bundle))
-        self.assertEqual(base_instance._info_manager, new_info_manager)
+        self.assertEqual(base_instance.get_bundle().info_manager, new_info_manager)
 
     def test_update_bundle_failure(self, mock_val: MagicMock) -> None:
         """Test update_bundle failure when validation fails."""

@@ -4,7 +4,7 @@
 Module
     ischema.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -16,21 +16,19 @@ Copyright
     You should have received a copy of the GNU General Public License along
     with this program. If not, see <http://www.gnu.org/licenses/>.
 Info
-    Defines the abstract class IInfoSchema with method(s).
-    Provides an interface for info schema rules, metadata, and constraints.
+    Defines the IInfoSchema protocol interface.
 '''
 
 from __future__ import annotations
 
-from collections.abc import Sequence
 from types import MappingProxyType
 from typing import Protocol, runtime_checkable
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -39,133 +37,56 @@ __status__ = 'Development'
 @runtime_checkable
 class IInfoSchema(Protocol):
     '''
-        Defines the abstract class IInfoSchema with method(s).
-        Provides an interface for info schema rules, metadata, and constraints.
+        Defines the IInfoSchema protocol interface for info configuration schema.
 
         It defines:
 
             :methods:
-                | get_config_keys - Returns a sequence of all information config keys.
-                | is_registered_config_key - Checks if the key name is a registered config key.
-                | get_config_keys_to_dependency_keys - Returns mapping of all config keys to their dependency keys.
-                | get_optional_config_keys - Returns a sequence of all optional keys.
-                | is_optional_config_key - Checks if the key name is an optional key.
-                | is_required_config_key - Checks if the key name is a required key.
-                | get_required_config_keys - Returns a sequence of all required keys.
-                | get_name_of_config_key - Returns the dependency key for the given config key.
-                | get_names_of_optional_config_keys - Returns a sequence of all optional keys names.
-                | get_names_of_required_config_keys - Returns a sequence of all required keys names.
-                | get_all_names_config_keys - Returns a sequence of all config keys names.
-                | get_config_key_to_type - Returns mapping of all config keys to their types.
+                | get_config_keys - Returns all registered configuration keys.
+                | get_required_config_keys - Returns all required configuration keys.
+                | is_optional_config_key - Checks whether a key is optional.
+                | get_field_name - Returns the InfoData field name for a config key.
+                | get_config_keys_to_field_names - Returns mapping of config keys to field names.
     '''
 
     @classmethod
-    def get_config_keys(cls) -> Sequence[str]:
+    def get_config_keys(cls) -> tuple[str, ...]:
         '''
-            Returns a sequence of all information keys.
+            Returns all registered information configuration keys.
 
-            :return: The sequence of all keys.
+            :return: Tuple of all registered configuration keys.
         '''
-
 
     @classmethod
-    def is_registered_config_key(cls, name: str) -> bool:
+    def get_required_config_keys(cls) -> tuple[str, ...]:
         '''
-            Checks if the key name is a registered config key.
+            Returns all required information configuration keys.
 
-            :param name: The name of the key to check.
-            :return: True if key name is a registered config key, otherwise False.
+            :return: Tuple of required configuration keys.
         '''
-
 
     @classmethod
-    def get_config_keys_to_dependency_keys(cls) -> MappingProxyType[str, str]:
+    def is_optional_config_key(cls, name: str) -> bool:
         '''
-            Returns a mapping of all config keys to their dependency keys.
+            Checks whether the given key name is an optional configuration key.
 
-            :return: The mapping of all config keys to their dependency keys.
+            :param name: The configuration key name to check.
+            :return: True if optional, False otherwise.
         '''
-
 
     @classmethod
-    def get_optional_config_keys(cls) -> Sequence[str]:
+    def get_field_name(cls, config_key: str) -> str:
         '''
-            Returns a sequence of all optional keys.
+            Returns the InfoData field name corresponding to a configuration key.
 
-            :return: The sequence of all optional keys.
+            :param config_key: The configuration key.
+            :return: The corresponding InfoData field name.
         '''
-
 
     @classmethod
-    def is_optional_config_key(cls, key: str) -> bool:
+    def get_config_keys_to_field_names(cls) -> MappingProxyType[str, str]:
         '''
-            Checks if the key name is an optional key.
+            Returns the immutable mapping of configuration keys to InfoData field names.
 
-            :param key: The name of the key to check.
-            :return: True if key name is an optional key, otherwise False.
-        '''
-
-
-    @classmethod
-    def is_required_config_key(cls, key: str) -> bool:
-        '''
-            Checks if the key name is a required key.
-
-            :param key: The name of the key to check.
-            :return: True if key name is a required key, otherwise False.
-        '''
-
-
-    @classmethod
-    def get_required_config_keys(cls) -> Sequence[str]:
-        '''
-            Returns a sequence of all required keys.
-
-            :return: The sequence of all required keys.
-        '''
-
-
-    @classmethod
-    def get_name_of_config_key(cls, config_key: str) -> str:
-        '''
-            Returns the dependency key for the given config key.
-
-            :param config_key: The config key.
-            :return: The dependency key.
-        '''
-
-
-    @classmethod
-    def get_names_of_optional_config_keys(cls) -> Sequence[str]:
-        '''
-            Returns a sequence of all optional config keys names.
-
-            :return: The sequence of all optional config keys names.
-        '''
-
-
-    @classmethod
-    def get_names_of_required_config_keys(cls) -> Sequence[str]:
-        '''
-            Returns a sequence of all required config keys names.
-
-            :return: The sequence of all required config keys names.
-        '''
-
-
-    @classmethod
-    def get_all_names_config_keys(cls) -> Sequence[str]:
-        '''
-            Returns a sequence of all config keys names.
-
-            :return: The sequence of all config keys names.
-        '''
-
-
-    @classmethod
-    def get_config_key_to_type(cls) -> MappingProxyType[str, type]:
-        '''
-            Returns a mapping of all config keys to their types.
-
-            :return: The mapping of all config keys to their types.
+            :return: Mapping of configuration keys to field names.
         '''

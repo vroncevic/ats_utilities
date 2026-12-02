@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -30,13 +30,13 @@ from ats_utilities.checker.reporter.data import CheckReporterData
 from ats_utilities.checker.reporter.data_validator import CheckReporterDataValidator
 from ats_utilities.utils.reflection import to_str
 from ats_utilities.validation.check_type import istype
-from ats_utilities.validation.check_value import not_empty
+from ats_utilities.validation.check_value import not_empty, not_none
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -65,27 +65,21 @@ class CheckReporter:
     })
     _message_provider: Mapping[str, str]
 
-    def __init__(self, message_provider: Mapping[str, str] | None = None) -> None:
+    def __init__(self, message_provider: Mapping[str, str]) -> None:
         '''
             Initializes the check reporter.
 
-            :param message_provider: Optional mapping with string keys and string values
-                                     that are used to build the final message report | None.
+            :param message_provider: Mapping with string keys and string values
+                                     used to build the final message report.
             :exceptions:
+                | ATSValueError: The message provider must be provided and not empty.
                 | ATSTypeError:  The message provider must be a mapping.
-                | ATSValueError: The message provider must not be empty.
         '''
-        if message_provider is not None:
-            ctx: str = 'check_reporter::init(...)'
-            msg_param_istype: str = 'the message provider must be a mapping'
-            msg_param_empty: str = 'the message provider must not be empty'
-
-            istype(message_provider, Mapping, ctx, msg_param_istype)
-            not_empty(message_provider, ctx, msg_param_empty)
-
-            self._message_provider = MappingProxyType(message_provider)
-        else:
-            self._message_provider = self.DEFAULT_MESSAGES
+        ctx: str = 'check_reporter::init(...)'
+        not_none(message_provider, ctx, 'the message provider must be provided')
+        istype(message_provider, Mapping, ctx, 'the message provider must be a mapping')
+        not_empty(message_provider, ctx, 'the message provider must not be empty')
+        self._message_provider = MappingProxyType(message_provider)
 
     def build_message(self, data: CheckReporterData) -> str:
         '''
@@ -100,7 +94,7 @@ class CheckReporter:
                 |                respective types.
         '''
         CheckReporterDataValidator.validate(data)
-        message: str = data.context
+        parts: list[str] = [data.context]
         err_set: set[int] = set(data.err_indices)
 
         param_fmt: str = self._message_provider.get(
@@ -117,15 +111,15 @@ class CheckReporter:
         )
 
         for i, (pname, ptype, inst) in enumerate(data.parameters_meta):
-            message += param_fmt.format(pname=pname, ptype=ptype, inst=hex(id(inst)))
+            parts.append(param_fmt.format(pname=pname, ptype=ptype, inst=hex(id(inst))))
 
             if i in err_set:
-                message += wrong_type_msg
+                parts.append(wrong_type_msg)
 
         if data.is_fmt_err:
-            message += fmt_err_msg
+            parts.append(fmt_err_msg)
 
-        return message
+        return ''.join(parts)
 
     def __str__(self) -> str:
         '''

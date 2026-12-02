@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    expose.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -62,14 +62,13 @@
 
 <span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.info.setup.keys</span> <span class="kn">import</span> <span class="n">InfoBundleKeys</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.dicts</span> <span class="kn">import</span> <span class="n">is_present_required_key</span>
+<span class="kn">from</span> <span class="nn">ats_utilities.utils.dicts</span> <span class="kn">import</span> <span class="n">is_present_key</span><span class="p">,</span> <span class="n">is_present_required_key</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -85,206 +84,47 @@
 <span class="sd">        It defines:</span>
 
 <span class="sd">            :methods:</span>
-<span class="sd">                | get_name - Returns the name of the application from the config.</span>
-<span class="sd">                | get_version - Returns the version of the application from the config.</span>
-<span class="sd">                | get_build_date - Returns the build date of the application from the config.</span>
-<span class="sd">                | get_licence - Returns the licence of the application from the config.</span>
-<span class="sd">                | get_repository - Returns the repository of the application from the config.</span>
-<span class="sd">                | get_organization - Returns the organization of the application from the config.</span>
-<span class="sd">                | get_use_github_infrastructure - Returns the use github infrastructure of the application from the config.</span>
-<span class="sd">                | get_logo_path - Returns the logo path of the application from the config.</span>
-<span class="sd">                | get_log_file - Returns the log file of the application from the config.</span>
-<span class="sd">                | get_info_ok - Returns the info ok of the application from the config.</span>
+<span class="sd">                | get_required - Returns a required property value from config mapping.</span>
+<span class="sd">                | get_optional - Returns an optional property value or default from config mapping.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
 
-<div class="viewcode-block" id="InfoExpose.get_name">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_name">[docs]</a>
+<div class="viewcode-block" id="InfoExpose.get_required">
+<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_required">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_name</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">get_required</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the name of the application from the config.</span>
+<span class="sd">            Returns a required property value from the configuration mapping.</span>
 
 <span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The name of the application if defined.</span>
+<span class="sd">            :param key: The configuration key to extract.</span>
+<span class="sd">            :return: The value associated with key.</span>
 <span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_NAME is not present in config.</span>
+<span class="sd">                | ATSValueError: The key is not present in config.</span>
+<span class="sd">                | ATSTypeError:  Invalid config or key type.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_name(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_required(...)&#39;</span>
+        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
+        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span></div>
 
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_NAME</span><span class="p">)</span></div>
 
-
-<div class="viewcode-block" id="InfoExpose.get_version">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_version">[docs]</a>
+<div class="viewcode-block" id="InfoExpose.get_optional">
+<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_optional">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_version</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">get_optional</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span> <span class="n">key</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">default</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the version of the application from the config.</span>
+<span class="sd">            Returns an optional property value from the configuration mapping.</span>
 
 <span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The version of the application if defined.</span>
+<span class="sd">            :param key: The configuration key to extract.</span>
+<span class="sd">            :param default: Fallback value when key is absent (default: None).</span>
+<span class="sd">            :return: The value associated with key, or default if absent.</span>
 <span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_VERSION is not present in config.</span>
+<span class="sd">                | ATSTypeError: Invalid config or key type.</span>
 <span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_version(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_VERSION</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_VERSION</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_VERSION</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoExpose.get_build_date">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_build_date">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_build_date</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the build date of the application from the config.</span>
-
-<span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The build date of the application if defined.</span>
-<span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_BUILD_DATE is not present in config.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_build_date(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoExpose.get_licence">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_licence">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_licence</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the licence of the application from the config.</span>
-
-<span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The licence of the application if defined.</span>
-<span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_LICENCE is not present in config.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_licence(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LICENCE</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LICENCE</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LICENCE</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoExpose.get_repository">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_repository">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_repository</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the repository of the application from the config.</span>
-
-<span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The repository of the application if defined.</span>
-<span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_REPOSITORY is not present in config.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_repository(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_REPOSITORY</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoExpose.get_organization">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_organization">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_organization</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the organization of the application from the config.</span>
-
-<span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The organization of the application if defined.</span>
-<span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_ORGANIZATION is not present in config.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_organization(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_ORGANIZATION</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoExpose.get_use_github_infrastructure">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_use_github_infrastructure">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_use_github_infrastructure</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the use github infrastructure of the application from the config.</span>
-
-<span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The use github infrastructure of the application if defined.</span>
-<span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_USE_GITHUB_INFRASTRUCTURE is not present in config.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_use_github_infrastructure(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_USE_GITHUB_INFRASTRUCTURE</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoExpose.get_logo_path">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_logo_path">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_logo_path</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the logo path of the application from the config.</span>
-
-<span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The logo path of the application if defined.</span>
-<span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_LOGO_PATH is not present in config.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_logo_path(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOGO_PATH</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoExpose.get_log_file">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_log_file">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_log_file</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the log file of the application from the config.</span>
-
-<span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The log file of the application if defined.</span>
-<span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_LOG_FILE is not present in config.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_log_file(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_LOG_FILE</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="InfoExpose.get_info_ok">
-<a class="viewcode-back" href="../../../../ats_utilities.info.setup.expose.html#ats_utilities.info.setup.expose.InfoExpose.get_info_ok">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_info_ok</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Returns the info ok of the application from the config.</span>
-
-<span class="sd">            :param config: The configuration mapping.</span>
-<span class="sd">            :return: The info ok of the application if defined.</span>
-<span class="sd">            :exceptions:</span>
-<span class="sd">                | ATSValueError: The key ATS_INFO_OK is not present in config.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_expose::get_info_ok(...)&#39;</span>
-        <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span><span class="si">}</span><span class="s1"> key is not present in config&#39;</span>
-        <span class="n">is_present_required_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg</span><span class="p">)</span>
-
-        <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_INFO_OK</span><span class="p">)</span></div>
+        <span class="k">if</span> <span class="n">is_present_key</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">default</span></div>
 </div>
 
 </pre></div>

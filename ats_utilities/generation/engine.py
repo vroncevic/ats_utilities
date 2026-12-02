@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -22,28 +22,25 @@ Info
 
 from __future__ import annotations
 
-from collections.abc import Mapping
 from logging import INFO
 
 from ats_utilities.generation.setup.bundle import GeneratorBundle
 from ats_utilities.generation.setup.validator import GeneratorBundleValidator
 from ats_utilities.generation.data import GeneratorData
 from ats_utilities.generation.data_validator import GeneratorDataValidator
-from ats_utilities.generation.scheme.ischeme_loader import ISchemeLoader
-from ats_utilities.generation.tar.itar_processor import ITarProcessor
 from ats_utilities.generation.tar.data import TarData
-from ats_utilities.context.bundle import ContextBundle
-from ats_utilities.logger.ilogger import ILogger
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
-from ats_utilities.validation.check_value import not_satisfied, not_empty, not_none
-from ats_utilities.validation.check_type import istype
+from ats_utilities.generation.template_values import TemplateValuesPreparer
+from ats_utilities.exceptions.ats_generator_error import ATSGeneratorError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.validation.check_value import not_satisfied
 from ats_utilities.utils.reflection import to_str
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -57,25 +54,18 @@ class GeneratorManager:
         It defines:
 
             :attributes:
-                | _context - The bundle of context.
-                | _scheme_loader - The loader/resolver for the scheme configuration.
-                | _tar_processor - The processor for the archive extraction and template rendering.
+                | _bundle - The immutable GeneratorBundle with context, scheme loader, and tar processor.
                 | _is_initialized - The flag indicating if the generator manager is initialized.
             :methods:
                 | __init__ - Initializes generator manager.
                 | get_bundle - Returns the current generator configuration bundle.
                 | update_bundle - Updates current generator configuration bundle.
-                | _apply_bundle - Applies the generator configuration bundle.
-                | get_context - Returns the current context.
                 | generate - Generates project modules/files from a .tgz archive.
                 | is_initialized - Checks if the generator manager is initialized.
                 | __str__ - Returns the generator manager as a string representation.
     '''
 
-    _context: ContextBundle
-    _logger: ILogger
-    _scheme_loader: ISchemeLoader
-    _tar_processor: ITarProcessor
+    _bundle: GeneratorBundle
     _is_initialized: bool
 
     def __init__(self, own: GeneratorBundle) -> None:
@@ -90,7 +80,7 @@ class GeneratorManager:
         '''
         self._is_initialized = False
         GeneratorBundleValidator.validate(own)
-        self._apply_bundle(own)
+        self._bundle = own
         self._is_initialized = True
 
     def get_bundle(self) -> GeneratorBundle:
@@ -100,11 +90,7 @@ class GeneratorManager:
             :return: The generator configuration bundle.
             :exceptions: None.
         '''
-        return GeneratorBundle(
-            context_bundle=self._context,
-            scheme_loader=self._scheme_loader,
-            tar_processor=self._tar_processor
-        )
+        return self._bundle
 
     def update_bundle(self, bundle: GeneratorBundle) -> bool:
         '''
@@ -115,72 +101,14 @@ class GeneratorManager:
             :exceptions: None.
         '''
         try:
-            self._is_initialized = False
             GeneratorBundleValidator.validate(bundle)
-            self._apply_bundle(bundle)
+            self._bundle = bundle
             self._is_initialized = True
 
             return True
 
         except (ATSValueError, ATSTypeError):
             return False
-
-    def _apply_bundle(self, bundle: GeneratorBundle) -> None:
-        '''
-            Applies generator configuration bundle.
-
-            :param bundle: The generator configuration bundle.
-            :exceptions: None.
-        '''
-        self._context = bundle.context_bundle
-        self._logger = bundle.context_bundle.logger
-        self._scheme_loader = bundle.scheme_loader
-        self._tar_processor = bundle.tar_processor
-
-    def get_context(self) -> ContextBundle:
-        '''
-            Gets current context.
-
-            :return: The current context.
-            :exceptions: None.
-        '''
-        return self._context
-
-    def prepare_template_values(self, template_values: Mapping[str, str]) -> dict[str, str]:
-        '''
-            Validates the and computes name case variations from template values.
-
-            :param template_values: The input replacement values.
-            :return: The updated template values dictionary.
-            :exceptions:
-                | ATSValueError: The template values must be provided.
-                | ATSTypeError:  The template values must be a mapping.
-                | ATSValueError: The template values is missing or empty.
-        '''
-        ctx: str = 'generator::prepare_template_values(...)'
-        msg_template_values_none: str = 'the template values must be provided'
-        msg_template_values_istype: str = 'the template values must be a mapping'
-        msg_project_name_empty: str = 'the template values must contain a non-empty project_name'
-
-        not_none(template_values, ctx, msg_template_values_none)
-        istype(template_values, Mapping, ctx, msg_template_values_istype)
-        project_name: str = template_values.get('project_name')
-        not_empty(project_name, ctx, msg_project_name_empty)
-
-        values = template_values.copy()
-
-        if 'project_name_dashed' not in values:
-            values['project_name_dashed'] = project_name.replace('_', '-')
-
-        if 'project_name_camel' not in values:
-            values['project_name_camel'] = ''.join(
-                word.capitalize() for word in project_name.replace('-', '_').split('_')
-            )
-
-        if 'project_name_upper' not in values:
-            values['project_name_upper'] = project_name.upper().replace('-', '_')
-
-        return values
 
     def generate(self, data: GeneratorData) -> bool:
         '''
@@ -194,7 +122,7 @@ class GeneratorManager:
                 |                its attributes must be instances of their respective types.
         '''
         GeneratorDataValidator.validate(data)
-        resolved_scheme = self._scheme_loader.load(data.scheme)
+        resolved_scheme = self._bundle.scheme_loader.load(data.scheme)
         project_scheme = resolved_scheme.get(data.template_key)
 
         ctx: str = 'generator::generate(...)'
@@ -209,10 +137,10 @@ class GeneratorManager:
         path_replacements: dict[str, str] = project_scheme.get('path_replacements', {})
         exclude_patterns: list[str] = project_scheme.get('exclude', [])
 
-        vals: dict[str, str] = self.prepare_template_values(data.template_values)
+        vals: dict[str, str] = TemplateValuesPreparer.prepare(data.template_values)
 
         try:
-            self._tar_processor.process(
+            self._bundle.tar_processor.process(
                 TarData(
                     archive_path=data.archive_path,
                     target_dir=data.target_dir,
@@ -225,8 +153,8 @@ class GeneratorManager:
 
             return True
 
-        except Exception as exc:
-            self._logger.write_log(INFO, exc)
+        except (ATSGeneratorError, ATSValueError, ATSTypeError, OSError, RuntimeError) as exc:
+            self._bundle.context_bundle.logger.write_log(INFO, str(exc))
             return False
 
     def is_initialized(self) -> bool:
@@ -238,8 +166,8 @@ class GeneratorManager:
         '''
         return all([
             self._is_initialized,
-            self._scheme_loader.is_initialized(),
-            self._tar_processor.is_initialized()
+            self._bundle.scheme_loader.is_initialized(),
+            self._bundle.tar_processor.is_initialized()
         ])
 
     def __str__(self) -> str:

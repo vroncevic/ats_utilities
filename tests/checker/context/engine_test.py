@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -21,24 +21,25 @@ Info
 
 from __future__ import annotations
 
-import unittest
+from unittest import TestCase, main
+from unittest.mock import patch
 
 from ats_utilities.checker.context.engine import ContextProvider
-from ats_utilities.exceptions import ATSTypeError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 
-class ContextProviderTest(unittest.TestCase):
+class ContextProviderTest(TestCase):
     '''
         Defines class ContextProviderTest with attribute(s) and method(s).
         Tests ContextProvider component logic.
     '''
 
     def test_init_default(self) -> None:
-        provider = ContextProvider()
+        provider = ContextProvider(ContextProvider.DEFAULT_STACK_INDEX_CALLER)
         self.assertEqual(provider._stack_index_caller, 2)
 
     def test_set_stack_index_caller(self) -> None:
-        provider = ContextProvider()
+        provider = ContextProvider(ContextProvider.DEFAULT_STACK_INDEX_CALLER)
         provider.set_stack_index_caller(5)
         self.assertEqual(provider._stack_index_caller, 5)
         with self.assertRaises(ATSTypeError):
@@ -94,10 +95,23 @@ class ContextProviderTest(unittest.TestCase):
         provider = ContextProvider(stack_index_caller=4)
         self.assertEqual(provider.get_stack_index_caller(), 4)
 
+    def test_get_context_no_frame(self) -> None:
+        '''
+            Tests get_context fallback when currentframe returns None.
+
+            :exceptions: None.
+        '''
+        provider = ContextProvider(stack_index_caller=1)
+
+        with patch('ats_utilities.checker.context.engine.currentframe', return_value=None):
+            ctx = provider.get_context()
+
+        self.assertIn('<unknown>', ctx)
+
     def test_str(self) -> None:
-        provider = ContextProvider()
+        provider = ContextProvider(ContextProvider.DEFAULT_STACK_INDEX_CALLER)
         self.assertIn("ContextProvider", str(provider))
 
 
 if __name__ == "__main__":
-    unittest.main()
+    main()

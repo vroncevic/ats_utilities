@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>splash_property.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -93,6 +93,7 @@ Note: Splash screen property comes from info configuration file as read only dat
 <div class="line">__init__ - Initializes the SplashProperty.</div>
 <div class="line">settings - Property method for get/set splash keys.</div>
 <div class="line">is_settings_enabled - Checks if settings are enabled.</div>
+<div class="line">get_logo - Returns application/tool/script logo path.</div>
 <div class="line">__str__ - Returns the splash property as a string representation.</div>
 </div>
 </dd>
@@ -145,62 +146,6 @@ Note: Splash screen property comes from info configuration file as read only dat
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Application/tool/script logo path | None.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.property.splash_property.SplashProperty.get_name">
-<span class="sig-name descname"><span class="pre">get_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/property/splash_property.html#SplashProperty.get_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_name" title="Link to this definition">¶</a></dt>
-<dd><p>Returns application/tool/script name.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Application/tool/script name | None.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.property.splash_property.SplashProperty.get_organization">
-<span class="sig-name descname"><span class="pre">get_organization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/property/splash_property.html#SplashProperty.get_organization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_organization" title="Link to this definition">¶</a></dt>
-<dd><p>Returns application/tool/script organization.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Application/tool/script organization | None.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.property.splash_property.SplashProperty.get_repository">
-<span class="sig-name descname"><span class="pre">get_repository</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/property/splash_property.html#SplashProperty.get_repository"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_repository" title="Link to this definition">¶</a></dt>
-<dd><p>Returns application/tool/script repository.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Application/tool/script repository | None.</p>
-</dd>
-<dt class="field-even">Exceptions<span class="colon">:</span></dt>
-<dd class="field-even"><p>None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.property.splash_property.SplashProperty.get_use_github_infrastructure">
-<span class="sig-name descname"><span class="pre">get_use_github_infrastructure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/property/splash_property.html#SplashProperty.get_use_github_infrastructure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_use_github_infrastructure" title="Link to this definition">¶</a></dt>
-<dd><p>Returns True if application/tool/script uses github infrastructure.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if application/tool/script uses github infrastructure, False otherwise.</p>
 </dd>
 <dt class="field-even">Exceptions<span class="colon">:</span></dt>
 <dd class="field-even"><p>None.</p>
@@ -268,10 +213,6 @@ Note: Splash screen property comes from info configuration file as read only dat
 <li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty._context"><code class="docutils literal notranslate"><span class="pre">SplashProperty._context</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty._settings"><code class="docutils literal notranslate"><span class="pre">SplashProperty._settings</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_logo"><code class="docutils literal notranslate"><span class="pre">SplashProperty.get_logo()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_name"><code class="docutils literal notranslate"><span class="pre">SplashProperty.get_name()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_organization"><code class="docutils literal notranslate"><span class="pre">SplashProperty.get_organization()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_repository"><code class="docutils literal notranslate"><span class="pre">SplashProperty.get_repository()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty.get_use_github_infrastructure"><code class="docutils literal notranslate"><span class="pre">SplashProperty.get_use_github_infrastructure()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty.is_settings_enabled"><code class="docutils literal notranslate"><span class="pre">SplashProperty.is_settings_enabled()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.property.splash_property.SplashProperty.settings"><code class="docutils literal notranslate"><span class="pre">SplashProperty.settings</span></code></a></li>
 </ul>

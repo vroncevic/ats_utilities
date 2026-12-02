@@ -4,7 +4,7 @@
 Module
     keys.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -31,10 +31,10 @@ from ats_utilities.logger.handler.ihandler_manager import ILogHandlerManager
 from ats_utilities.logger.processor.imessage_processor import IMessageProcessor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -77,8 +77,26 @@ class LoggerBundleKeys:
     OPTION_LOG_LEVEL: ClassVar[str] = 'log_level'
     OPTION_LOG_FORMAT: ClassVar[str] = 'log_format'
     OPTION_LOG_DATEFMT: ClassVar[str] = 'log_datefmt'
-    OPTION_LOG_BUFFER_SIZE: ClassVar[int] = 'log_buffer_size'
+    OPTION_LOG_BUFFER_SIZE: ClassVar[str] = 'log_buffer_size'
     OPTION_LOG_MESSAGE_PATTERN: ClassVar[str] = 'message_pattern'
+
+    _DEPENDENCY_TO_TYPE: ClassVar[MappingProxyType[str, type]] = MappingProxyType({
+        DEPENDENCY_LOGGER: object,
+        DEPENDENCY_HAS_FILE_HANDLER: bool,
+        DEPENDENCY_FORMATTER: ILogFormatter,
+        DEPENDENCY_BUFFER: ILogBuffer,
+        DEPENDENCY_HANDLER_MANAGER: ILogHandlerManager,
+        DEPENDENCY_MESSAGE_PROCESSOR: IMessageProcessor,
+    })
+
+    _OPTION_TO_TYPE: ClassVar[MappingProxyType[str, type]] = MappingProxyType({
+        OPTION_LOG_FILE: str,
+        OPTION_LOG_LEVEL: int,
+        OPTION_LOG_FORMAT: str,
+        OPTION_LOG_DATEFMT: str,
+        OPTION_LOG_BUFFER_SIZE: int,
+        OPTION_LOG_MESSAGE_PATTERN: Pattern[str],
+    })
 
     @classmethod
     def get_dependency_to_type(cls) -> MappingProxyType[str, type]:
@@ -88,14 +106,7 @@ class LoggerBundleKeys:
             :return: The mapping of the logger bundle dependencies to their types.
             :exceptions: None.
         '''
-        return MappingProxyType({
-            cls.DEPENDENCY_LOGGER: object,
-            cls.DEPENDENCY_HAS_FILE_HANDLER: bool,
-            cls.DEPENDENCY_FORMATTER: ILogFormatter,
-            cls.DEPENDENCY_BUFFER: ILogBuffer,
-            cls.DEPENDENCY_HANDLER_MANAGER: ILogHandlerManager,
-            cls.DEPENDENCY_MESSAGE_PROCESSOR: IMessageProcessor,
-        })
+        return cls._DEPENDENCY_TO_TYPE
 
     @classmethod
     def get_option_to_type(cls) -> MappingProxyType[str, type]:
@@ -105,11 +116,4 @@ class LoggerBundleKeys:
             :return: The mapping of the logger bundle options to their types.
             :exceptions: None.
         '''
-        return MappingProxyType({
-            cls.OPTION_LOG_FILE: str,
-            cls.OPTION_LOG_LEVEL: int,
-            cls.OPTION_LOG_FORMAT: str,
-            cls.OPTION_LOG_DATEFMT: str,
-            cls.OPTION_LOG_BUFFER_SIZE: int,
-            cls.OPTION_LOG_MESSAGE_PATTERN: Pattern[str],
-        })
+        return cls._OPTION_TO_TYPE

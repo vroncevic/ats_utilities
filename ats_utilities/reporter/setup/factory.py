@@ -4,7 +4,7 @@
 Module
     factory.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -34,10 +34,10 @@ from ats_utilities.reporter.setup.opt_validator import ReporterBundleOptionsVali
 from ats_utilities.reporter.setup.keys import ReporterBundleKeys
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -78,9 +78,10 @@ class ReporterBundleFactory:
         checker_opts = options.get(ReporterBundleKeys.OPTION_CHECKER) if options else None
         logger_opts = options.get(ReporterBundleKeys.OPTION_LOGGER) if options else None
         theme_opts = options.get(ReporterBundleKeys.OPTION_THEME) if options else None
+        palette = theme_opts if theme_opts is not None else ConsoleTheme.DEFAULT_PALETTE_COLORS
 
         checker = Checker(own=CheckerBundleFactory.create_bundle(options=checker_opts))
-        theme = ConsoleTheme(palette=theme_opts)
+        theme = ConsoleTheme(palette=palette)
         logger = Logger(own=LoggerBundleFactory.create_bundle(options=logger_opts))
 
         return ReporterRegistry.create_bundle(

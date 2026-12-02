@@ -9,8 +9,7 @@ Info
 
 from __future__ import annotations
 
-import unittest
-from typing import Any
+from unittest import TestCase, main
 
 from ats_utilities.config_io.processor.iconfig_processor import IConfigProcessor
 
@@ -18,8 +17,8 @@ from ats_utilities.config_io.processor.iconfig_processor import IConfigProcessor
 class ConcreteConfigProcessor:
     '''Mock implementation of IConfigProcessor protocol for testing purposes.'''
 
-    def __init__(self, initial_data: dict[str, Any] | None = None) -> None:
-        self._data: dict[str, Any] = initial_data or {}
+    def __init__(self, initial_data: dict[str, object] | None = None) -> None:
+        self._data: dict[str, object] = initial_data or {}
 
     def deserialize(self, content: object) -> bool:
         if isinstance(content, dict):
@@ -30,17 +29,14 @@ class ConcreteConfigProcessor:
     def serialize(self) -> str:
         return str(self._data)
 
-    def update_data(self, new_data: dict[str, Any]) -> bool:
+    def update_data(self, new_data: dict[str, object]) -> bool:
         if isinstance(new_data, dict):
             self._data.update(new_data)
             return True
         return False
 
-    def to_dict(self) -> dict[str, Any]:
+    def to_dict(self) -> dict[str, object]:
         return self._data.copy()
-
-    def validate_by_scheme(self) -> bool:
-        return len(self._data) > 0
 
     def __str__(self) -> str:
         return "ConcreteConfigProcessor"
@@ -53,7 +49,7 @@ class IncompleteConfigProcessor:
         return True
 
 
-class TestIConfigProcessor(unittest.TestCase):
+class TestIConfigProcessor(TestCase):
     '''Test suite for IConfigProcessor protocol using unittest framework.'''
 
     def setUp(self) -> None:
@@ -91,17 +87,10 @@ class TestIConfigProcessor(unittest.TestCase):
         '''Tests to_dict method.'''
         self.assertEqual(self.processor.to_dict(), {"env": "development"})
 
-    def test_validate_by_scheme(self) -> None:
-        '''Tests validate_by_scheme method.'''
-        self.assertTrue(self.processor.validate_by_scheme())
-        
-        empty_processor = ConcreteConfigProcessor()
-        self.assertFalse(empty_processor.validate_by_scheme())
-
     def test_string_representation(self) -> None:
         '''Tests __str__ method.'''
         self.assertEqual(str(self.processor), "ConcreteConfigProcessor")
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()

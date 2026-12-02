@@ -4,7 +4,7 @@
 Module
     iext_infrastructure.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,10 +25,10 @@ from __future__ import annotations
 from typing import Protocol, runtime_checkable
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -44,7 +44,7 @@ class IExtInfrastructure[PropertyType, InfoTextType, IssueTextType, AuthorTextTy
         It defines:
 
             :methods:
-                | infrastructure_property - Property methods for setting and getting the respective property value.
+                | infrastructure_property - Property method for getting the infrastructure property.
                 | get_info_text - Pre-processes info text for splash screen.
                 | get_issue_text - Pre-processes issue text for splash screen.
                 | get_author_text - Pre-processes author text for splash screen.
@@ -58,16 +58,6 @@ class IExtInfrastructure[PropertyType, InfoTextType, IssueTextType, AuthorTextTy
             Note: Splash screen infrastructure comes from info configuration file as read only data.
 
             :return: The formatted infrastructure property in PropertyType format (read only data).
-        '''
-
-
-    @infrastructure_property.setter
-    def infrastructure_property(self, setup: PropertyType) -> None:
-        '''
-            Property method for setting the project infrastructure property.
-            Note: Splash screen infrastructure comes from info configuration file as read only data.
-
-            :param setup: The project infrastructure property in PropertyType format (read only data).
         '''
 
 

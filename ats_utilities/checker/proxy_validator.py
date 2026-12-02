@@ -4,7 +4,7 @@
 Module
     proxy_validator.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,25 +25,23 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from inspect import signature, Signature
-from functools import wraps
+from functools import lru_cache, wraps
 from typing import cast
 
-from ats_utilities.checker.setup.factory import CheckerBundleFactory
 from ats_utilities.checker.ichecker import IChecker
-from ats_utilities.checker.engine import Checker
 from ats_utilities.checker.setup.types import Parameters, CheckerErrorType
-from ats_utilities.exceptions import (
-    ATSRuntimeError, ATSTypeError, ATSValueError
-)
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.validation.context_error import raise_error
 from ats_utilities.validation.check_value import not_none
 from ats_utilities.validation.check_type import istype
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -82,8 +80,28 @@ def validate_specs(specs: Parameters, context: str) -> None:
         istype(item[0], str, ctx, f'the spec key at index {index} must be a string, {fmt_msg}')
 
 
+@lru_cache(maxsize=256)
+def parse_type_spec(raw_type: str, pname: str, separator: str) -> tuple[bool, str]:
+    '''
+        Parses and caches optionality and normalized checker spec for a parameter.
+
+        :param raw_type: The raw type expression (e.g. 'str | None').
+        :param pname: The parameter name.
+        :param separator: The format validator separator.
+        :return: Tuple of (is_optional, normalized_spec).
+        :exceptions: None.
+    '''
+    type_parts: list[str] = [part.strip() for part in raw_type.split('|')]
+    is_optional: bool = 'None' in type_parts
+    non_none_parts: list[str] = [part for part in type_parts if part != 'None']
+    target_type: str = (
+        ' | '.join(non_none_parts) if (is_optional and non_none_parts) else raw_type
+    )
+    return is_optional, f'{target_type}{separator}{pname}'
+
+
 def validate_args(
-    func: Callable[..., object],
+    func_signature: Signature,
     args: tuple[object, ...],
     kwargs: dict[str, object],
     specs: Parameters,
@@ -93,7 +111,7 @@ def validate_args(
     '''
         Validates the argument values against parameter specification.
 
-        :param func: The decorated function.
+        :param func_signature: The cached signature of the decorated function.
         :param args: The position arguments passed.
         :param kwargs: The keyword arguments passed.
         :param specs: The parameter specification list.
@@ -104,8 +122,7 @@ def validate_args(
             | ATSTypeError:  The parameter type validation failed.
             | ATSValueError: The parameter format validation failed.
     '''
-    # Safely bind the passed args and kwargs to the function's signature
-    func_signature: Signature = signature(func)
+    # Safely bind the passed args and kwargs to the cached function signature
     bound_arguments = func_signature.bind(*args, **kwargs)
 
     # Fill in empty optional parameters with their default values from definition
@@ -114,10 +131,11 @@ def validate_args(
 
     runtime_parameters: Parameters = []
 
+    format_validator = checker.get_bundle().format_validator
+    separator: str = format_validator.get_separator()
+
     # Iterate through specs and map them to actual arguments dynamically
     for exp_type, _ in specs:
-        separator: str = checker.get_format_validator().get_separator()
-
         if separator not in exp_type:
             raise_error(
                 fallback_context=exc_context,
@@ -127,55 +145,37 @@ def validate_args(
                 exc_class=ATSValueError
             )
 
-        raw_type, pname = checker.get_format_validator().split(exp_type)
+        raw_type, pname = format_validator.split(exp_type)
 
-        # Validate only if the specified parameter is bound to the function
-        if pname in actual_params_dict:
-            actual_value = actual_params_dict[pname]
+        if pname not in actual_params_dict:
+            continue
 
-            # We check if the type uses | None union syntax
-            is_optional = raw_type.endswith(' | None')
+        actual_value = actual_params_dict[pname]
+        is_optional, normalized_spec = parse_type_spec(raw_type, pname, separator)
 
-            if is_optional:
-                # We highlight the internal type, e.g. str | None -> str
-                target_type = raw_type[:-7].strip()
+        if is_optional and actual_value is None:
+            continue
 
-                # If the value is None, it is valid and we skip the check
-                if actual_value is None:
-                    continue
-            else:
-                target_type = raw_type
+        runtime_parameters.append((normalized_spec, actual_value))
 
-            # If it is not optional and the value is None, it is immediately a type error
-            if actual_value is None:
-                runtime_parameters.append((f'{target_type}{separator}{pname}', actual_value))
-                continue
+    if not runtime_parameters:
+        return
 
-            # We form a cleaned specification string for Checker (eg str:version)
-            clean_exp_type = f'{target_type}{separator}{pname}'
-            runtime_parameters.append((clean_exp_type, actual_value))
+    report_message, error_id = checker.validates_parameters(runtime_parameters)
 
-    # Process parameter validation
-    if runtime_parameters:
-        report_message, error_id = checker.validates_parameters(runtime_parameters)
+    if error_id == CheckerErrorType.NO_ERROR:
+        return
 
-        if error_id != CheckerErrorType.NO_ERROR:
-            if error_id == CheckerErrorType.TYPE_ERROR:
-                raise_error(
-                    fallback_context=exc_context,
-                    fallback_msg=f'the type error: {report_message}',
-                    exc_context=exc_context,
-                    exc_message=None,
-                    exc_class=ATSTypeError
-                )
-            else:
-                raise_error(
-                    fallback_context=exc_context,
-                    fallback_msg=f'the format error: {report_message}',
-                    exc_context=exc_context,
-                    exc_message=None,
-                    exc_class=ATSValueError
-                )
+    is_type_error: bool = error_id == CheckerErrorType.TYPE_ERROR
+    err_prefix: str = 'the type error' if is_type_error else 'the format error'
+    err_class: type[Exception] = ATSTypeError if is_type_error else ATSValueError
+    raise_error(
+        fallback_context=exc_context,
+        fallback_msg=f'{err_prefix}: {report_message}',
+        exc_context=exc_context,
+        exc_message=None,
+        exc_class=err_class
+    )
 
 
 def mcheck[F: Callable[..., object]](specs: Parameters) -> Callable[[F], F]:
@@ -196,6 +196,7 @@ def mcheck[F: Callable[..., object]](specs: Parameters) -> Callable[[F], F]:
     validate_specs(specs, 'mcheck(...)')
 
     def decorator(func: F) -> F:
+        func_signature: Signature = signature(func)
 
         @wraps(func)
         def wrapper(*args: object, **kwargs: object) -> object:
@@ -216,16 +217,13 @@ def mcheck[F: Callable[..., object]](specs: Parameters) -> Callable[[F], F]:
             if context_bundle is None and hasattr(self_instance, 'get_context'):
                 context_bundle = self_instance.get_context()
 
-            if context_bundle is not None:
-                checker = context_bundle.checker
-            else:
-                cls_name = self_instance.__class__.__name__
-                checker = getattr(
-                    self_instance, '_checker',
-                    getattr(self_instance, f'_{cls_name}_checker', None)
-                )
+            checker: object = (
+                context_bundle.checker
+                if context_bundle is not None
+                else getattr(self_instance, '_checker', None)
+            )
 
-            if checker is None:
+            if not isinstance(checker, IChecker):
                 raise_error(
                     fallback_context='mcheck::decorator(...)',
                     fallback_msg=f'the class {self_instance.__class__.__name__} must provide a checker to use the @mcheck decorator',
@@ -235,7 +233,7 @@ def mcheck[F: Callable[..., object]](specs: Parameters) -> Callable[[F], F]:
                 )
 
             context = f"{self_instance.__class__.__name__.lower()}::{func.__name__}"
-            validate_args(func, args, kwargs, specs, checker, context)
+            validate_args(func_signature, args, kwargs, specs, checker, context)
 
             return func(*args, **kwargs)
 
@@ -244,28 +242,29 @@ def mcheck[F: Callable[..., object]](specs: Parameters) -> Callable[[F], F]:
     return decorator
 
 
-def fcheck[F: Callable[..., object]](specs: Parameters, checker: IChecker | None = None) -> Callable[[F], F]:
+def fcheck[F: Callable[..., object]](specs: Parameters, checker: IChecker) -> Callable[[F], F]:
     '''
         Decorator supporting free functions.
-        Uses a default Checker to validate function parameters.
+        Uses the injected IChecker to validate function parameters.
         Mechanism for parameters checking in functions only.
 
         :param specs: The specification for parameters.
         :param checker: The checker instance to validate with.
         :return: The wrapped function.
         :exceptions:
-            | ATSTypeError:  The parameter type validation failed.
-            | ATSValueError: The parameter format validation failed.
+            | ATSValueError: The specs or checker must be provided.
+            | ATSTypeError:  The checker must be an instance of IChecker, or type validation failed.
     '''
     validate_specs(specs, 'fcheck(...)')
-
-    active_checker: IChecker = checker or Checker(CheckerBundleFactory.create_bundle())
+    not_none(checker, 'fcheck(...)', 'the checker must be provided')
+    istype(checker, IChecker, 'fcheck(...)', 'the checker must be an instance of IChecker')
 
     def decorator(func: F) -> F:
+        func_signature: Signature = signature(func)
 
         @wraps(func)
         def wrapper(*args: object, **kwargs: object) -> object:
-            validate_args(func, args, kwargs, specs, active_checker, func.__name__)
+            validate_args(func_signature, args, kwargs, specs, checker, func.__name__)
 
             return func(*args, **kwargs)
 

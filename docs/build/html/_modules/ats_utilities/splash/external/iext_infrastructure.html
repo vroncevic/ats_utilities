@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    iext_infrastructure.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -63,10 +63,10 @@
 <span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -84,7 +84,7 @@
 <span class="sd">        It defines:</span>
 
 <span class="sd">            :methods:</span>
-<span class="sd">                | infrastructure_property - Property methods for setting and getting the respective property value.</span>
+<span class="sd">                | infrastructure_property - Property method for getting the infrastructure property.</span>
 <span class="sd">                | get_info_text - Pre-processes info text for splash screen.</span>
 <span class="sd">                | get_issue_text - Pre-processes issue text for splash screen.</span>
 <span class="sd">                | get_author_text - Pre-processes author text for splash screen.</span>
@@ -98,16 +98,6 @@
 <span class="sd">            Note: Splash screen infrastructure comes from info configuration file as read only data.</span>
 
 <span class="sd">            :return: The formatted infrastructure property in PropertyType format (read only data).</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-
-
-    <span class="nd">@infrastructure_property</span><span class="o">.</span><span class="n">setter</span>
-    <span class="k">def</span> <span class="nf">infrastructure_property</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">setup</span><span class="p">:</span> <span class="n">PropertyType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Property method for setting the project infrastructure property.</span>
-<span class="sd">            Note: Splash screen infrastructure comes from info configuration file as read only data.</span>
-
-<span class="sd">            :param setup: The project infrastructure property in PropertyType format (read only data).</span>
 <span class="sd">        &#39;&#39;&#39;</span>
 
 

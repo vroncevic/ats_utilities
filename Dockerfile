@@ -38,7 +38,6 @@ RUN mkdir /ats_utilities/
 COPY ats_utilities /ats_utilities/
 COPY pyproject.toml /
 COPY MANIFEST.in /
-COPY setup.py /
 COPY README.md /
 COPY LICENSE /
 RUN python3 -m build --no-isolation --wheel
@@ -48,6 +47,5 @@ RUN rm -rf dist/
 RUN rm -rf tests/
 RUN rm -f pyproject.toml
 RUN rm -f MANIFEST.in
-RUN rm -f setup.py
 RUN rm -f README.md
 RUN rm -f LICENSE

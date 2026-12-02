@@ -42,7 +42,7 @@
 <span class="sd">Module</span>
 <span class="sd">    bundle.py</span>
 <span class="sd">Copyright</span>
-<span class="sd">    Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
+<span class="sd">    Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;elektron.ronca@gmail.com&gt;</span>
 <span class="sd">    ats_utilities is free software: you can redistribute it and/or modify it</span>
 <span class="sd">    under the terms of the GNU General Public License as published by the</span>
 <span class="sd">    Free Software Foundation, either version 3 of the License, or</span>
@@ -61,24 +61,15 @@
 
 <span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">dataclass</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.info.name.iname</span> <span class="kn">import</span> <span class="n">IName</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.version.iversion</span> <span class="kn">import</span> <span class="n">IVersion</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.licence.ilicence</span> <span class="kn">import</span> <span class="n">ILicence</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.build_date.ibuild_date</span> <span class="kn">import</span> <span class="n">IBuildDate</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.repository.irepository</span> <span class="kn">import</span> <span class="n">IRepository</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.organization.iorganization</span> <span class="kn">import</span> <span class="n">IOrganization</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.use_github.iuse_github</span> <span class="kn">import</span> <span class="n">IUseGitHub</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.logo.ilogo</span> <span class="kn">import</span> <span class="n">ILogo</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.log_file.ilog_file</span> <span class="kn">import</span> <span class="n">ILogFile</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.info_ok.iinfo_ok</span> <span class="kn">import</span> <span class="n">IInfoOk</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.context.bundle</span> <span class="kn">import</span> <span class="n">ContextBundle</span>
+<span class="kn">from</span> <span class="nn">ats_utilities.info.data</span> <span class="kn">import</span> <span class="n">InfoData</span>
 <span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">instance_to_dict</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.7&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -94,31 +85,13 @@
 <span class="sd">        It defines:</span>
 
 <span class="sd">            :attributes:</span>
-<span class="sd">                | name - The ATS name.</span>
-<span class="sd">                | version - The ATS version.</span>
-<span class="sd">                | licence - The ATS licence.</span>
-<span class="sd">                | build_date - The ATS build date.</span>
-<span class="sd">                | repository - The ATS repository.</span>
-<span class="sd">                | organization - The ATS organization.</span>
-<span class="sd">                | use_github - The ATS use GitHub infrastructure status.</span>
-<span class="sd">                | logo - The ATS logo path.</span>
-<span class="sd">                | log_file - The ATS log file.</span>
-<span class="sd">                | info_ok - The ATS information status.</span>
+<span class="sd">                | data - The immutable application metadata value object.</span>
 <span class="sd">                | context_bundle - The context bundle.</span>
 <span class="sd">            :methods:</span>
 <span class="sd">                | to_dict - Converts the info bundle to a dictionary.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
 
-    <span class="n">name</span><span class="p">:</span> <span class="n">IName</span>
-    <span class="n">version</span><span class="p">:</span> <span class="n">IVersion</span>
-    <span class="n">licence</span><span class="p">:</span> <span class="n">ILicence</span>
-    <span class="n">build_date</span><span class="p">:</span> <span class="n">IBuildDate</span>
-    <span class="n">repository</span><span class="p">:</span> <span class="n">IRepository</span>
-    <span class="n">organization</span><span class="p">:</span> <span class="n">IOrganization</span>
-    <span class="n">use_github</span><span class="p">:</span> <span class="n">IUseGitHub</span>
-    <span class="n">logo</span><span class="p">:</span> <span class="n">ILogo</span>
-    <span class="n">log_file</span><span class="p">:</span> <span class="n">ILogFile</span>
-    <span class="n">info_ok</span><span class="p">:</span> <span class="n">IInfoOk</span>
+    <span class="n">data</span><span class="p">:</span> <span class="n">InfoData</span>
     <span class="n">context_bundle</span><span class="p">:</span> <span class="n">ContextBundle</span>
 
 <div class="viewcode-block" id="InfoBundle.to_dict">

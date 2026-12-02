@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -32,13 +32,13 @@ from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.option.setup.types import OptionNamespace, OptArgs, KnownArgs, ParsedCommand
 from ats_utilities.option.command.ioption_command import IOptionCommand
 from ats_utilities.option.underlying.iunderlying import IUnderlyingParser
-from ats_utilities.utils.reflection import has_attrs, to_str
+from ats_utilities.utils.reflection import to_str
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -61,11 +61,9 @@ class ParserStrategy:
             :methods:
                 | __init__ - Initializes the ParserStrategy.
                 | add_argument - Adds an operational argument/flag to the parser.
-                | add_version - Adds a version display option to the parser.
                 | parse - Parses the input arguments and returns an OptionNamespace.
                 | register_commands - Registers a list of commands with the parser.
                 | parse_command - Parses the input arguments and returns command name and parameters.
-                | is_initialized - Checks if the parser strategy is initialized.
                 | __str__ - Returns the string representation of ParserStrategy.
     '''
 
@@ -89,31 +87,18 @@ class ParserStrategy:
         StrategyDataValidator.validate(strategy_data)
         self._context = strategy_data.context_bundle
         self._parser = strategy_data.parser
+        self._subparsers = None
 
-    @has_attrs('_parser')
     def add_argument(self, *args: str, **kwargs: object) -> None:
         '''
             Adds an operational argument/flag to the parser.
 
             :param args: The sequence of flags for the ATS.
             :param kwargs: The arguments in shape of dictionary.
-            :exceptions:
-                | ATSValueError: Missing or empty attribute: '_parser'.
+            :exceptions: None.
         '''
         self._parser.add_argument(*args, **kwargs)
 
-    @has_attrs('_parser')
-    def add_version(self, version: str | None) -> None:
-        '''
-            Adds a version display option to the parser.
-
-            :param version: The ATS version | None.
-            :exceptions:
-                | ATSValueError: Missing or empty attribute: '_parser'.
-        '''
-        self._parser.add_argument('--version', action='version', version=version)
-
-    @has_attrs('_parser')
     def parse(self, arguments: OptArgs, known_only: bool = False) -> OptionNamespace:
         '''
             Parses the input arguments and returns an OptionNamespace.
@@ -121,8 +106,7 @@ class ParserStrategy:
             :param arguments: Sequence of arguments | None.
             :param known_only: The parse only known arguments (default: False).
             :return: The option namespace object.
-            :exceptions:
-                | ATSValueError: Missing or empty attribute: '_parser'.
+            :exceptions: None.
         '''
         if known_only:
             known_args: KnownArgs = self._parser.parse_known_args(arguments)
@@ -130,16 +114,14 @@ class ParserStrategy:
 
         return self._parser.parse_args(arguments)
 
-    @has_attrs('_parser')
     def register_commands(self, commands: Sequence[IOptionCommand]) -> None:
         '''
             Registers the list of commands with the parser.
 
             :param commands: The sequence of commands to register (read only data).
-            :exceptions:
-                | ATSValueError: Missing or empty attribute: '_parser'.
+            :exceptions: None.
         '''
-        if not hasattr(self, '_subparsers') or self._subparsers is None:
+        if self._subparsers is None:
             self._subparsers = self._parser.add_subparsers(
                 dest='command', required=True, help='Available commands'
             )
@@ -150,15 +132,13 @@ class ParserStrategy:
             for opt in cmd.options:
                 cmd_parser.add_argument(opt.name, **opt.to_kwargs())
 
-    @has_attrs('_parser')
     def parse_command(self, arguments: OptArgs = None) -> ParsedCommand:
         '''
             Parses the input arguments and returns command name and parameters.
 
             :param arguments: Sequence of arguments | None.
             :return: The parsed command result.
-            :exceptions:
-                | ATSValueError: Missing or empty attribute: '_parser'.
+            :exceptions: None.
         '''
         if arguments is None:
             arguments: OptArgs = argv[1:]
@@ -168,15 +148,6 @@ class ParserStrategy:
         command_name: str = params.pop('command')
 
         return command_name, MappingProxyType(params)
-
-    def is_initialized(self) -> bool:
-        '''
-            Checks if the parser strategy is initialized.
-
-            :return: True if successful, otherwise False.
-            :exceptions: None.
-        '''
-        return True
 
     def __str__(self) -> str:
         '''

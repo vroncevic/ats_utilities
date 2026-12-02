@@ -63,10 +63,10 @@
 <span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
 
 <span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities&#39;</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
 <span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
 <span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;1.0.0&#39;</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
 <span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
 <span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
 <span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
@@ -75,21 +75,17 @@
 <div class="viewcode-block" id="ILogger">
 <a class="viewcode-back" href="../../../ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger">[docs]</a>
 <span class="nd">@runtime_checkable</span>
-<span class="k">class</span> <span class="nc">ILogger</span><span class="p">[</span><span class="n">ConfigType</span><span class="p">,</span> <span class="n">LogFileType</span><span class="p">,</span> <span class="n">LogLevelType</span><span class="p">,</span> <span class="n">MesssageType</span><span class="p">](</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="k">class</span> <span class="nc">ILogger</span><span class="p">[</span><span class="n">ConfigType</span><span class="p">,</span> <span class="n">LogFileType</span><span class="p">,</span> <span class="n">LogLevelType</span><span class="p">,</span> <span class="n">MessageType</span><span class="p">](</span><span class="n">Protocol</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">        Defines the abstract class ILogger with attribute(s) and method(s).</span>
+<span class="sd">        Defines the abstract class ILogger with method(s).</span>
 <span class="sd">        Provides an interface for the logger.</span>
 
 <span class="sd">        It defines:</span>
 
 <span class="sd">            :methods:</span>
 <span class="sd">                | get_bundle - Gets the current logger configuration bundle.</span>
-<span class="sd">                | is_initialized - Checks if the logger is initialized.</span>
 <span class="sd">                | update_bundle - Updates the logger configuration bundle.</span>
-<span class="sd">                | set_level - Sets the log level.</span>
-<span class="sd">                | set_log_file - Configures the output handler to output to the log file.</span>
-<span class="sd">                | set_stdout - Configures the output handler to output to the standard output.</span>
-<span class="sd">                | stop_buffering - Stops the log buffering.</span>
+<span class="sd">                | configure_output - Configures output handlers, log level, and buffering.</span>
 <span class="sd">                | write_log - Writes the message to the log output.</span>
 <span class="sd">                | __str__ - Returns the logger as a string representation.</span>
 <span class="sd">    &#39;&#39;&#39;</span>
@@ -101,17 +97,6 @@
 <span class="sd">            Gets the current logger configuration bundle.</span>
 
 <span class="sd">            :return: The logger configuration bundle.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="ILogger.is_initialized">
-<a class="viewcode-back" href="../../../ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger.is_initialized">[docs]</a>
-    <span class="k">def</span> <span class="nf">is_initialized</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Checks if the logger is initialized.</span>
-
-<span class="sd">            :return: True if successful, otherwise False.</span>
 <span class="sd">        &#39;&#39;&#39;</span></div>
 
 
@@ -128,52 +113,31 @@
 
 
 
-<div class="viewcode-block" id="ILogger.set_level">
-<a class="viewcode-back" href="../../../ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger.set_level">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="n">LogLevelType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="viewcode-block" id="ILogger.configure_output">
+<a class="viewcode-back" href="../../../ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger.configure_output">[docs]</a>
+    <span class="k">def</span> <span class="nf">configure_output</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">log_file</span><span class="p">:</span> <span class="n">LogFileType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">use_stdout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="n">LogLevelType</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">stop_buffering</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Sets the log level.</span>
+<span class="sd">            Configures output handlers, log level, and buffering state.</span>
 
-<span class="sd">            :param level: The log level.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="ILogger.set_log_file">
-<a class="viewcode-back" href="../../../ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger.set_log_file">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_log_file</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">log_file</span><span class="p">:</span> <span class="n">LogFileType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Configures the output handler to output to the log file.</span>
-
-<span class="sd">            :param log_file: The log file.</span>
-<span class="sd">            :return: True if successful, otherwise False.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="ILogger.set_stdout">
-<a class="viewcode-back" href="../../../ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger.set_stdout">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_stdout</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Configures the output handler to output to the standard output.</span>
-
-<span class="sd">            :return: True if successful, otherwise False.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
-
-
-
-<div class="viewcode-block" id="ILogger.stop_buffering">
-<a class="viewcode-back" href="../../../ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger.stop_buffering">[docs]</a>
-    <span class="k">def</span> <span class="nf">stop_buffering</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
-<span class="sd">            Stops log buffering.</span>
+<span class="sd">            :param log_file: Optional log file path to attach.</span>
+<span class="sd">            :param use_stdout: Whether to attach a stdout stream handler.</span>
+<span class="sd">            :param level: Optional logging level to set.</span>
+<span class="sd">            :param stop_buffering: Whether to flush and stop early log buffering.</span>
+<span class="sd">            :return: True if configuration succeeded, otherwise False.</span>
 <span class="sd">        &#39;&#39;&#39;</span></div>
 
 
 
 <div class="viewcode-block" id="ILogger.write_log">
 <a class="viewcode-back" href="../../../ats_utilities.logger.ilogger.html#ats_utilities.logger.ilogger.ILogger.write_log">[docs]</a>
-    <span class="k">def</span> <span class="nf">write_log</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="n">LogLevelType</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n">MesssageType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">write_log</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="n">LogLevelType</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n">MessageType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
 <span class="sd">            Writes the message to the log output.</span>
 

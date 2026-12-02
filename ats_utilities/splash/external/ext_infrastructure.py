@@ -4,7 +4,7 @@
 Module
     ext_infrastructure.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -23,20 +23,22 @@ Info
 from __future__ import annotations
 
 from collections.abc import Mapping
+from types import MappingProxyType
 
 from ats_utilities.context.bundle import ContextBundle
 from ats_utilities.context.validator import ContextBundleValidator
 from ats_utilities.splash.property.splash_property import SplashProperty
 from ats_utilities.utils.dicts import cherry_pick_dict, require_keys
-from ats_utilities.utils.reflection import has_attrs, to_str
-from ats_utilities.checker.proxy_validator import mcheck
+from ats_utilities.utils.reflection import to_str
+from ats_utilities.validation.check_type import istype
+from ats_utilities.validation.check_value import not_none
 from ats_utilities.reporter.proxy_reporter import vreport
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -56,7 +58,7 @@ class ExtInfrastructure:
                 | _context - The context bundle.
             :methods:
                 | __init__ - Initializes the external infrastructure.
-                | infrastructure_property - Property method for get/set external infrastructure.
+                | infrastructure_property - Property method for getting external infrastructure.
                 | get_info_text - Pre-processes info text.
                 | get_issue_text - Pre-processes issue text.
                 | get_author_text - Pre-processes author text.
@@ -68,22 +70,33 @@ class ExtInfrastructure:
         SplashProperty.ORGANIZATION_SETTING,
         SplashProperty.REPOSITORY_SETTING
     ])
-    _infrastructure_property: Mapping[str, object] | None
+    _infrastructure_property: Mapping[str, object]
     _context: ContextBundle
 
-    def __init__(self, context_bundle: ContextBundle) -> None:
+    def __init__(self, context_bundle: ContextBundle, settings: Mapping[str, object]) -> None:
         '''
             Initializes the external infrastructure.
 
             :param context_bundle: The context bundle for external infrastructure.
+            :param settings: The project infrastructure property in Mapping format (read only data).
             :exceptions:
-                | ATSValueError: The context bundle must be provided and have proper values.
-                | ATSTypeError:  The context bundle must be an instance of ContextBundle
-                |                and its attributes must be instances of their respective types.
+                | ATSValueError: The context bundle or settings are missing required values/keys.
+                | ATSTypeError:  The context bundle or settings have invalid types.
         '''
         ContextBundleValidator.validate(context_bundle)
+        ctx: str = 'ext_infrastructure::__init__(...)'
+        not_none(settings, ctx, 'the infrastructure property settings must be provided')
+        istype(settings, Mapping, ctx, 'the infrastructure property settings must be a Mapping')
+        require_keys(
+            settings,
+            self._REQUESTED_KEYS,
+            ctx,
+            'the infrastructure property settings is missing required keys'
+        )
         self._context = context_bundle
-        self._infrastructure_property = None
+        self._infrastructure_property = MappingProxyType(
+            cherry_pick_dict(settings, self._REQUESTED_KEYS)
+        )
 
     @property
     @vreport('getting infrastructure property {infrastructure_property}')
@@ -98,36 +111,9 @@ class ExtInfrastructure:
                 | ATSAttributeError: The class is required to provide a '_reporter' object to
                 |                    use the @vreport decorator.
         '''
-        return self._infrastructure_property or {}
-
-    @infrastructure_property.setter
-    @mcheck([('Mapping:settings', None)])
-    @vreport('setting infrastructure property {infrastructure_property}')
-    def infrastructure_property(self, settings: Mapping[str, object]) -> None:
-        '''
-            Property method for setting the project infrastructure property.
-            Note: Splash screen infrastructure comes from info configuration file as read only data.
-
-            :param settings: The project infrastructure property in Mapping format (read only data).
-            :exceptions:
-                | ATSValueError:     Infrastructure property settings is missing required keys.
-                | ATSRuntimeError:   The decorator cannot be used on a standalone function.
-                | ATSAttributeError: The class is required to provide a '_reporter' object to
-                |                    use the @vreport decorator.
-                | ATSTypeError:      Parameter type validation failed.
-                | ATSValueError:     Parameter format validation failed.
-                | ATSRuntimeError:   The decorator is used on a non-class method.
-                | ATSAttributeError: The class does not provide a '_checker' object.
-        '''
-        ctx: str = 'ext_infrastructure::infrastructure_property(...)'
-        msg: str = 'the infrastructure property settings is missing required keys'
-
-        require_keys(settings, self._REQUESTED_KEYS, ctx, msg)
-
-        self._infrastructure_property = cherry_pick_dict(settings, self._REQUESTED_KEYS)
+        return self._infrastructure_property
 
     @vreport('getting info text {infrastructure_property}')
-    @has_attrs('_infrastructure_property')
     def get_info_text(self) -> str | None:
         '''
             Pre-processes info text for splash.
@@ -135,12 +121,11 @@ class ExtInfrastructure:
 
             :return: Hyperlink with info text | None.
             :exceptions:
-                | ATSValueError:     Missing or empty attribute: '_infrastructure_property'.
                 | ATSRuntimeError:   The decorator cannot be used on a standalone function.
                 | ATSAttributeError: The class is required to provide a '_reporter' object to
                 |                    use the @vreport decorator.
         '''
-        name: str = self._infrastructure_property.get(SplashProperty.NAME_SETTING)
+        name: object = self._infrastructure_property.get(SplashProperty.NAME_SETTING)
 
         if not name:
             return None
@@ -148,7 +133,6 @@ class ExtInfrastructure:
         return f'\x1b]8;;{name}\a{name}\x1b]8;;\a'
 
     @vreport('getting issue text {infrastructure_property}')
-    @has_attrs('_infrastructure_property')
     def get_issue_text(self) -> str | None:
         '''
             Pre-processes issue text for splash.
@@ -156,12 +140,11 @@ class ExtInfrastructure:
 
             :return: Hyperlink with issue info | None.
             :exceptions:
-                | ATSValueError:     Missing or empty attribute: '_infrastructure_property'.
                 | ATSRuntimeError:   The decorator cannot be used on a standalone function.
                 | ATSAttributeError: The class is required to provide a '_reporter' object to
                 |                    use the @vreport decorator.
         '''
-        repo: str = self._infrastructure_property.get(SplashProperty.REPOSITORY_SETTING)
+        repo: object = self._infrastructure_property.get(SplashProperty.REPOSITORY_SETTING)
 
         if not repo:
             return None
@@ -169,7 +152,6 @@ class ExtInfrastructure:
         return f'\x1b]8;;{repo}\a{repo}\x1b]8;;\a'
 
     @vreport('getting author text {infrastructure_property}')
-    @has_attrs('_infrastructure_property')
     def get_author_text(self) -> str | None:
         '''
             Pre-processes author text for splash.
@@ -177,12 +159,11 @@ class ExtInfrastructure:
 
             :return: Hyperlink with author info | None.
             :exceptions:
-                | ATSValueError:     Missing or empty attribute: '_infrastructure_property'.
                 | ATSRuntimeError:   The decorator cannot be used on a standalone function.
                 | ATSAttributeError: The class is required to provide a '_reporter' object to
                 |                    use the @vreport decorator.
         '''
-        organization: str = self._infrastructure_property.get(SplashProperty.ORGANIZATION_SETTING)
+        organization: object = self._infrastructure_property.get(SplashProperty.ORGANIZATION_SETTING)
 
         if not organization:
             return None

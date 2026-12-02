@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>isplash_property.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -82,6 +82,7 @@ Note: Splash screen property comes from info configuration file as read only dat
 <dd class="field-odd"><div class="line-block">
 <div class="line">settings - Property methods for setting and getting the splash keys.</div>
 <div class="line">is_settings_enabled - Checks if settings are enabled.</div>
+<div class="line">get_logo - Returns application/tool/script logo path.</div>
 <div class="line">__str__ - Returns the splash keys as a string representation.</div>
 </div>
 </dd>
@@ -109,50 +110,6 @@ Note: Splash screen property comes from info configuration file as read only dat
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Application/tool/script logo path | None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.property.isplash_property.ISplashProperty.get_name">
-<span class="sig-name descname"><span class="pre">get_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/property/isplash_property.html#ISplashProperty.get_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_name" title="Link to this definition">¶</a></dt>
-<dd><p>Returns application/tool/script name.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Application/tool/script name | None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.property.isplash_property.ISplashProperty.get_organization">
-<span class="sig-name descname"><span class="pre">get_organization</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/property/isplash_property.html#ISplashProperty.get_organization"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_organization" title="Link to this definition">¶</a></dt>
-<dd><p>Returns application/tool/script organization.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Application/tool/script organization | None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.property.isplash_property.ISplashProperty.get_repository">
-<span class="sig-name descname"><span class="pre">get_repository</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/property/isplash_property.html#ISplashProperty.get_repository"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_repository" title="Link to this definition">¶</a></dt>
-<dd><p>Returns application/tool/script repository.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Application/tool/script repository | None.</p>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="ats_utilities.splash.property.isplash_property.ISplashProperty.get_use_github_infrastructure">
-<span class="sig-name descname"><span class="pre">get_use_github_infrastructure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/ats_utilities/splash/property/isplash_property.html#ISplashProperty.get_use_github_infrastructure"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_use_github_infrastructure" title="Link to this definition">¶</a></dt>
-<dd><p>Returns True if application/tool/script uses github infrastructure.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>True if application/tool/script uses github infrastructure, False otherwise.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -200,10 +157,6 @@ Note: Splash screen property comes from info configuration file as read only dat
 <li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty._is_protocol"><code class="docutils literal notranslate"><span class="pre">ISplashProperty._is_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty._is_runtime_protocol"><code class="docutils literal notranslate"><span class="pre">ISplashProperty._is_runtime_protocol</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_logo"><code class="docutils literal notranslate"><span class="pre">ISplashProperty.get_logo()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_name"><code class="docutils literal notranslate"><span class="pre">ISplashProperty.get_name()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_organization"><code class="docutils literal notranslate"><span class="pre">ISplashProperty.get_organization()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_repository"><code class="docutils literal notranslate"><span class="pre">ISplashProperty.get_repository()</span></code></a></li>
-<li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.get_use_github_infrastructure"><code class="docutils literal notranslate"><span class="pre">ISplashProperty.get_use_github_infrastructure()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.is_settings_enabled"><code class="docutils literal notranslate"><span class="pre">ISplashProperty.is_settings_enabled()</span></code></a></li>
 <li><a class="reference internal" href="#ats_utilities.splash.property.isplash_property.ISplashProperty.settings"><code class="docutils literal notranslate"><span class="pre">ISplashProperty.settings</span></code></a></li>
 </ul>

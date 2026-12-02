@@ -1,58 +1,75 @@
 # -*- coding: UTF-8 -*-
 
-import unittest
+'''
+Module
+    expose_test.py
+Copyright
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
+    ats_utilities is free software: you can redistribute it and/or modify it
+    under the terms of the GNU General Public License as published by the
+    Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+    ats_utilities is distributed in the hope that it will be useful, but
+    WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+    See the GNU General Public License for more details.
+    You should have received a copy of the GNU General Public License along
+    with this program. If not, see <http://www.gnu.org/licenses/>.
+Info
+    Unit tests for InfoExpose.
+'''
 
-from ats_utilities.exceptions import ATSValueError
+from __future__ import annotations
+
+from unittest import TestCase, main
+
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.info.setup.expose import InfoExpose
-from ats_utilities.info.setup.iexpose import IInfoExpose
 from ats_utilities.info.setup.keys import InfoBundleKeys
 
+__author__ = 'Vladimir Roncevic'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
+__credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
+__license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
+__version__ = '3.4.8'
+__maintainer__ = 'Vladimir Roncevic'
+__email__ = 'elektron.ronca@gmail.com'
+__status__ = 'Development'
 
-class TestInfoExpose(unittest.TestCase):
-    """Unit test suite covering the InfoExpose concrete implementation."""
 
-    def setUp(self):
-        """Prepare sample valid configuration mappings for tests."""
-        self.valid_config = {
-            InfoBundleKeys.ATS_NAME: "ats_utilities",
-            InfoBundleKeys.ATS_VERSION: "3.4.7",
-            InfoBundleKeys.ATS_BUILD_DATE: "2026-08-01",
-            InfoBundleKeys.ATS_LICENCE: "GPL-3.0-or-later",
-            InfoBundleKeys.ATS_REPOSITORY: "https://github.com/vroncevic/ats_utilities",
-            InfoBundleKeys.ATS_ORGANIZATION: "ats",
-            InfoBundleKeys.ATS_USE_GITHUB_INFRASTRUCTURE: True,
-            InfoBundleKeys.ATS_LOGO_PATH: "/path/to/logo.png",
-            InfoBundleKeys.ATS_LOG_FILE: "/path/to/app.log",
-            InfoBundleKeys.ATS_INFO_OK: True,
-        }
+class InfoExposeTest(TestCase):
+    '''
+        Defines unit tests for InfoExpose.
 
-    def test_protocol_conformance(self):
-        """Test if InfoExpose satisfies the runtime_checkable IInfoExpose protocol interface."""
-        self.assertIsInstance(InfoExpose, IInfoExpose)
+        It defines:
 
-    def test_get_all_properties_success(self):
-        """Test successfully extracting all configuration properties."""
-        self.assertEqual(InfoExpose.get_name(self.valid_config), "ats_utilities")
-        self.assertEqual(InfoExpose.get_version(self.valid_config), "3.4.7")
-        self.assertEqual(InfoExpose.get_build_date(self.valid_config), "2026-08-01")
-        self.assertEqual(InfoExpose.get_licence(self.valid_config), "GPL-3.0-or-later")
-        self.assertEqual(InfoExpose.get_repository(self.valid_config), "https://github.com/vroncevic/ats_utilities")
-        self.assertEqual(InfoExpose.get_organization(self.valid_config), "ats")
-        self.assertTrue(InfoExpose.get_use_github_infrastructure(self.valid_config))
-        self.assertEqual(InfoExpose.get_logo_path(self.valid_config), "/path/to/logo.png")
-        self.assertEqual(InfoExpose.get_log_file(self.valid_config), "/path/to/app.log")
-        self.assertTrue(InfoExpose.get_info_ok(self.valid_config))
+            :methods:
+                | test_get_required - Verifies required key extraction and error on missing key.
+                | test_get_optional - Verifies optional key extraction and fallback default.
+    '''
 
-    def test_get_property_missing_key_raises_exception(self):
-        """Test extracting properties from config missing required keys raises ATSValueError."""
-        incomplete_config = {"ats_version": "1.0.0"}
+    def test_get_required(self) -> None:
+        '''
+            Verifies get_required returns present value and raises on missing key.
 
+            :exceptions: None.
+        '''
+        config = {InfoBundleKeys.ATS_NAME: 'mytool'}
+        self.assertEqual(InfoExpose.get_required(config, InfoBundleKeys.ATS_NAME), 'mytool')
         with self.assertRaises(ATSValueError):
-            InfoExpose.get_name(incomplete_config)
+            InfoExpose.get_required(config, InfoBundleKeys.ATS_VERSION)
 
-        with self.assertRaises(ATSValueError):
-            InfoExpose.get_build_date(incomplete_config)
+    def test_get_optional(self) -> None:
+        '''
+            Verifies get_optional returns value when present and default when absent.
+
+            :exceptions: None.
+        '''
+        config = {InfoBundleKeys.ATS_LOGO_PATH: 'logo.png'}
+        self.assertEqual(InfoExpose.get_optional(config, InfoBundleKeys.ATS_LOGO_PATH), 'logo.png')
+        self.assertIsNone(InfoExpose.get_optional(config, InfoBundleKeys.ATS_REPOSITORY))
+        self.assertEqual(InfoExpose.get_optional(config, InfoBundleKeys.ATS_REPOSITORY, 'n/a'), 'n/a')
 
 
-if __name__ == "__main__":
-    unittest.main()
+if __name__ == '__main__':
+    main()

@@ -7,17 +7,7 @@ Subpackages
 .. toctree::
    :maxdepth: 4
 
-   ats_utilities.info.build_date
-   ats_utilities.info.info_ok
-   ats_utilities.info.licence
-   ats_utilities.info.log_file
-   ats_utilities.info.logo
-   ats_utilities.info.name
-   ats_utilities.info.organization
-   ats_utilities.info.repository
    ats_utilities.info.setup
-   ats_utilities.info.use_github
-   ats_utilities.info.version
 
 Submodules
 ----------
@@ -25,6 +15,8 @@ Submodules
 .. toctree::
    :maxdepth: 4
 
+   ats_utilities.info.data
+   ats_utilities.info.data_validator
    ats_utilities.info.engine
    ats_utilities.info.imanager
 

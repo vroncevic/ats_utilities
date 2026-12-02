@@ -52,7 +52,7 @@
 <dl class="simple">
 <dt>Module</dt><dd><p>registry.py</p>
 </dd>
-<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2026 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
+<dt>Copyright</dt><dd><p>Copyright (C) 2017 - 2027 Vladimir Roncevic &lt;<a class="reference external" href="mailto:elektron&#46;ronca&#37;&#52;&#48;gmail&#46;com">elektron<span>&#46;</span>ronca<span>&#64;</span>gmail<span>&#46;</span>com</a>&gt;
 ats_utilities is free software: you can redistribute it and/or modify it
 under the terms of the GNU General Public License as published by the
 Free Software Foundation, either version 3 of the License, or
@@ -64,14 +64,14 @@ See the GNU General Public License for more details.
 You should have received a copy of the GNU General Public License along
 with this program. If not, see &lt;<a class="reference external" href="http://www.gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.</p>
 </dd>
-<dt>Info</dt><dd><p>Encapsulates the core runtime components for the simplification of the info bundle.</p>
+<dt>Info</dt><dd><p>Orchestrates dependency injection and creates InfoBundle instances.</p>
 </dd>
 </dl>
 <dl class="py class">
 <dt class="sig sig-object py" id="ats_utilities.info.setup.registry.InfoBundleRegistry">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">ats_utilities.info.setup.registry.</span></span><span class="sig-name descname"><span class="pre">InfoBundleRegistry</span></span><a class="reference internal" href="_modules/ats_utilities/info/setup/registry.html#InfoBundleRegistry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#ats_utilities.info.setup.registry.InfoBundleRegistry" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
-<p>Encapsulates the core runtime components for the simplification of the info bundle.</p>
+<p>Orchestrates dependency injection and creates InfoBundle instances.</p>
 <p>It defines:</p>
 <blockquote>
 <div><dl class="field-list">
@@ -96,16 +96,8 @@ with this program. If not, see &lt;<a class="reference external" href="http://ww
 </dd>
 <dt class="field-odd">Exceptions<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="line-block">
-<div class="line">ATSValueError: The info bundle dependencies must be provided and have proper values.</div>
-<div class="line">ATSTypeError:  The info bundle dependencies must be an instance of Mapping and its</div>
-<div class="line-block">
-<div class="line">attributes must be instances of their respective types.</div>
-</div>
-<div class="line">ATSValueError: The info bundle must be provided and have proper values.</div>
-<div class="line">ATSTypeError:  The info bundle must be an instance of InfoBundle and its</div>
-<div class="line-block">
-<div class="line">attributes must be instances of their respective types.</div>
-</div>
+<div class="line">ATSValueError: Dependencies or bundle values are invalid.</div>
+<div class="line">ATSTypeError:  Dependencies or bundle types are invalid.</div>
 </div>
 </dd>
 </dl>

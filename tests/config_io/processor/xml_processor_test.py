@@ -30,15 +30,15 @@ class TestXMLProcessor(unittest.TestCase):
 
     def test_initialization_without_scheme(self) -> None:
         """Test instantiation with no validation scheme provided defaults root tag name."""
-        processor = XMLProcessor()
-        self.assertIsNone(processor._root)
-        self.assertIsNone(processor._scheme)
+        processor = XMLProcessor({})
+        self.assertEqual(len(processor._root), 0)
+        self.assertEqual(processor._scheme, {})
         self.assertEqual(processor._root_tag, 'configuration')
 
     def test_initialization_with_scheme(self) -> None:
         """Test instantiation resolves custom root tag name specified via scheme parameters."""
         processor = XMLProcessor(scheme=self.sample_scheme)
-        self.assertIsNone(processor._root)
+        self.assertEqual(len(processor._root), 0)
         self.assertEqual(processor._scheme, self.sample_scheme)
         self.assertEqual(processor._root_tag, 'ats_utility')
 
@@ -53,7 +53,7 @@ class TestXMLProcessor(unittest.TestCase):
 
     def test_deserialize_invalid_xml_format(self) -> None:
         """Test that deserialization catches ET.ParseError and returns False."""
-        processor = XMLProcessor()
+        processor = XMLProcessor({})
         invalid_xml = "<ats_utility><verbose>True</verbose>"  # Missing closing root element tag
         
         success = processor.deserialize(invalid_xml)
@@ -69,7 +69,7 @@ class TestXMLProcessor(unittest.TestCase):
 
     def test_serialize_formats_correctly(self) -> None:
         """Test that serialize exports internal element elements back to an XML string."""
-        processor = XMLProcessor()
+        processor = XMLProcessor({})
         processor._root = ET.Element("configuration")
         child = ET.SubElement(processor._root, "item")
         child.text = "value"
@@ -79,13 +79,13 @@ class TestXMLProcessor(unittest.TestCase):
 
     def test_serialize_empty_root_returns_empty_string(self) -> None:
         """Test that serialization returns an empty string when no root element structure exists."""
-        processor = XMLProcessor()
+        processor = XMLProcessor({})
         self.assertEqual(processor.serialize(), '')
 
     def test_update_data_creates_new_root_if_none(self) -> None:
         """Test updating data automatically scaffolds a root element if none exists."""
         processor = XMLProcessor(scheme=self.sample_scheme)
-        self.assertIsNone(processor._root)
+        self.assertEqual(len(processor._root), 0)
 
         updates = {
             "ats_name": "my_xml_app",
@@ -118,16 +118,18 @@ class TestXMLProcessor(unittest.TestCase):
         processor = XMLProcessor(scheme=self.sample_scheme)
         processor.deserialize(self.valid_xml_content)
 
-        with patch.object(processor, 'validate_by_scheme', return_value=False):
+        with patch(
+            'ats_utilities.config_io.processor.xml_processor.SchemeValidator.validate_xml',
+            return_value=False
+        ):
             success = processor.update_data({"verbose": "ModifiedValue"})
-            
+
             self.assertFalse(success)
-            # Reverted structure must reflect initial parsing state perfectly
             self.assertEqual(processor.to_dict()["verbose"], "True")
 
     def test_to_dict_empty_processor(self) -> None:
         """Test to_dict returns an empty dictionary when no XML payload is parsed."""
-        processor = XMLProcessor()
+        processor = XMLProcessor({})
         self.assertEqual(processor.to_dict(), {})
 
     def test_to_dict_with_scheme(self) -> None:
@@ -145,7 +147,7 @@ class TestXMLProcessor(unittest.TestCase):
 
     def test_to_dict_without_scheme(self) -> None:
         """Test dictionary extraction falls back to direct flat children tags if no scheme exists."""
-        processor = XMLProcessor(scheme=None)
+        processor = XMLProcessor(scheme={})
         raw_xml = "<configuration><key1>val1</key1><key2>val2</key2></configuration>"
         processor.deserialize(raw_xml)
 
@@ -204,21 +206,10 @@ class TestXMLProcessor(unittest.TestCase):
         self.assertEqual(result["hostname"], "")
         self.assertEqual(result["verbose"], "True")
 
-    def test_validate_by_scheme_without_root(self) -> None:
-        """Test that validation fails immediately if there is no root element available."""
-        processor = XMLProcessor(scheme=self.sample_scheme)
-        self.assertFalse(processor.validate_by_scheme())
-
-    def test_validate_by_scheme_without_scheme_returns_true(self) -> None:
-        """Test that validation returns True by default when scheme is None."""
-        processor = XMLProcessor(scheme=None)
-        processor._root = ET.Element("configuration")
-        self.assertTrue(processor.validate_by_scheme())
-
     @patch("ats_utilities.config_io.processor.xml_processor.to_str")
     def test_string_representation(self, mock_to_str: MagicMock) -> None:
         """Test that __str__ delegates representation formatting properly to reflection utilities."""
-        processor = XMLProcessor()
+        processor = XMLProcessor({})
         mock_to_str.return_value = "XMLProcessor{root=None}"
 
         result = str(processor)

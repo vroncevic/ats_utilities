@@ -4,7 +4,7 @@
 Module
     progress_bar.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -22,15 +22,15 @@ Info
 
 from __future__ import annotations
 
-import sys
+from sys import stdout
 
 from ats_utilities.utils.reflection import to_str
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2017 - 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__ = '(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__ = '3.4.7'
+__version__ = '3.4.8'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Development'
@@ -58,7 +58,6 @@ class ProgressBar:
                 | set_level - Sets level for progress bar.
                 | plot_progress - Plots progress bar.
                 | set_and_plot - Sets and plots progress bar.
-                | __del__ - Dunder del method for progress bar.
                 | __str__ - Returns the progress bar as a string representation.
     '''
 
@@ -84,11 +83,11 @@ class ProgressBar:
         self._end = end
         self._start = start
         self._bar_length = self.DEFAULT_BAR_LENGTH
-        self.set_level(self._start)
         self._plotted = False
         self._level = 0
         self._ratio = 0.0
         self._level_chars = 0
+        self.set_level(self._start)
 
     def set_level(self, level: int) -> None:
         '''
@@ -116,17 +115,14 @@ class ProgressBar:
             :exceptions: None.
         '''
         start_position: float = (columns / 2) - (columns / 10)
-        number_of_tabs: int = int((start_position/8) - 3)
-        sys.stdout.write(
-            '\r %s %3i%% %s%s'.expandtabs(4) % (
-                '\011' * number_of_tabs,
-                int(self._ratio * 100.0),
-                self.DEFAULT_CHAR_ON * int(self._level_chars),
-                self.DEFAULT_CHAR_OFF *
-                int(self._bar_length - self._level_chars)
-            )
-        )
-        sys.stdout.flush()
+        number_of_tabs: int = int((start_position / 8) - 3)
+        tabs: str = '\011' * number_of_tabs
+        percent: int = int(self._ratio * 100.0)
+        bar_on: str = self.DEFAULT_CHAR_ON * int(self._level_chars)
+        bar_off: str = self.DEFAULT_CHAR_OFF * int(self._bar_length - self._level_chars)
+        line: str = f'\r {tabs} {percent:3d}% {bar_on}{bar_off}'.expandtabs(4)
+        stdout.write(line)
+        stdout.flush()
         self._plotted = True
 
     def set_and_plot(self, level: int, columns: int) -> None:
@@ -141,14 +137,6 @@ class ProgressBar:
         self.set_level(level)
         if (not self._plotted) or (old_chars != self._level_chars):
             self.plot_progress(columns)
-
-    def __del__(self) -> None:
-        '''
-            Dunder del method for ProgressBar.
-
-            :exceptions: None.
-        '''
-        sys.stdout.write('\n')
 
     def __str__(self) -> str:
         '''

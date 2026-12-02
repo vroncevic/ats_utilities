@@ -4,7 +4,7 @@
 Module
     engine_test.py
 Copyright
-    Copyright (C) 2017 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2017 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     ats_utilities is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -23,14 +23,15 @@ from __future__ import annotations
 
 import unittest
 
-from ats_utilities.exceptions import ATSTypeError, ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 from ats_utilities.reporter.theme.engine import ConsoleTheme
 
 __author__: str = 'Vladimir Roncevic'
 __copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.7'
+__version__: str = '3.4.8'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'
@@ -53,7 +54,7 @@ class EngineTest(unittest.TestCase):
 
     def test_init(self) -> None:
         # Default initialization
-        theme = ConsoleTheme()
+        theme = ConsoleTheme(ConsoleTheme.DEFAULT_PALETTE_COLORS)
         self.assertEqual(theme.get_color("success"), "\x1b[32m")
 
         # Custom initialization
@@ -66,12 +67,12 @@ class EngineTest(unittest.TestCase):
             ConsoleTheme("invalid")  # type: ignore
 
     def test_get_color_valid(self) -> None:
-        theme = ConsoleTheme()
+        theme = ConsoleTheme(ConsoleTheme.DEFAULT_PALETTE_COLORS)
         self.assertEqual(theme.get_color("verbose"), "\x1b[34m")
         self.assertEqual(theme.get_color("reset"), "\x1b[0m")
 
     def test_get_color_invalid(self) -> None:
-        theme = ConsoleTheme()
+        theme = ConsoleTheme(ConsoleTheme.DEFAULT_PALETTE_COLORS)
 
         # None type
         with self.assertRaises(ATSValueError):
@@ -85,8 +86,16 @@ class EngineTest(unittest.TestCase):
         with self.assertRaises(ATSValueError):
             theme.get_color("missing")
 
+    def test_format_message(self) -> None:
+        theme = ConsoleTheme(ConsoleTheme.DEFAULT_PALETTE_COLORS)
+        self.assertEqual(theme.format_message([], "verbose"), "")
+        formatted = theme.format_message(["hello", "world"], "verbose")
+        self.assertIn("hello world", formatted)
+        self.assertIn("\x1b[34m", formatted)
+        self.assertIn("\x1b[0m", formatted)
+
     def test_str(self) -> None:
-        theme = ConsoleTheme()
+        theme = ConsoleTheme(ConsoleTheme.DEFAULT_PALETTE_COLORS)
         self.assertIn("ConsoleTheme", str(theme))
 
 

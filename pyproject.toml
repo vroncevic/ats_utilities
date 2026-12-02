@@ -1,3 +1,52 @@
 [build-system]
-requires = ['setuptools', 'wheel']
-build-backend = 'setuptools.build_meta'
+requires = ["setuptools>=77.0.0", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ats_utilities"
+version = "3.4.8"
+description = "Python App/Tool/Script Utilities"
+readme = { file = "README.md", content-type = "text/markdown" }
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [
+    { name = "Vladimir Roncevic", email = "elektron.ronca@gmail.com" }
+]
+keywords = [
+    "utility",
+    "configuration",
+    "logger",
+    "options",
+    "command-line",
+    "validation",
+]
+classifiers = [
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+    "PyYAML",
+]
+
+[project.urls]
+Homepage = "https://vroncevic.github.io/ats_utilities"
+Repository = "https://github.com/vroncevic/ats_utilities"
+
+[dependency-groups]
+dev = [
+    "build",
+    "coverage",
+    "pylint",
+]
+docs = [
+    "sphinx",
+]
+
+[tool.setuptools.packages.find]
+include = ["ats_utilities*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+ats_utilities = ["**/*"]

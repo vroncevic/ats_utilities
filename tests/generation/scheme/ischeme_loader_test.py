@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import unittest
 from collections.abc import Mapping
-from typing import Any
 
 from ats_utilities.generation.scheme.ischeme_loader import ISchemeLoader
 

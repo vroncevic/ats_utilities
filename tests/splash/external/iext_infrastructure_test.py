@@ -9,8 +9,8 @@ Info
 
 from __future__ import annotations
 
-import unittest
-from typing import Any
+from collections.abc import Mapping
+from unittest import TestCase, main
 
 from ats_utilities.splash.external.iext_infrastructure import IExtInfrastructure
 
@@ -18,21 +18,16 @@ from ats_utilities.splash.external.iext_infrastructure import IExtInfrastructure
 class ConcreteExtInfrastructure:
     '''Mock implementation of IExtInfrastructure protocol for testing purposes.'''
 
-    def __init__(self, initial_property: Any = None) -> None:
-        self._infrastructure_property: Any = initial_property or {
+    def __init__(self, initial_property: Mapping[str, str] | None = None) -> None:
+        self._infrastructure_property: Mapping[str, str] = initial_property or {
             "info_url": "https://github.com/vroncevic/ats_utilities",
             "issues_url": "https://github.com/vroncevic/ats_utilities/issues",
             "author_url": "https://vroncevic.github.io"
         }
 
     @property
-    def infrastructure_property(self) -> Any:
+    def infrastructure_property(self) -> Mapping[str, str]:
         return self._infrastructure_property
-
-    @infrastructure_property.setter
-    def infrastructure_property(self, setup: Any) -> None:
-        if isinstance(setup, dict):
-            self._infrastructure_property = setup
 
     def get_info_text(self) -> str:
         return f"Info: {self._infrastructure_property.get('info_url', '')}"
@@ -54,7 +49,7 @@ class IncompleteExtInfrastructure:
         return "Incomplete Info"
 
 
-class TestIExtInfrastructure(unittest.TestCase):
+class TestIExtInfrastructure(TestCase):
     '''Test suite for IExtInfrastructure protocol using unittest framework.'''
 
     def setUp(self) -> None:
@@ -70,18 +65,10 @@ class TestIExtInfrastructure(unittest.TestCase):
         incomplete = IncompleteExtInfrastructure()
         self.assertFalse(isinstance(incomplete, IExtInfrastructure))
 
-    def test_infrastructure_property_getter_and_setter(self) -> None:
-        '''Tests getter and setter for infrastructure_property.'''
+    def test_infrastructure_property_getter(self) -> None:
+        '''Tests getter for infrastructure_property.'''
         current_prop = self.infrastructure.infrastructure_property
         self.assertIn("info_url", current_prop)
-
-        new_prop = {
-            "info_url": "https://github.com/vroncevic/new_repo",
-            "issues_url": "https://github.com/vroncevic/new_repo/issues",
-            "author_url": "https://vroncevic.github.io"
-        }
-        self.infrastructure.infrastructure_property = new_prop
-        self.assertEqual(self.infrastructure.infrastructure_property, new_prop)
 
     def test_get_info_text(self) -> None:
         '''Tests get_info_text method for preprocessing info text.'''
@@ -104,4 +91,4 @@ class TestIExtInfrastructure(unittest.TestCase):
 
 
 if __name__ == '__main__':
-    unittest.main()
+    main()
