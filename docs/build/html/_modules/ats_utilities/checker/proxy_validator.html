@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.checker.proxy_validator &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.checker.proxy_validator</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    proxy_validator.py</span>
 <span class="sd">Copyright</span>
@@ -57,38 +57,38 @@
 <span class="sd">    Defines mcheck decorator for checking method parameters.</span>
 <span class="sd">    Utility for parameter validation borrowing Checker from class instances.</span>
 <span class="sd">    Mechanism for parameters checking in methods and functions.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Sequence</span>
-<span class="kn">from</span> <span class="nn">inspect</span> <span class="kn">import</span> <span class="n">signature</span><span class="p">,</span> <span class="n">Signature</span>
-<span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">lru_cache</span><span class="p">,</span> <span class="n">wraps</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">cast</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">inspect</span><span class="w"> </span><span class="kn">import</span> <span class="n">signature</span><span class="p">,</span> <span class="n">Signature</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span><span class="p">,</span> <span class="n">wraps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">cast</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.ichecker</span> <span class="kn">import</span> <span class="n">IChecker</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.setup.types</span> <span class="kn">import</span> <span class="n">Parameters</span><span class="p">,</span> <span class="n">CheckerErrorType</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_runtime_error</span> <span class="kn">import</span> <span class="n">ATSRuntimeError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_type_error</span> <span class="kn">import</span> <span class="n">ATSTypeError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_value_error</span> <span class="kn">import</span> <span class="n">ATSValueError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.context_error</span> <span class="kn">import</span> <span class="n">raise_error</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.checker.ichecker</span><span class="w"> </span><span class="kn">import</span> <span class="n">IChecker</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.checker.setup.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parameters</span><span class="p">,</span> <span class="n">CheckerErrorType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_runtime_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSRuntimeError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_type_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSTypeError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_value_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSValueError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.context_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">raise_error</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_none</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.8'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="validate_specs">
 <a class="viewcode-back" href="../../../ats_utilities.checker.proxy_validator.html#ats_utilities.checker.proxy_validator.validate_specs">[docs]</a>
-<span class="k">def</span> <span class="nf">validate_specs</span><span class="p">(</span><span class="n">specs</span><span class="p">:</span> <span class="n">Parameters</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_specs</span><span class="p">(</span><span class="n">specs</span><span class="p">:</span> <span class="n">Parameters</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Validates the specifications list structure.</span>
 
 <span class="sd">        :param specs: The parameter specification list to validate.</span>
@@ -96,57 +96,57 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | ATSValueError: The specs must be provided.</span>
 <span class="sd">            | ATSTypeError:  The specs must be a list of (str, object) tuples.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">context</span> <span class="k">if</span> <span class="n">context</span> <span class="k">else</span> <span class="s1">&#39;validate_specs(...)&#39;</span>
-    <span class="n">fmt_msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;the expected format: [(&#39;expected_type:param_name&#39;, default_value), ...]&quot;</span>
-    <span class="n">msg_not_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the specs must be provided, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">&#39;</span>
-    <span class="n">msg_specs_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the specs must be a Sequence, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">&#39;</span>
+<span class="sd">    '''</span>
+    <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">context</span> <span class="k">if</span> <span class="n">context</span> <span class="k">else</span> <span class="s1">'validate_specs(...)'</span>
+    <span class="n">fmt_msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"the expected format: [('expected_type:param_name', default_value), ...]"</span>
+    <span class="n">msg_not_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'the specs must be provided, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">'</span>
+    <span class="n">msg_specs_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'the specs must be a Sequence, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">'</span>
 
     <span class="n">not_none</span><span class="p">(</span><span class="n">specs</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_not_none</span><span class="p">)</span>
     <span class="n">istype</span><span class="p">(</span><span class="n">specs</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_specs_istype</span><span class="p">)</span>
 
     <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">item</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">specs</span><span class="p">):</span>
-        <span class="n">msg_item_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the spec item at index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1"> must be a list/tuple, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="n">msg_item_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'the spec item at index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1"> must be a list/tuple, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">'</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_item_istype</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
             <span class="n">raise_error</span><span class="p">(</span>
                 <span class="n">fallback_context</span><span class="o">=</span><span class="n">ctx</span><span class="p">,</span>
-                <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;the spec item at index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1"> must be a tuple of length 2, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+                <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">'the spec item at index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1"> must be a tuple of length 2, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
                 <span class="n">exc_context</span><span class="o">=</span><span class="n">ctx</span><span class="p">,</span>
                 <span class="n">exc_message</span><span class="o">=</span><span class="kc">None</span>
             <span class="p">)</span>
 
-        <span class="n">istype</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;the spec key at index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1"> must be a string, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span></div>
+        <span class="n">istype</span><span class="p">(</span><span class="n">item</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'the spec key at index </span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s1"> must be a string, </span><span class="si">{</span><span class="n">fmt_msg</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span></div>
 
 
 
 <div class="viewcode-block" id="parse_type_spec">
 <a class="viewcode-back" href="../../../ats_utilities.checker.proxy_validator.html#ats_utilities.checker.proxy_validator.parse_type_spec">[docs]</a>
 <span class="nd">@lru_cache</span><span class="p">(</span><span class="n">maxsize</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
-<span class="k">def</span> <span class="nf">parse_type_spec</span><span class="p">(</span><span class="n">raw_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">pname</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">parse_type_spec</span><span class="p">(</span><span class="n">raw_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">pname</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Parses and caches optionality and normalized checker spec for a parameter.</span>
 
-<span class="sd">        :param raw_type: The raw type expression (e.g. &#39;str | None&#39;).</span>
+<span class="sd">        :param raw_type: The raw type expression (e.g. 'str | None').</span>
 <span class="sd">        :param pname: The parameter name.</span>
 <span class="sd">        :param separator: The format validator separator.</span>
 <span class="sd">        :return: Tuple of (is_optional, normalized_spec).</span>
 <span class="sd">        :exceptions: None.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">type_parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">part</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">raw_type</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;|&#39;</span><span class="p">)]</span>
-    <span class="n">is_optional</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="s1">&#39;None&#39;</span> <span class="ow">in</span> <span class="n">type_parts</span>
-    <span class="n">non_none_parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">part</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">type_parts</span> <span class="k">if</span> <span class="n">part</span> <span class="o">!=</span> <span class="s1">&#39;None&#39;</span><span class="p">]</span>
+<span class="sd">    '''</span>
+    <span class="n">type_parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">part</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">raw_type</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'|'</span><span class="p">)]</span>
+    <span class="n">is_optional</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="s1">'None'</span> <span class="ow">in</span> <span class="n">type_parts</span>
+    <span class="n">non_none_parts</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="n">part</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">type_parts</span> <span class="k">if</span> <span class="n">part</span> <span class="o">!=</span> <span class="s1">'None'</span><span class="p">]</span>
     <span class="n">target_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="s1">&#39; | &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">non_none_parts</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">is_optional</span> <span class="ow">and</span> <span class="n">non_none_parts</span><span class="p">)</span> <span class="k">else</span> <span class="n">raw_type</span>
+        <span class="s1">' | '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">non_none_parts</span><span class="p">)</span> <span class="k">if</span> <span class="p">(</span><span class="n">is_optional</span> <span class="ow">and</span> <span class="n">non_none_parts</span><span class="p">)</span> <span class="k">else</span> <span class="n">raw_type</span>
     <span class="p">)</span>
-    <span class="k">return</span> <span class="n">is_optional</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">target_type</span><span class="si">}{</span><span class="n">separator</span><span class="si">}{</span><span class="n">pname</span><span class="si">}</span><span class="s1">&#39;</span></div>
+    <span class="k">return</span> <span class="n">is_optional</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">target_type</span><span class="si">}{</span><span class="n">separator</span><span class="si">}{</span><span class="n">pname</span><span class="si">}</span><span class="s1">'</span></div>
 
 
 
 <div class="viewcode-block" id="validate_args">
 <a class="viewcode-back" href="../../../ats_utilities.checker.proxy_validator.html#ats_utilities.checker.proxy_validator.validate_args">[docs]</a>
-<span class="k">def</span> <span class="nf">validate_args</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">validate_args</span><span class="p">(</span>
     <span class="n">func_signature</span><span class="p">:</span> <span class="n">Signature</span><span class="p">,</span>
     <span class="n">args</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
     <span class="n">kwargs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">],</span>
@@ -154,7 +154,7 @@
     <span class="n">checker</span><span class="p">:</span> <span class="n">IChecker</span><span class="p">,</span>
     <span class="n">exc_context</span><span class="p">:</span> <span class="nb">str</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Validates the argument values against parameter specification.</span>
 
 <span class="sd">        :param func_signature: The cached signature of the decorated function.</span>
@@ -167,7 +167,7 @@
 <span class="sd">            | ATSValueError: The specification format is invalid.</span>
 <span class="sd">            | ATSTypeError:  The parameter type validation failed.</span>
 <span class="sd">            | ATSValueError: The parameter format validation failed.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="c1"># Safely bind the passed args and kwargs to the cached function signature</span>
     <span class="n">bound_arguments</span> <span class="o">=</span> <span class="n">func_signature</span><span class="o">.</span><span class="n">bind</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
@@ -185,7 +185,7 @@
         <span class="k">if</span> <span class="n">separator</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">exp_type</span><span class="p">:</span>
             <span class="n">raise_error</span><span class="p">(</span>
                 <span class="n">fallback_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
-                <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;the format of parameter </span><span class="si">{</span><span class="n">exp_type</span><span class="si">}</span><span class="s1"> is not valid&#39;</span><span class="p">,</span>
+                <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">'the format of parameter </span><span class="si">{</span><span class="n">exp_type</span><span class="si">}</span><span class="s1"> is not valid'</span><span class="p">,</span>
                 <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
                 <span class="n">exc_message</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                 <span class="n">exc_class</span><span class="o">=</span><span class="n">ATSValueError</span>
@@ -213,11 +213,11 @@
         <span class="k">return</span>
 
     <span class="n">is_type_error</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="n">error_id</span> <span class="o">==</span> <span class="n">CheckerErrorType</span><span class="o">.</span><span class="n">TYPE_ERROR</span>
-    <span class="n">err_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the type error&#39;</span> <span class="k">if</span> <span class="n">is_type_error</span> <span class="k">else</span> <span class="s1">&#39;the format error&#39;</span>
+    <span class="n">err_prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the type error'</span> <span class="k">if</span> <span class="n">is_type_error</span> <span class="k">else</span> <span class="s1">'the format error'</span>
     <span class="n">err_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">Exception</span><span class="p">]</span> <span class="o">=</span> <span class="n">ATSTypeError</span> <span class="k">if</span> <span class="n">is_type_error</span> <span class="k">else</span> <span class="n">ATSValueError</span>
     <span class="n">raise_error</span><span class="p">(</span>
         <span class="n">fallback_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
-        <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">err_prefix</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">report_message</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+        <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">err_prefix</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">report_message</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
         <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
         <span class="n">exc_message</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="n">exc_class</span><span class="o">=</span><span class="n">err_class</span>
@@ -227,8 +227,8 @@
 
 <div class="viewcode-block" id="mcheck">
 <a class="viewcode-back" href="../../../ats_utilities.checker.proxy_validator.html#ats_utilities.checker.proxy_validator.mcheck">[docs]</a>
-<span class="k">def</span> <span class="nf">mcheck</span><span class="p">[</span><span class="n">F</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]](</span><span class="n">specs</span><span class="p">:</span> <span class="n">Parameters</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mcheck</span><span class="p">[</span><span class="n">F</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]](</span><span class="n">specs</span><span class="p">:</span> <span class="n">Parameters</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Decorator supporting class methods (instance methods, classmethods).</span>
 <span class="sd">        Borrows the checker object dynamically from the class instance </span>
 <span class="sd">        to validate method parameters.</span>
@@ -241,47 +241,47 @@
 <span class="sd">            | ATSValueError:     The parameter format validation failed.</span>
 <span class="sd">            | ATSRuntimeError:   The decorator used on a non-class method.</span>
 <span class="sd">            | ATSAttributeError: The class does not provide a _checker object.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">validate_specs</span><span class="p">(</span><span class="n">specs</span><span class="p">,</span> <span class="s1">&#39;mcheck(...)&#39;</span><span class="p">)</span>
+<span class="sd">    '''</span>
+    <span class="n">validate_specs</span><span class="p">(</span><span class="n">specs</span><span class="p">,</span> <span class="s1">'mcheck(...)'</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">F</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">F</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span><span class="p">:</span>
         <span class="n">func_signature</span><span class="p">:</span> <span class="n">Signature</span> <span class="o">=</span> <span class="n">signature</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
 
         <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-        <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
             <span class="c1"># Capturing the class instance (self is always the first argument in args)</span>
             <span class="n">self_instance</span> <span class="o">=</span> <span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">args</span> <span class="k">else</span> <span class="kc">None</span>
 
             <span class="k">if</span> <span class="n">self_instance</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">raise_error</span><span class="p">(</span>
-                    <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;mcheck::decorator(...)&#39;</span><span class="p">,</span>
-                    <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;the decorator @mcheck on </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1"> can only be used on class methods&#39;</span><span class="p">,</span>
-                    <span class="n">exc_context</span><span class="o">=</span><span class="s1">&#39;mcheck::decorator(...)&#39;</span><span class="p">,</span>
+                    <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'mcheck::decorator(...)'</span><span class="p">,</span>
+                    <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">'the decorator @mcheck on </span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1"> can only be used on class methods'</span><span class="p">,</span>
+                    <span class="n">exc_context</span><span class="o">=</span><span class="s1">'mcheck::decorator(...)'</span><span class="p">,</span>
                     <span class="n">exc_message</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                     <span class="n">exc_class</span><span class="o">=</span><span class="n">ATSRuntimeError</span>
                 <span class="p">)</span>
 
-            <span class="n">context_bundle</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">self_instance</span><span class="p">,</span> <span class="s1">&#39;_context&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">context_bundle</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">self_instance</span><span class="p">,</span> <span class="s1">'_context'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
-            <span class="k">if</span> <span class="n">context_bundle</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">self_instance</span><span class="p">,</span> <span class="s1">&#39;get_context&#39;</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">context_bundle</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">self_instance</span><span class="p">,</span> <span class="s1">'get_context'</span><span class="p">):</span>
                 <span class="n">context_bundle</span> <span class="o">=</span> <span class="n">self_instance</span><span class="o">.</span><span class="n">get_context</span><span class="p">()</span>
 
             <span class="n">checker</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="n">context_bundle</span><span class="o">.</span><span class="n">checker</span>
                 <span class="k">if</span> <span class="n">context_bundle</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-                <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">self_instance</span><span class="p">,</span> <span class="s1">&#39;_checker&#39;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">self_instance</span><span class="p">,</span> <span class="s1">'_checker'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
             <span class="p">)</span>
 
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">checker</span><span class="p">,</span> <span class="n">IChecker</span><span class="p">):</span>
                 <span class="n">raise_error</span><span class="p">(</span>
-                    <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;mcheck::decorator(...)&#39;</span><span class="p">,</span>
-                    <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;the class </span><span class="si">{</span><span class="n">self_instance</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1"> must provide a checker to use the @mcheck decorator&#39;</span><span class="p">,</span>
-                    <span class="n">exc_context</span><span class="o">=</span><span class="s1">&#39;mcheck::decorator(...)&#39;</span><span class="p">,</span>
+                    <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'mcheck::decorator(...)'</span><span class="p">,</span>
+                    <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">'the class </span><span class="si">{</span><span class="n">self_instance</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1"> must provide a checker to use the @mcheck decorator'</span><span class="p">,</span>
+                    <span class="n">exc_context</span><span class="o">=</span><span class="s1">'mcheck::decorator(...)'</span><span class="p">,</span>
                     <span class="n">exc_message</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
                     <span class="n">exc_class</span><span class="o">=</span><span class="n">ATSRuntimeError</span>
                 <span class="p">)</span>
 
-            <span class="n">context</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">self_instance</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">::</span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&quot;</span>
+            <span class="n">context</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">self_instance</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2">::</span><span class="si">{</span><span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span>
             <span class="n">validate_args</span><span class="p">(</span><span class="n">func_signature</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">specs</span><span class="p">,</span> <span class="n">checker</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span>
 
             <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -294,8 +294,8 @@
 
 <div class="viewcode-block" id="fcheck">
 <a class="viewcode-back" href="../../../ats_utilities.checker.proxy_validator.html#ats_utilities.checker.proxy_validator.fcheck">[docs]</a>
-<span class="k">def</span> <span class="nf">fcheck</span><span class="p">[</span><span class="n">F</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]](</span><span class="n">specs</span><span class="p">:</span> <span class="n">Parameters</span><span class="p">,</span> <span class="n">checker</span><span class="p">:</span> <span class="n">IChecker</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fcheck</span><span class="p">[</span><span class="n">F</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]](</span><span class="n">specs</span><span class="p">:</span> <span class="n">Parameters</span><span class="p">,</span> <span class="n">checker</span><span class="p">:</span> <span class="n">IChecker</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">F</span><span class="p">],</span> <span class="n">F</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Decorator supporting free functions.</span>
 <span class="sd">        Uses the injected IChecker to validate function parameters.</span>
 <span class="sd">        Mechanism for parameters checking in functions only.</span>
@@ -306,16 +306,16 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | ATSValueError: The specs or checker must be provided.</span>
 <span class="sd">            | ATSTypeError:  The checker must be an instance of IChecker, or type validation failed.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">validate_specs</span><span class="p">(</span><span class="n">specs</span><span class="p">,</span> <span class="s1">&#39;fcheck(...)&#39;</span><span class="p">)</span>
-    <span class="n">not_none</span><span class="p">(</span><span class="n">checker</span><span class="p">,</span> <span class="s1">&#39;fcheck(...)&#39;</span><span class="p">,</span> <span class="s1">&#39;the checker must be provided&#39;</span><span class="p">)</span>
-    <span class="n">istype</span><span class="p">(</span><span class="n">checker</span><span class="p">,</span> <span class="n">IChecker</span><span class="p">,</span> <span class="s1">&#39;fcheck(...)&#39;</span><span class="p">,</span> <span class="s1">&#39;the checker must be an instance of IChecker&#39;</span><span class="p">)</span>
+<span class="sd">    '''</span>
+    <span class="n">validate_specs</span><span class="p">(</span><span class="n">specs</span><span class="p">,</span> <span class="s1">'fcheck(...)'</span><span class="p">)</span>
+    <span class="n">not_none</span><span class="p">(</span><span class="n">checker</span><span class="p">,</span> <span class="s1">'fcheck(...)'</span><span class="p">,</span> <span class="s1">'the checker must be provided'</span><span class="p">)</span>
+    <span class="n">istype</span><span class="p">(</span><span class="n">checker</span><span class="p">,</span> <span class="n">IChecker</span><span class="p">,</span> <span class="s1">'fcheck(...)'</span><span class="p">,</span> <span class="s1">'the checker must be an instance of IChecker'</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">F</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">F</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">F</span><span class="p">:</span>
         <span class="n">func_signature</span><span class="p">:</span> <span class="n">Signature</span> <span class="o">=</span> <span class="n">signature</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
 
         <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-        <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
             <span class="n">validate_args</span><span class="p">(</span><span class="n">func_signature</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">specs</span><span class="p">,</span> <span class="n">checker</span><span class="p">,</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 
             <span class="k">return</span> <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>

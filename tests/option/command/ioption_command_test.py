@@ -27,7 +27,7 @@ from collections.abc import Sequence
 from ats_utilities.option.command.ioption_command import IOptionCommand
 
 __author__: str = 'Vladimir Roncevic'
-__copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__: str = '(C) 2027, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
 __version__: str = '3.4.8'

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.splash.setup.dependencies &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.splash.setup.dependencies</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    dependencies.py</span>
 <span class="sd">Copyright</span>
@@ -55,32 +55,32 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Splash bundle dependencies for splash bundle.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">TypedDict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.context.bundle</span> <span class="kn">import</span> <span class="n">ContextBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.splash.property.isplash_property</span> <span class="kn">import</span> <span class="n">ISplashProperty</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.splash.terminal.iterminal_properties</span> <span class="kn">import</span> <span class="n">ITerminalProperties</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.splash.external.iext_infrastructure</span> <span class="kn">import</span> <span class="n">IExtInfrastructure</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.splash.progressbar.iprogress_bar</span> <span class="kn">import</span> <span class="n">IProgressBar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.context.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.splash.property.isplash_property</span><span class="w"> </span><span class="kn">import</span> <span class="n">ISplashProperty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.splash.terminal.iterminal_properties</span><span class="w"> </span><span class="kn">import</span> <span class="n">ITerminalProperties</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.splash.external.iext_infrastructure</span><span class="w"> </span><span class="kn">import</span> <span class="n">IExtInfrastructure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.splash.progressbar.iprogress_bar</span><span class="w"> </span><span class="kn">import</span> <span class="n">IProgressBar</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.8'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="SplashBundleDependencies">
 <a class="viewcode-back" href="../../../../ats_utilities.splash.setup.dependencies.html#ats_utilities.splash.setup.dependencies.SplashBundleDependencies">[docs]</a>
-<span class="k">class</span> <span class="nc">SplashBundleDependencies</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SplashBundleDependencies</span><span class="p">(</span><span class="n">TypedDict</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Splash bundle dependencies for splash bundle.</span>
 
 <span class="sd">        It defines:</span>
@@ -91,7 +91,7 @@
 <span class="sd">                | ext - The generic external infrastructure for splash bundle.</span>
 <span class="sd">                | pb - The progress bar component for splash bundle.</span>
 <span class="sd">                | context_bundle - The context bundle for splash bundle.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">splash_property</span><span class="p">:</span> <span class="n">ISplashProperty</span>
     <span class="n">terminal_property</span><span class="p">:</span> <span class="n">ITerminalProperties</span>

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.checker.type.engine &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.checker.type.engine</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
@@ -56,32 +56,32 @@
 <span class="sd">Info</span>
 <span class="sd">    Defines the class TypeValidator with attribute(s) and method(s).</span>
 <span class="sd">    Provides an API for validating types of parameters used by method(s) and function(s).</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Iterable</span>
-<span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">MappingProxyType</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Final</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Final</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_empty</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_empty</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.8'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="TypeValidator">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.type.engine.html#ats_utilities.checker.type.engine.TypeValidator">[docs]</a>
-<span class="k">class</span> <span class="nc">TypeValidator</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TypeValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Defines the class TypeValidator with attribute(s) and method(s).</span>
 <span class="sd">        Provides an API for validating types of parameters used by method(s) and function(s).</span>
 
@@ -96,34 +96,34 @@
 <span class="sd">                | is_subtype - Checks if the instance is a subtype of the expected type name.</span>
 <span class="sd">                | get_type_name - Returns the type name of the.</span>
 <span class="sd">                | __str__ - Returns the type validator as a string representation.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">DEFAULT_TYPES</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]]</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">({</span>
-        <span class="s1">&#39;Mapping&#39;</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">,</span>
-        <span class="s1">&#39;Sequence&#39;</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
-        <span class="s1">&#39;Iterable&#39;</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">,</span>
+        <span class="s1">'Mapping'</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">,</span>
+        <span class="s1">'Sequence'</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">,</span>
+        <span class="s1">'Iterable'</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">,</span>
     <span class="p">})</span>
     <span class="n">_abstract_types</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">abstract_types</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">abstract_types</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes the type validator.</span>
 
 <span class="sd">            :param abstract_types: The mapping of abstract type names to their implementations.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSValueError: The abstract types must be provided and not empty.</span>
 <span class="sd">                | ATSTypeError:  The abstract types must be a mapping of names to types.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;type_validator::init(...)&#39;</span>
-        <span class="n">not_none</span><span class="p">(</span><span class="n">abstract_types</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the abstract types must be provided&#39;</span><span class="p">)</span>
-        <span class="n">istype</span><span class="p">(</span><span class="n">abstract_types</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the abstract types must be a mapping of names to types&#39;</span><span class="p">)</span>
-        <span class="n">not_empty</span><span class="p">(</span><span class="n">abstract_types</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the abstract types must not be empty (names to types)&#39;</span><span class="p">)</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'type_validator::init(...)'</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">abstract_types</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the abstract types must be provided'</span><span class="p">)</span>
+        <span class="n">istype</span><span class="p">(</span><span class="n">abstract_types</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the abstract types must be a mapping of names to types'</span><span class="p">)</span>
+        <span class="n">not_empty</span><span class="p">(</span><span class="n">abstract_types</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the abstract types must not be empty (names to types)'</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_abstract_types</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">abstract_types</span><span class="p">)</span>
 
 <div class="viewcode-block" id="TypeValidator.is_match">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.type.engine.html#ats_utilities.checker.type.engine.TypeValidator.is_match">[docs]</a>
-    <span class="k">def</span> <span class="nf">is_match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">expected_type_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_match</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">expected_type_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Checks if the type of the instance matches the expected type name.</span>
 <span class="sd">            Compares the __name__ attribute of the instance type with the expected type name.</span>
 
@@ -135,19 +135,19 @@
 <span class="sd">                | ATSValueError: The expected type name must be provided.</span>
 <span class="sd">                | ATSTypeError:  The expected type name must be a string.</span>
 <span class="sd">                | ATSValueError: The expected type name must not be empty.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;type_validator::is_match(...)&#39;</span>
-        <span class="n">msg_instance_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the instance must be provided&#39;</span>
-        <span class="n">msg_expected_type_name_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the expected type name must be provided&#39;</span>
-        <span class="n">msg_expected_type_name_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the expected type name must be a string&#39;</span>
-        <span class="n">msg_expected_type_name_empty</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the expected type name must not be empty&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'type_validator::is_match(...)'</span>
+        <span class="n">msg_instance_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the instance must be provided'</span>
+        <span class="n">msg_expected_type_name_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the expected type name must be provided'</span>
+        <span class="n">msg_expected_type_name_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the expected type name must be a string'</span>
+        <span class="n">msg_expected_type_name_empty</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the expected type name must not be empty'</span>
 
         <span class="n">not_none</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_instance_none</span><span class="p">)</span>
         <span class="n">not_none</span><span class="p">(</span><span class="n">expected_type_name</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_expected_type_name_none</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">expected_type_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_expected_type_name_istype</span><span class="p">)</span>
         <span class="n">not_empty</span><span class="p">(</span><span class="n">expected_type_name</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_expected_type_name_empty</span><span class="p">)</span>
 
-        <span class="n">base_type_name</span> <span class="o">=</span> <span class="n">expected_type_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;[&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">base_type_name</span> <span class="o">=</span> <span class="n">expected_type_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'['</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">base_type_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_abstract_types</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_abstract_types</span><span class="p">[</span><span class="n">base_type_name</span><span class="p">])</span>
@@ -157,8 +157,8 @@
 
 <div class="viewcode-block" id="TypeValidator.is_subtype">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.type.engine.html#ats_utilities.checker.type.engine.TypeValidator.is_subtype">[docs]</a>
-    <span class="k">def</span> <span class="nf">is_subtype</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">expected_type_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_subtype</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">expected_type_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Checks if the instance is a subtype of the expected type name.</span>
 <span class="sd">            Traverses the method resolution order (MRO) to find a match.</span>
 
@@ -170,20 +170,20 @@
 <span class="sd">                | ATSValueError: The expected type name must be provided.</span>
 <span class="sd">                | ATSTypeError:  The expected type name must be a string.</span>
 <span class="sd">                | ATSValueError: The expected type name must not be empty.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;type_validator::is_subtype(...)&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'type_validator::is_subtype(...)'</span>
 
-        <span class="n">msg_instance_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the instance must be provided&#39;</span>
-        <span class="n">msg_expected_type_name_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the expected type name must be provided&#39;</span>
-        <span class="n">msg_expected_type_name_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the expected type name must be a string&#39;</span>
-        <span class="n">msg_expected_type_name_empty</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the expected type name must not be empty&#39;</span>
+        <span class="n">msg_instance_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the instance must be provided'</span>
+        <span class="n">msg_expected_type_name_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the expected type name must be provided'</span>
+        <span class="n">msg_expected_type_name_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the expected type name must be a string'</span>
+        <span class="n">msg_expected_type_name_empty</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the expected type name must not be empty'</span>
 
         <span class="n">not_none</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_instance_none</span><span class="p">)</span>
         <span class="n">not_none</span><span class="p">(</span><span class="n">expected_type_name</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_expected_type_name_none</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">expected_type_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_expected_type_name_istype</span><span class="p">)</span>
         <span class="n">not_empty</span><span class="p">(</span><span class="n">expected_type_name</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_expected_type_name_empty</span><span class="p">)</span>
 
-        <span class="n">base_type_name</span> <span class="o">=</span> <span class="n">expected_type_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;[&#39;</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">base_type_name</span> <span class="o">=</span> <span class="n">expected_type_name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'['</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="k">if</span> <span class="n">base_type_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_abstract_types</span><span class="p">:</span>
             <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_abstract_types</span><span class="p">[</span><span class="n">base_type_name</span><span class="p">])</span>
@@ -193,28 +193,28 @@
 
 <div class="viewcode-block" id="TypeValidator.get_type_name">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.type.engine.html#ats_utilities.checker.type.engine.TypeValidator.get_type_name">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_type_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_type_name</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the type name of the.</span>
 
 <span class="sd">            :param instance: The instance to inspect.</span>
 <span class="sd">            :return: The type name of the.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSValueError: The instance must be provided.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;type_validator::get_type_name(...)&#39;</span>
-        <span class="n">not_none</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the instance must be provided&#39;</span><span class="p">)</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'type_validator::get_type_name(...)'</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the instance must be provided'</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="n">instance</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the type validator as a string representation.</span>
 
 <span class="sd">            :return: The type validator as a string representation.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 </pre></div>

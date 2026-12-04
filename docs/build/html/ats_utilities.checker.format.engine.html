@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>ats_utilities.checker.format.engine module &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/classic.css?v=514cf933" />
     
     <script src="_static/documentation_options.js?v=893dd00a"></script>
@@ -103,12 +103,12 @@ Provides an API for validating parameters used by method(s) and function(s).</p>
 <dt>where:</dt><dd><p>type - The expected parameter type.
 name - The expected parameter name.</p>
 </dd>
-<dt>Examples:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span> <span class="nn">ats_utilities.checker.format.format_validator</span> <span class="kn">import</span> <span class="n">FormatValidator</span>
+<dt>Examples:</dt><dd><div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.checker.format.format_validator</span><span class="w"> </span><span class="kn">import</span> <span class="n">FormatValidator</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">fv</span> <span class="o">=</span> <span class="n">FormatValidator</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fv</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(</span><span class="s1">&#39;str:name&#39;</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fv</span><span class="o">.</span><span class="n">is_valid</span><span class="p">(</span><span class="s1">'str:name'</span><span class="p">)</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fv</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;str:name&#39;</span><span class="p">)</span>
-<span class="go">(&#39;str&#39;, &#39;name&#39;)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fv</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'str:name'</span><span class="p">)</span>
+<span class="go">('str', 'name')</span>
 </pre></div>
 </div>
 </dd>

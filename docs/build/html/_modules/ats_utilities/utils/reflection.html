@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.utils.reflection &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.utils.reflection</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    reflection.py</span>
 <span class="sd">Copyright</span>
@@ -58,40 +58,40 @@
 <span class="sd">    and setup instance string representation.</span>
 <span class="sd">    Encapsulates core utilities to minimize constructor overhead.</span>
 <span class="sd">    Provides a simple factory mechanism for dependency injection.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Callable</span>
-<span class="kn">from</span> <span class="nn">functools</span> <span class="kn">import</span> <span class="n">wraps</span>
-<span class="kn">from</span> <span class="nn">dataclasses</span> <span class="kn">import</span> <span class="n">is_dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">wraps</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_dataclass</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.context_error</span> <span class="kn">import</span> <span class="n">raise_error</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.context_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">raise_error</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.8'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="get_pvt">
 <a class="viewcode-back" href="../../../ats_utilities.utils.reflection.html#ats_utilities.utils.reflection.get_pvt">[docs]</a>
-<span class="k">def</span> <span class="nf">get_pvt</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_pvt</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">attr_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Dynamically retrieves a private attribute from an.</span>
 
 <span class="sd">        :param instance: The class instance (self) containing the attribute.</span>
-<span class="sd">        :param attr_name: The target private attribute name (e.g., &#39;_checker&#39;).</span>
+<span class="sd">        :param attr_name: The target private attribute name (e.g., '_checker').</span>
 <span class="sd">        :return: The resolved attribute value.</span>
 <span class="sd">        :exceptions:</span>
-<span class="sd">            | AttributeError: Attribute must start with &#39;_&#39; prefix.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">name</span> <span class="o">=</span> <span class="n">attr_name</span> <span class="k">if</span> <span class="n">attr_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s1">&#39;_</span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1">&#39;</span>
+<span class="sd">            | AttributeError: Attribute must start with '_' prefix.</span>
+<span class="sd">    '''</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">attr_name</span> <span class="k">if</span> <span class="n">attr_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'_'</span><span class="p">)</span> <span class="k">else</span> <span class="sa">f</span><span class="s1">'_</span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1">'</span>
 
     <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span></div>
 
@@ -99,8 +99,8 @@
 
 <div class="viewcode-block" id="has_attrs">
 <a class="viewcode-back" href="../../../ats_utilities.utils.reflection.html#ats_utilities.utils.reflection.has_attrs">[docs]</a>
-<span class="k">def</span> <span class="nf">has_attrs</span><span class="p">(</span><span class="o">*</span><span class="n">attr_names</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]],</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">has_attrs</span><span class="p">(</span><span class="o">*</span><span class="n">attr_names</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]],</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Checks if instance attribute is defined and has value or not.</span>
 <span class="sd">        In case attribute value is not defined set default value to None.</span>
 <span class="sd">        In case attribute value is not defined and not empty, raise ATSValueError exception.</span>
@@ -108,14 +108,14 @@
 <span class="sd">        :param attr_names: The tuple of attribute names to check.</span>
 <span class="sd">        :return: The decorated function.</span>
 <span class="sd">        :exceptions:</span>
-<span class="sd">            | ATSValueError: Missing or empty attribute: &#39;{attr}&#39;.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="k">def</span> <span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="sd">            | ATSValueError: Missing or empty attribute: '{attr}'.</span>
+<span class="sd">    '''</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">decorator</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
         <span class="nd">@wraps</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-        <span class="k">def</span> <span class="nf">wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
+        <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
             <span class="n">class_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
             <span class="n">method_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">func</span><span class="o">.</span><span class="vm">__name__</span>
-            <span class="n">context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s1">::</span><span class="si">{</span><span class="n">method_name</span><span class="si">}</span><span class="s1">&#39;</span>
+            <span class="n">context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s1">::</span><span class="si">{</span><span class="n">method_name</span><span class="si">}</span><span class="s1">'</span>
 
             <span class="k">for</span> <span class="n">attr</span> <span class="ow">in</span> <span class="n">attr_names</span><span class="p">:</span>
                 <span class="n">value</span><span class="p">:</span> <span class="nb">object</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">attr</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
@@ -123,7 +123,7 @@
                 <span class="k">if</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">!=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span>
                     <span class="n">raise_error</span><span class="p">(</span>
                         <span class="n">fallback_context</span><span class="o">=</span><span class="n">context</span><span class="p">,</span>
-                        <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;missing or empty attribute </span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+                        <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">'missing or empty attribute </span><span class="si">{</span><span class="n">attr</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
                         <span class="n">exc_context</span><span class="o">=</span><span class="n">context</span><span class="p">,</span>
                         <span class="n">exc_message</span><span class="o">=</span><span class="kc">None</span>
                     <span class="p">)</span>
@@ -136,56 +136,56 @@
 
 <div class="viewcode-block" id="cls_name">
 <a class="viewcode-back" href="../../../ats_utilities.utils.reflection.html#ats_utilities.utils.reflection.cls_name">[docs]</a>
-<span class="k">def</span> <span class="nf">cls_name</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cls_name</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Returns the class name of an.</span>
 
 <span class="sd">        :param instance: The class.</span>
 <span class="sd">        :return: The class name in string format.</span>
 <span class="sd">        :exceptions: None.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="k">return</span> <span class="n">instance</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span></div>
 
 
 
 <div class="viewcode-block" id="to_str">
 <a class="viewcode-back" href="../../../ats_utilities.utils.reflection.html#ats_utilities.utils.reflection.to_str">[docs]</a>
-<span class="k">def</span> <span class="nf">to_str</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">to_str</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Generates a standardized string representation for any class.</span>
 <span class="sd">        Cleans private attributes and appends memory addresses in hex.</span>
 
 <span class="sd">        :param instance: The class instance to format.</span>
 <span class="sd">        :return: The string representation of the.</span>
 <span class="sd">        :exceptions: None.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="n">class_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">instance</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span>
 
     <span class="n">formatted_lines</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">instance</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="n">clean_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">k</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;_&#39;</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;__&#39;</span><span class="p">)</span> <span class="k">else</span> <span class="n">k</span>
-        <span class="n">val_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">,</span> <span class="s1">&#39;</span><span class="se">\n</span><span class="s1">    &#39;</span><span class="p">)</span>
+        <span class="n">clean_key</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">k</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'_'</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'__'</span><span class="p">)</span> <span class="k">else</span> <span class="n">k</span>
+        <span class="n">val_str</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">    '</span><span class="p">)</span>
 
-        <span class="n">v_id_hex</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;0x</span><span class="si">{</span><span class="nb">id</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">:</span><span class="s1">x</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="n">v_id_hex</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'0x</span><span class="si">{</span><span class="nb">id</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">:</span><span class="s1">x</span><span class="si">}</span><span class="s1">'</span>
 
-        <span class="k">if</span> <span class="sa">f</span><span class="s1">&#39;at </span><span class="si">{</span><span class="n">v_id_hex</span><span class="si">}</span><span class="s1">&#39;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">val_str</span><span class="p">:</span>
-            <span class="n">val_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">val_str</span><span class="si">}</span><span class="s1"> at </span><span class="si">{</span><span class="n">v_id_hex</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="k">if</span> <span class="sa">f</span><span class="s1">'at </span><span class="si">{</span><span class="n">v_id_hex</span><span class="si">}</span><span class="s1">'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">val_str</span><span class="p">:</span>
+            <span class="n">val_str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">val_str</span><span class="si">}</span><span class="s1"> at </span><span class="si">{</span><span class="n">v_id_hex</span><span class="si">}</span><span class="s1">'</span>
 
-        <span class="n">formatted_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;    </span><span class="si">{</span><span class="n">clean_key</span><span class="si">}</span><span class="s1">=</span><span class="si">{</span><span class="n">val_str</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+        <span class="n">formatted_lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s1">'    </span><span class="si">{</span><span class="n">clean_key</span><span class="si">}</span><span class="s1">=</span><span class="si">{</span><span class="n">val_str</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 
-    <span class="n">formatted_attrs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;,</span><span class="se">\n</span><span class="s1">&#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">formatted_lines</span><span class="p">)</span>
+    <span class="n">formatted_attrs</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">',</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">formatted_lines</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">formatted_attrs</span><span class="p">:</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s1"> at 0x</span><span class="si">{</span><span class="nb">id</span><span class="p">(</span><span class="n">instance</span><span class="p">)</span><span class="si">:</span><span class="s1">x</span><span class="si">}</span><span class="s1">&#39;</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s1"> at 0x</span><span class="si">{</span><span class="nb">id</span><span class="p">(</span><span class="n">instance</span><span class="p">)</span><span class="si">:</span><span class="s1">x</span><span class="si">}</span><span class="s1">'</span>
 
-    <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s1">(</span><span class="se">\n</span><span class="si">{</span><span class="n">formatted_attrs</span><span class="si">}</span><span class="se">\n</span><span class="s1">) at 0x</span><span class="si">{</span><span class="nb">id</span><span class="p">(</span><span class="n">instance</span><span class="p">)</span><span class="si">:</span><span class="s1">x</span><span class="si">}</span><span class="s1">&#39;</span></div>
+    <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">class_name</span><span class="si">}</span><span class="s1">(</span><span class="se">\n</span><span class="si">{</span><span class="n">formatted_attrs</span><span class="si">}</span><span class="se">\n</span><span class="s1">) at 0x</span><span class="si">{</span><span class="nb">id</span><span class="p">(</span><span class="n">instance</span><span class="p">)</span><span class="si">:</span><span class="s1">x</span><span class="si">}</span><span class="s1">'</span></div>
 
 
 
 <div class="viewcode-block" id="instance_to_dict">
 <a class="viewcode-back" href="../../../ats_utilities.utils.reflection.html#ats_utilities.utils.reflection.instance_to_dict">[docs]</a>
-<span class="k">def</span> <span class="nf">instance_to_dict</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">instance_to_dict</span><span class="p">(</span><span class="n">instance</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Converts a dataclass instance to a dictionary representation.</span>
 
 <span class="sd">        :param instance: The dataclass.</span>
@@ -193,10 +193,10 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | ATSValueError: Instance must be provided.</span>
 <span class="sd">            | ATSValueError: Instance must be a dataclass.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
-    <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;reflection::instance_to_dict(...)&#39;</span>
-    <span class="n">msg_instance_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the instance must be provided&#39;</span>
-    <span class="n">msg_instance_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the instance must be a dataclass instance&#39;</span>
+<span class="sd">    '''</span>
+    <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'reflection::instance_to_dict(...)'</span>
+    <span class="n">msg_instance_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the instance must be provided'</span>
+    <span class="n">msg_instance_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the instance must be a dataclass instance'</span>
 
     <span class="n">not_none</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_instance_none</span><span class="p">)</span>
     <span class="n">not_satisfied</span><span class="p">(</span><span class="ow">not</span> <span class="n">is_dataclass</span><span class="p">(</span><span class="n">instance</span><span class="p">),</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_instance_istype</span><span class="p">)</span>

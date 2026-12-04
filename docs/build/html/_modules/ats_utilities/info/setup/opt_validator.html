@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.info.setup.opt_validator &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.info.setup.opt_validator</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    opt_validator.py</span>
 <span class="sd">Copyright</span>
@@ -55,34 +55,34 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Validator for the info bundle options.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_type_error</span> <span class="kn">import</span> <span class="n">ATSTypeError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_value_error</span> <span class="kn">import</span> <span class="n">ATSValueError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.setup.keys</span> <span class="kn">import</span> <span class="n">InfoBundleKeys</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.setup.options</span> <span class="kn">import</span> <span class="n">InfoBundleOptions</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.setup.schema</span> <span class="kn">import</span> <span class="n">InfoSchema</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_type_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSTypeError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_value_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSValueError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.info.setup.keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">InfoBundleKeys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.info.setup.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">InfoBundleOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.info.setup.schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">InfoSchema</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.8'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="InfoBundleOptionsValidator">
 <a class="viewcode-back" href="../../../../ats_utilities.info.setup.opt_validator.html#ats_utilities.info.setup.opt_validator.InfoBundleOptionsValidator">[docs]</a>
-<span class="k">class</span> <span class="nc">InfoBundleOptionsValidator</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">InfoBundleOptionsValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Validator for the info bundle options.</span>
 
 <span class="sd">        It defines:</span>
@@ -90,13 +90,13 @@
 <span class="sd">            :methods:</span>
 <span class="sd">                | validate - Validates the info bundle options.</span>
 <span class="sd">                | is_valid - Checks if the info bundle options is valid.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
 <div class="viewcode-block" id="InfoBundleOptionsValidator.validate">
 <a class="viewcode-back" href="../../../../ats_utilities.info.setup.opt_validator.html#ats_utilities.info.setup.opt_validator.InfoBundleOptionsValidator.validate">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">validate</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">InfoBundleOptions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">InfoBundleOptions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Validates the info bundle options.</span>
 
 <span class="sd">            :param options: The info bundle options instance to be validated.</span>
@@ -104,45 +104,45 @@
 <span class="sd">                | ATSValueError: The info bundle options must be provided and have proper values.</span>
 <span class="sd">                | ATSTypeError:  The info bundle options must be an instance of Mapping and its</span>
 <span class="sd">                |                attributes must be instances of their respective types.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;info_bundle_options_validator::validate(...)&#39;</span>
-        <span class="n">not_none</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the info bundle options must be provided&#39;</span><span class="p">)</span>
-        <span class="n">istype</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the info bundle options must be an instance of Mapping&#39;</span><span class="p">)</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'info_bundle_options_validator::validate(...)'</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the info bundle options must be provided'</span><span class="p">)</span>
+        <span class="n">istype</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the info bundle options must be an instance of Mapping'</span><span class="p">)</span>
 
         <span class="k">for</span> <span class="n">attr_name</span><span class="p">,</span> <span class="n">expected_type</span> <span class="ow">in</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">get_option_to_type</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="n">not_satisfied</span><span class="p">(</span><span class="n">attr_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">options</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1"> must be provided&#39;</span><span class="p">)</span>
+            <span class="n">not_satisfied</span><span class="p">(</span><span class="n">attr_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">options</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'the </span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1"> must be provided'</span><span class="p">)</span>
             <span class="n">attribute</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">attr_name</span><span class="p">)</span>
-            <span class="n">not_none</span><span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1"> must be provided and have proper attribute&#39;</span><span class="p">)</span>
-            <span class="n">istype</span><span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="n">expected_type</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;the </span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1"> must be an instance of </span><span class="si">{</span><span class="n">expected_type</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+            <span class="n">not_none</span><span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'the </span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1"> must be provided and have proper attribute'</span><span class="p">)</span>
+            <span class="n">istype</span><span class="p">(</span><span class="n">attribute</span><span class="p">,</span> <span class="n">expected_type</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'the </span><span class="si">{</span><span class="n">attr_name</span><span class="si">}</span><span class="s1"> must be an instance of </span><span class="si">{</span><span class="n">expected_type</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
 
         <span class="n">info_structure</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="n">options</span><span class="p">[</span><span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">OPTION_INFO</span><span class="p">]</span>
         <span class="n">required_config_keys</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoSchema</span><span class="o">.</span><span class="n">get_required_config_keys</span><span class="p">()</span>
         <span class="n">not_satisfied</span><span class="p">(</span>
             <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">key</span> <span class="ow">in</span> <span class="n">info_structure</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">required_config_keys</span><span class="p">),</span>
             <span class="n">ctx</span><span class="p">,</span>
-            <span class="s1">&#39;the info structure must contain all required keys&#39;</span>
+            <span class="s1">'the info structure must contain all required keys'</span>
         <span class="p">)</span>
         <span class="n">valid_keys</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">InfoSchema</span><span class="o">.</span><span class="n">get_config_keys</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">info_structure</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="n">not_satisfied</span><span class="p">(</span><span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_keys</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> is not a valid info configuration key&#39;</span><span class="p">)</span>
+            <span class="n">not_satisfied</span><span class="p">(</span><span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_keys</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s1"> is not a valid info configuration key'</span><span class="p">)</span>
             <span class="n">not_satisfied</span><span class="p">(</span>
                 <span class="ow">not</span> <span class="n">InfoSchema</span><span class="o">.</span><span class="n">is_optional_config_key</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span>
                 <span class="n">ctx</span><span class="p">,</span>
-                <span class="s1">&#39;the info attribute for the required key must be provided&#39;</span>
+                <span class="s1">'the info attribute for the required key must be provided'</span>
             <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="InfoBundleOptionsValidator.is_valid">
 <a class="viewcode-back" href="../../../../ats_utilities.info.setup.opt_validator.html#ats_utilities.info.setup.opt_validator.InfoBundleOptionsValidator.is_valid">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">is_valid</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">InfoBundleOptions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_valid</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">InfoBundleOptions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Checks if the info bundle options is valid.</span>
 
 <span class="sd">            :param options: The info bundle options to be checked.</span>
 <span class="sd">            :return: True if valid, False otherwise.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
             <span class="k">return</span> <span class="kc">True</span>

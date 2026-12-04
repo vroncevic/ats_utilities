@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.checker.format.engine &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.checker.format.engine</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
@@ -56,31 +56,31 @@
 <span class="sd">Info</span>
 <span class="sd">    Defines the class FormatValidator with attribute(s) and method(s).</span>
 <span class="sd">    Provides an API for validating parameters used by method(s) and function(s).</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Sequence</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Final</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Final</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_empty</span><span class="p">,</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_empty</span><span class="p">,</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.8'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="FormatValidator">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.format.engine.html#ats_utilities.checker.format.engine.FormatValidator">[docs]</a>
-<span class="k">class</span> <span class="nc">FormatValidator</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FormatValidator</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Defines the class FormatValidator with attribute(s) and method(s).</span>
 <span class="sd">        Provides an API for validating parameters used by method(s) and function(s).</span>
 
@@ -108,44 +108,44 @@
 <span class="sd">        Examples:</span>
 <span class="sd">            &gt;&gt;&gt; from ats_utilities.checker.format.format_validator import FormatValidator</span>
 <span class="sd">            &gt;&gt;&gt; fv = FormatValidator()</span>
-<span class="sd">            &gt;&gt;&gt; fv.is_valid(&#39;str:name&#39;)</span>
+<span class="sd">            &gt;&gt;&gt; fv.is_valid('str:name')</span>
 <span class="sd">            True</span>
-<span class="sd">            &gt;&gt;&gt; fv.split(&#39;str:name&#39;)</span>
-<span class="sd">            (&#39;str&#39;, &#39;name&#39;)</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">            &gt;&gt;&gt; fv.split('str:name')</span>
+<span class="sd">            ('str', 'name')</span>
+<span class="sd">    '''</span>
 
     <span class="n">EXPECTED_FORMAT_PARTS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="mi">2</span>
-    <span class="n">EXPECTED_SEPARATOR</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;:&#39;</span>
+    <span class="n">EXPECTED_SEPARATOR</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">':'</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes the format validator.</span>
 
 <span class="sd">            :param separator: The separator to use for splitting the format string.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSValueError: The separator must be provided and not empty.</span>
 <span class="sd">                | ATSTypeError:  The separator must be a string.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;format_validator::init(...)&#39;</span>
-        <span class="n">not_none</span><span class="p">(</span><span class="n">separator</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the separator must be provided&#39;</span><span class="p">)</span>
-        <span class="n">istype</span><span class="p">(</span><span class="n">separator</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the separator must be a string&#39;</span><span class="p">)</span>
-        <span class="n">not_empty</span><span class="p">(</span><span class="n">separator</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the separator must not be empty&#39;</span><span class="p">)</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'format_validator::init(...)'</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">separator</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the separator must be provided'</span><span class="p">)</span>
+        <span class="n">istype</span><span class="p">(</span><span class="n">separator</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the separator must be a string'</span><span class="p">)</span>
+        <span class="n">not_empty</span><span class="p">(</span><span class="n">separator</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the separator must not be empty'</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_separator</span> <span class="o">=</span> <span class="n">separator</span>
 
 <div class="viewcode-block" id="FormatValidator.set_separator">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.format.engine.html#ats_utilities.checker.format.engine.FormatValidator.set_separator">[docs]</a>
-    <span class="k">def</span> <span class="nf">set_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Sets the separator used in the format specifications.</span>
 
 <span class="sd">            :param separator: The separator used in the format specifications.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSTypeError:  The separator must be a string.</span>
 <span class="sd">                | ATSValueError: The separator must not be empty.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;format_validator::set_separator(...)&#39;</span>
-        <span class="n">msg_separator_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the separator must be a string&#39;</span>
-        <span class="n">msg_separator_empty</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the separator must not be empty&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'format_validator::set_separator(...)'</span>
+        <span class="n">msg_separator_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the separator must be a string'</span>
+        <span class="n">msg_separator_empty</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the separator must not be empty'</span>
 
         <span class="n">istype</span><span class="p">(</span><span class="n">separator</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_separator_istype</span><span class="p">)</span>
         <span class="n">not_empty</span><span class="p">(</span><span class="n">separator</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_separator_empty</span><span class="p">)</span>
@@ -155,20 +155,20 @@
 
 <div class="viewcode-block" id="FormatValidator.get_separator">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.format.engine.html#ats_utilities.checker.format.engine.FormatValidator.get_separator">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_separator</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the separator used in the format specifications.</span>
 
 <span class="sd">            :return: The separator used in the format specifications.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_separator</span></div>
 
 
 <div class="viewcode-block" id="FormatValidator.is_valid">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.format.engine.html#ats_utilities.checker.format.engine.FormatValidator.is_valid">[docs]</a>
-    <span class="k">def</span> <span class="nf">is_valid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">format_to_check</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_valid</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">format_to_check</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Checks if the format follows the expected format.</span>
 
 <span class="sd">            :param format_to_check: The format to be validated.</span>
@@ -177,10 +177,10 @@
 <span class="sd">                | ATSValueError: The format to be validated must be provided.</span>
 <span class="sd">                | ATSTypeError:  The format to be validated must be a string.</span>
 <span class="sd">                | ATSValueError: The format to be validated must contain the separator.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;format_validator::is_valid(...)&#39;</span>
-        <span class="n">msg_format_to_check_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the format to be validated must be provided&#39;</span>
-        <span class="n">msg_format_to_check_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the format to be validated must be a string&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'format_validator::is_valid(...)'</span>
+        <span class="n">msg_format_to_check_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the format to be validated must be provided'</span>
+        <span class="n">msg_format_to_check_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the format to be validated must be a string'</span>
 
         <span class="n">not_none</span><span class="p">(</span><span class="n">format_to_check</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_format_to_check_none</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">format_to_check</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_format_to_check_istype</span><span class="p">)</span>
@@ -190,8 +190,8 @@
 
 <div class="viewcode-block" id="FormatValidator.split">
 <a class="viewcode-back" href="../../../../ats_utilities.checker.format.engine.html#ats_utilities.checker.format.engine.FormatValidator.split">[docs]</a>
-    <span class="k">def</span> <span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">format_to_split</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">split</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">format_to_split</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Splits the format string into parts.</span>
 
 <span class="sd">            :param format_to_split: The format string to split.</span>
@@ -200,11 +200,11 @@
 <span class="sd">                | ATSValueError: The format to be validated must be provided.</span>
 <span class="sd">                | ATSTypeError:  The format to be validated must be a string.</span>
 <span class="sd">                | ATSValueError: The format to be validated must contain the separator.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;format_validator::split(...)&#39;</span>
-        <span class="n">msg_format_to_split_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the format to split must be provided&#39;</span>
-        <span class="n">msg_format_to_split_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the format to split must be a string&#39;</span>
-        <span class="n">msg_format_to_split_separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the format to split must contain the separator &quot;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_separator</span><span class="si">}</span><span class="s1">&quot;&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'format_validator::split(...)'</span>
+        <span class="n">msg_format_to_split_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the format to split must be provided'</span>
+        <span class="n">msg_format_to_split_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the format to split must be a string'</span>
+        <span class="n">msg_format_to_split_separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'the format to split must contain the separator "</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_separator</span><span class="si">}</span><span class="s1">"'</span>
 
         <span class="n">not_none</span><span class="p">(</span><span class="n">format_to_split</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_format_to_split_none</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">format_to_split</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_format_to_split_istype</span><span class="p">)</span>
@@ -213,13 +213,13 @@
         <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">format_to_split</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">sep</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_separator</span><span class="p">))</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the format validator as a string representation.</span>
 
 <span class="sd">            :return: The format validator as a string representation.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 </pre></div>
