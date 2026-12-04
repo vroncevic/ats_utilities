@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.reporter.setup.keys &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.reporter.setup.keys</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    keys.py</span>
 <span class="sd">Copyright</span>
@@ -55,34 +55,34 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Runtime components and interface constraints for the reporter bundle.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">ClassVar</span>
-<span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">MappingProxyType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.ichecker</span> <span class="kn">import</span> <span class="n">IChecker</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.checker.setup.options</span> <span class="kn">import</span> <span class="n">CheckerBundleOptions</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.reporter.theme.iconsole_theme</span> <span class="kn">import</span> <span class="n">IConsoleTheme</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.logger.ilogger</span> <span class="kn">import</span> <span class="n">ILogger</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.logger.setup.options</span> <span class="kn">import</span> <span class="n">LoggerBundleOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.checker.ichecker</span><span class="w"> </span><span class="kn">import</span> <span class="n">IChecker</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.checker.setup.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">CheckerBundleOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.reporter.theme.iconsole_theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">IConsoleTheme</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.logger.ilogger</span><span class="w"> </span><span class="kn">import</span> <span class="n">ILogger</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.logger.setup.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">LoggerBundleOptions</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="ReporterBundleKeys">
 <a class="viewcode-back" href="../../../../ats_utilities.reporter.setup.keys.html#ats_utilities.reporter.setup.keys.ReporterBundleKeys">[docs]</a>
-<span class="k">class</span> <span class="nc">ReporterBundleKeys</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ReporterBundleKeys</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Runtime components and interface constraints for the reporter bundle.</span>
 
 <span class="sd">        It defines:</span>
@@ -97,17 +97,17 @@
 <span class="sd">            :methods:</span>
 <span class="sd">                | get_dependency_to_type - Returns the mapping of the reporter bundle dependencies to their types.</span>
 <span class="sd">                | get_option_to_type - Returns the mapping of the reporter bundle options to their types.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="c1"># Dependency Keys</span>
-    <span class="n">DEPENDENCY_CHECKER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;checker&#39;</span>
-    <span class="n">DEPENDENCY_THEME</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;theme&#39;</span>
-    <span class="n">DEPENDENCY_LOGGER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;logger&#39;</span>
+    <span class="n">DEPENDENCY_CHECKER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'checker'</span>
+    <span class="n">DEPENDENCY_THEME</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'theme'</span>
+    <span class="n">DEPENDENCY_LOGGER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'logger'</span>
 
     <span class="c1"># Option Keys</span>
-    <span class="n">OPTION_CHECKER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;checker&#39;</span>
-    <span class="n">OPTION_THEME</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;theme&#39;</span>
-    <span class="n">OPTION_LOGGER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">&#39;logger&#39;</span>
+    <span class="n">OPTION_CHECKER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'checker'</span>
+    <span class="n">OPTION_THEME</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'theme'</span>
+    <span class="n">OPTION_LOGGER</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'logger'</span>
 
     <span class="n">_DEPENDENCY_TO_TYPE</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]]</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">({</span>
         <span class="n">DEPENDENCY_CHECKER</span><span class="p">:</span> <span class="n">IChecker</span><span class="p">,</span>
@@ -124,26 +124,26 @@
 <div class="viewcode-block" id="ReporterBundleKeys.get_dependency_to_type">
 <a class="viewcode-back" href="../../../../ats_utilities.reporter.setup.keys.html#ats_utilities.reporter.setup.keys.ReporterBundleKeys.get_dependency_to_type">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_dependency_to_type</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_dependency_to_type</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the mapping of the reporter bundle dependencies to their types.</span>
 
 <span class="sd">            :return: The mapping of the reporter bundle dependencies to their types.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_DEPENDENCY_TO_TYPE</span></div>
 
 
 <div class="viewcode-block" id="ReporterBundleKeys.get_option_to_type">
 <a class="viewcode-back" href="../../../../ats_utilities.reporter.setup.keys.html#ats_utilities.reporter.setup.keys.ReporterBundleKeys.get_option_to_type">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_option_to_type</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_option_to_type</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the mapping of the reporter bundle options to their types.</span>
 
 <span class="sd">            :return: The mapping of the reporter bundle options to their types.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_OPTION_TO_TYPE</span></div>
 </div>
 

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.utils.paths &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.utils.paths</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    paths.py</span>
 <span class="sd">Copyright</span>
@@ -55,37 +55,37 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Defines POSIX path normalization, relative resolution, and exclusion matching utilities.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Sequence</span>
-<span class="kn">from</span> <span class="nn">fnmatch</span> <span class="kn">import</span> <span class="n">fnmatch</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">PurePosixPath</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fnmatch</span><span class="w"> </span><span class="kn">import</span> <span class="n">fnmatch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">PurePosixPath</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_value_error</span> <span class="kn">import</span> <span class="n">ATSValueError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.context_error</span> <span class="kn">import</span> <span class="n">raise_error</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_value_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSValueError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.context_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">raise_error</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="normalize_path">
 <a class="viewcode-back" href="../../../ats_utilities.utils.paths.html#ats_utilities.utils.paths.normalize_path">[docs]</a>
-<span class="k">def</span> <span class="nf">normalize_path</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">normalize_path</span><span class="p">(</span>
     <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">exc_context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">]</span> <span class="o">=</span> <span class="n">ATSValueError</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Normalizes file paths and strips leading directory prefixes.</span>
 
 <span class="sd">        :param file_path: The original path to clean up.</span>
@@ -96,11 +96,11 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | ATSTypeError: Parameter type validation failed.</span>
 <span class="sd">            | Dynamically raises the provided exc_class (e.g., ATSValueError).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="p">:</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;paths::normalize_path(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">&#39;the file path must be provided&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'paths::normalize_path(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">'the file path must be provided'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>
@@ -108,14 +108,14 @@
 
     <span class="n">istype</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">exc_context</span><span class="p">,</span> <span class="n">exc_message</span><span class="p">)</span>
 
-    <span class="n">path_obj</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">file_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39;</span><span class="se">\\</span><span class="s1">&#39;</span><span class="p">,</span> <span class="s1">&#39;/&#39;</span><span class="p">))</span>
+    <span class="n">path_obj</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">file_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'</span><span class="se">\\</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'/'</span><span class="p">))</span>
 
     <span class="k">if</span> <span class="n">path_obj</span><span class="o">.</span><span class="n">drive</span><span class="p">:</span>
         <span class="n">path_obj</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="o">*</span><span class="n">path_obj</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
 
     <span class="n">clean_file_path</span> <span class="o">=</span> <span class="n">path_obj</span><span class="o">.</span><span class="n">as_posix</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">clean_file_path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">&#39;/&#39;</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">clean_file_path</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'/'</span><span class="p">):</span>
         <span class="n">clean_file_path</span> <span class="o">=</span> <span class="n">clean_file_path</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
 
     <span class="k">return</span> <span class="n">clean_file_path</span></div>
@@ -124,14 +124,14 @@
 
 <div class="viewcode-block" id="resolve_relative_path">
 <a class="viewcode-back" href="../../../ats_utilities.utils.paths.html#ats_utilities.utils.paths.resolve_relative_path">[docs]</a>
-<span class="k">def</span> <span class="nf">resolve_relative_path</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_relative_path</span><span class="p">(</span>
     <span class="n">normalized_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">source_dir_clean</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">exc_context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">]</span> <span class="o">=</span> <span class="n">ATSValueError</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Calculates relative path to the specified source directory.</span>
 
 <span class="sd">        :param normalized_name: The cleaned name of the archive member.</span>
@@ -143,14 +143,14 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | ATSTypeError: Parameter type validation failed.</span>
 <span class="sd">            | Dynamically raises the provided exc_class (e.g., ATSValueError).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="n">istype</span><span class="p">(</span><span class="n">normalized_name</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">exc_context</span><span class="p">,</span> <span class="n">exc_message</span><span class="p">)</span>
     <span class="n">istype</span><span class="p">(</span><span class="n">source_dir_clean</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">exc_context</span><span class="p">,</span> <span class="n">exc_message</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">normalized_name</span><span class="p">:</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;paths::resolve_relative_path(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">&#39;the normalized name must be provided&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'paths::resolve_relative_path(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">'the normalized name must be provided'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>
@@ -158,15 +158,15 @@
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">source_dir_clean</span><span class="p">:</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;paths::resolve_relative_path(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">&#39;the source directory name must be provided&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'paths::resolve_relative_path(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">'the source directory name must be provided'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>
         <span class="p">)</span>
 
     <span class="k">if</span> <span class="n">normalized_name</span> <span class="o">==</span> <span class="n">source_dir_clean</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s1">&#39;&#39;</span>
+        <span class="k">return</span> <span class="s1">''</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="n">target</span> <span class="o">=</span> <span class="n">PurePosixPath</span><span class="p">(</span><span class="n">normalized_name</span><span class="p">)</span>
@@ -181,14 +181,14 @@
 
 <div class="viewcode-block" id="is_excluded_path">
 <a class="viewcode-back" href="../../../ats_utilities.utils.paths.html#ats_utilities.utils.paths.is_excluded_path">[docs]</a>
-<span class="k">def</span> <span class="nf">is_excluded_path</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_excluded_path</span><span class="p">(</span>
     <span class="n">rel_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">exclude_patterns</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="n">exc_context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">]</span> <span class="o">=</span> <span class="n">ATSValueError</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Checks if a relative path matches any exclusion patterns.</span>
 
 <span class="sd">        :param rel_path: The relative path to inspect.</span>
@@ -200,11 +200,11 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | ATSTypeError: Parameter type validation failed.</span>
 <span class="sd">            | Dynamically raises the provided exc_class (e.g., ATSValueError).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">rel_path</span><span class="p">:</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;paths::is_excluded_path(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">&#39;the relative path must be provided&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'paths::is_excluded_path(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">'the relative path must be provided'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>
@@ -212,8 +212,8 @@
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">exclude_patterns</span><span class="p">:</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;paths::is_excluded_path(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">&#39;the exclude patterns must be provided&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'paths::is_excluded_path(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">'the exclude patterns must be provided'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>

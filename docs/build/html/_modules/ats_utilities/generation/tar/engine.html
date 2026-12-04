@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.generation.tar.engine &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.generation.tar.engine</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
@@ -56,49 +56,49 @@
 <span class="sd">Info</span>
 <span class="sd">    Defines the TarProcessor class with attribute(s) and method(s).</span>
 <span class="sd">    Provides an API for tar archive extraction and template rendering.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">os</span> <span class="kn">import</span> <span class="n">makedirs</span>
-<span class="kn">from</span> <span class="nn">os.path</span> <span class="kn">import</span> <span class="n">dirname</span><span class="p">,</span> <span class="n">join</span>
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span> <span class="nn">tarfile</span> <span class="kn">import</span> <span class="n">TarError</span><span class="p">,</span> <span class="nb">open</span> <span class="k">as</span> <span class="n">tar_open</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os</span><span class="w"> </span><span class="kn">import</span> <span class="n">makedirs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">os.path</span><span class="w"> </span><span class="kn">import</span> <span class="n">dirname</span><span class="p">,</span> <span class="n">join</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tarfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TarError</span><span class="p">,</span> <span class="nb">open</span> <span class="k">as</span> <span class="n">tar_open</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.generation.tar.data</span> <span class="kn">import</span> <span class="n">TarData</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.generation.tar.member_data</span> <span class="kn">import</span> <span class="n">TarMemberData</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.generation.tar.data_validator</span> <span class="kn">import</span> <span class="n">TarDataValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.generation.tar.member_data_validator</span> <span class="kn">import</span> <span class="n">TarMemberDataValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.generation.template.itemplate_processor</span> <span class="kn">import</span> <span class="n">ITemplateProcessor</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.files</span> <span class="kn">import</span> <span class="n">write_content</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.paths</span> <span class="kn">import</span> <span class="p">(</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.generation.tar.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">TarData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.generation.tar.member_data</span><span class="w"> </span><span class="kn">import</span> <span class="n">TarMemberData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.generation.tar.data_validator</span><span class="w"> </span><span class="kn">import</span> <span class="n">TarDataValidator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.generation.tar.member_data_validator</span><span class="w"> </span><span class="kn">import</span> <span class="n">TarMemberDataValidator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.generation.template.itemplate_processor</span><span class="w"> </span><span class="kn">import</span> <span class="n">ITemplateProcessor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.files</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_content</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.paths</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">is_excluded_path</span><span class="p">,</span> <span class="n">normalize_path</span><span class="p">,</span> <span class="n">resolve_relative_path</span>
 <span class="p">)</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.path_replacer</span> <span class="kn">import</span> <span class="n">apply_path_replacements</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.context.bundle</span> <span class="kn">import</span> <span class="n">ContextBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.context.validator</span> <span class="kn">import</span> <span class="n">ContextBundleValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_generator_error</span> <span class="kn">import</span> <span class="n">ATSGeneratorError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_type_error</span> <span class="kn">import</span> <span class="n">ATSTypeError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_value_error</span> <span class="kn">import</span> <span class="n">ATSValueError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_satisfied</span><span class="p">,</span> <span class="n">not_none</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.format_error</span> <span class="kn">import</span> <span class="n">format_error_raw</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.path_replacer</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_path_replacements</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.context.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.context.validator</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextBundleValidator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_generator_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSGeneratorError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_type_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSTypeError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_value_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSValueError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_satisfied</span><span class="p">,</span> <span class="n">not_none</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.format_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_error_raw</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="TarProcessor">
 <a class="viewcode-back" href="../../../../ats_utilities.generation.tar.engine.html#ats_utilities.generation.tar.engine.TarProcessor">[docs]</a>
-<span class="k">class</span> <span class="nc">TarProcessor</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TarProcessor</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Defines the TarProcessor class with attribute(s) and method(s).</span>
 <span class="sd">        Provides an API for tar archive extraction and template rendering.</span>
 
@@ -112,13 +112,13 @@
 <span class="sd">                | process - Processes tar archive members.</span>
 <span class="sd">                | is_initialized - Checks if tar processor is initialized.</span>
 <span class="sd">                | __str__ - Returns the tar processor as a string representation.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">_context</span><span class="p">:</span> <span class="n">ContextBundle</span>
     <span class="n">_template_processor</span><span class="p">:</span> <span class="n">ITemplateProcessor</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context_bundle</span><span class="p">:</span> <span class="n">ContextBundle</span><span class="p">,</span> <span class="n">template_processor</span><span class="p">:</span> <span class="n">ITemplateProcessor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">context_bundle</span><span class="p">:</span> <span class="n">ContextBundle</span><span class="p">,</span> <span class="n">template_processor</span><span class="p">:</span> <span class="n">ITemplateProcessor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes the TarProcessor.</span>
 
 <span class="sd">            :param context_bundle: The context bundle for tar processor.</span>
@@ -129,13 +129,13 @@
 <span class="sd">                |                its attributes must be instances of their respective types.</span>
 <span class="sd">                | ATSValueError: The template processor must be provided.</span>
 <span class="sd">                | ATSTypeError:  The template processor must be an instance of ITemplateProcessor.   </span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="n">ContextBundleValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">context_bundle</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_context</span> <span class="o">=</span> <span class="n">context_bundle</span>
 
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;tar_processor::init(...)&#39;</span>
-        <span class="n">msg_template_processor_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the template processor must be provided&#39;</span>
-        <span class="n">msg_template_processor_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the template processor must be an instance of ITemplateProcessor&#39;</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'tar_processor::init(...)'</span>
+        <span class="n">msg_template_processor_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the template processor must be provided'</span>
+        <span class="n">msg_template_processor_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the template processor must be an instance of ITemplateProcessor'</span>
 
         <span class="n">not_none</span><span class="p">(</span><span class="n">template_processor</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_template_processor_none</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">template_processor</span><span class="p">,</span> <span class="n">ITemplateProcessor</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_template_processor_istype</span><span class="p">)</span>
@@ -144,8 +144,8 @@
 
 <div class="viewcode-block" id="TarProcessor.process_tar_member">
 <a class="viewcode-back" href="../../../../ats_utilities.generation.tar.engine.html#ats_utilities.generation.tar.engine.TarProcessor.process_tar_member">[docs]</a>
-    <span class="k">def</span> <span class="nf">process_tar_member</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">TarMemberData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">process_tar_member</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">TarMemberData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Extracts and processes a single tar member (creates dirs or renders files).</span>
 
 <span class="sd">            :param data: The parameters defining what to do with the tar archive member.</span>
@@ -153,7 +153,7 @@
 <span class="sd">                | ATSValueError: The tar member data must be provided and have proper values.</span>
 <span class="sd">                | ATSTypeError:  The tar member data must be an instance of TarMemberData and</span>
 <span class="sd">                |                its attributes must be instances of their respective types.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="n">TarMemberDataValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">member</span><span class="o">.</span><span class="n">isdir</span><span class="p">():</span>
@@ -166,23 +166,23 @@
                 <span class="n">raw_content</span> <span class="o">=</span> <span class="n">f_obj</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
                 <span class="n">rendered</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template_processor</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">raw_content</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">vals</span><span class="p">)</span>
 
-                <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;tar_processor::process_tar_member(...)&#39;</span>
+                <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'tar_processor::process_tar_member(...)'</span>
                 <span class="n">write_content</span><span class="p">(</span>
                     <span class="n">data</span><span class="o">.</span><span class="n">dest_full_path</span><span class="p">,</span> <span class="n">rendered</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span>
-                    <span class="sa">f</span><span class="s1">&#39;the error writing to file </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">dest_full_path</span><span class="si">}</span><span class="s1">&#39;</span>
+                    <span class="sa">f</span><span class="s1">'the error writing to file </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">dest_full_path</span><span class="si">}</span><span class="s1">'</span>
                 <span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="TarProcessor.resolve_member_destination">
 <a class="viewcode-back" href="../../../../ats_utilities.generation.tar.engine.html#ats_utilities.generation.tar.engine.TarProcessor.resolve_member_destination">[docs]</a>
-    <span class="k">def</span> <span class="nf">resolve_member_destination</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">resolve_member_destination</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">member_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">data</span><span class="p">:</span> <span class="n">TarData</span><span class="p">,</span>
         <span class="n">source_dir_clean</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">target_root</span><span class="p">:</span> <span class="n">Path</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Resolves and validates the destination path for a single archive member.</span>
 
 <span class="sd">            :param member_name: Raw member path inside the archive.</span>
@@ -192,13 +192,13 @@
 <span class="sd">            :return: Validated destination path, or None if member should be skipped.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSGeneratorError: If path traversal is detected.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;tar_processor::process(...)&#39;</span>
-        <span class="n">msg_path_err</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the error normalizing path </span><span class="si">{</span><span class="n">member_name</span><span class="si">}</span><span class="s1"> in tar </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">archive_path</span><span class="si">}</span><span class="s1">&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'tar_processor::process(...)'</span>
+        <span class="n">msg_path_err</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'the error normalizing path </span><span class="si">{</span><span class="n">member_name</span><span class="si">}</span><span class="s1"> in tar </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">archive_path</span><span class="si">}</span><span class="s1">'</span>
         <span class="n">normalized_name</span> <span class="o">=</span> <span class="n">normalize_path</span><span class="p">(</span><span class="n">member_name</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_path_err</span><span class="p">)</span>
 
         <span class="n">msg_resolve_err</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s1">&#39;the error resolving relative path </span><span class="si">{</span><span class="n">normalized_name</span><span class="si">}</span><span class="s1"> with source dir </span><span class="si">{</span><span class="n">source_dir_clean</span><span class="si">}</span><span class="s1">&#39;</span>
+            <span class="sa">f</span><span class="s1">'the error resolving relative path </span><span class="si">{</span><span class="n">normalized_name</span><span class="si">}</span><span class="s1"> with source dir </span><span class="si">{</span><span class="n">source_dir_clean</span><span class="si">}</span><span class="s1">'</span>
         <span class="p">)</span>
         <span class="n">rel_path</span> <span class="o">=</span> <span class="n">resolve_relative_path</span><span class="p">(</span><span class="n">normalized_name</span><span class="p">,</span> <span class="n">source_dir_clean</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_resolve_err</span><span class="p">)</span>
 
@@ -206,13 +206,13 @@
             <span class="k">return</span> <span class="kc">None</span>
 
         <span class="n">msg_exclude_err</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s1">&#39;the error checking for excluded path </span><span class="si">{</span><span class="n">rel_path</span><span class="si">}</span><span class="s1"> with patterns </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">exclude_patterns</span><span class="si">}</span><span class="s1">&#39;</span>
+            <span class="sa">f</span><span class="s1">'the error checking for excluded path </span><span class="si">{</span><span class="n">rel_path</span><span class="si">}</span><span class="s1"> with patterns </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">exclude_patterns</span><span class="si">}</span><span class="s1">'</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">is_excluded_path</span><span class="p">(</span><span class="n">rel_path</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">exclude_patterns</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_exclude_err</span><span class="p">):</span>
             <span class="k">return</span> <span class="kc">None</span>
 
         <span class="n">msg_replace_err</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s1">&#39;the error applying path replacements to </span><span class="si">{</span><span class="n">rel_path</span><span class="si">}</span><span class="s1"> with patterns </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">path_replacements</span><span class="si">}</span><span class="s1">&#39;</span>
+            <span class="sa">f</span><span class="s1">'the error applying path replacements to </span><span class="si">{</span><span class="n">rel_path</span><span class="si">}</span><span class="s1"> with patterns </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">path_replacements</span><span class="si">}</span><span class="s1">'</span>
         <span class="p">)</span>
         <span class="n">dest_rel_path</span> <span class="o">=</span> <span class="n">apply_path_replacements</span><span class="p">(</span>
             <span class="n">rel_path</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">path_replacements</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">vals</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_replace_err</span>
@@ -223,7 +223,7 @@
             <span class="n">not_satisfied</span><span class="p">(</span>
                 <span class="kc">True</span><span class="p">,</span>
                 <span class="n">ctx</span><span class="p">,</span>
-                <span class="sa">f</span><span class="s1">&#39;path traversal detected in archive member: </span><span class="si">{</span><span class="n">member_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s1">'path traversal detected in archive member: </span><span class="si">{</span><span class="n">member_name</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
                 <span class="n">ATSGeneratorError</span>
             <span class="p">)</span>
 
@@ -232,8 +232,8 @@
 
 <div class="viewcode-block" id="TarProcessor.process">
 <a class="viewcode-back" href="../../../../ats_utilities.generation.tar.engine.html#ats_utilities.generation.tar.engine.TarProcessor.process">[docs]</a>
-    <span class="k">def</span> <span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">TarData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">TarData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Processes the tar archive members.</span>
 
 <span class="sd">            :param data: The parameters defining what to do with the tar archive.</span>
@@ -241,15 +241,15 @@
 <span class="sd">                | ATSValueError: The tar data must be provided and have proper values.</span>
 <span class="sd">                | ATSTypeError:  The tar data must be an instance of TarData and</span>
 <span class="sd">                |                its attributes must be instances of their respective types.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;tar_processor::process(...)&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'tar_processor::process(...)'</span>
         <span class="n">TarDataValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="n">target_root</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">target_dir</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
 
         <span class="k">try</span><span class="p">:</span>
             <span class="n">makedirs</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">target_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-            <span class="k">with</span> <span class="n">tar_open</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">archive_path</span><span class="p">,</span> <span class="s1">&#39;r:gz&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">tar</span><span class="p">:</span>
+            <span class="k">with</span> <span class="n">tar_open</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">archive_path</span><span class="p">,</span> <span class="s1">'r:gz'</span><span class="p">)</span> <span class="k">as</span> <span class="n">tar</span><span class="p">:</span>
                 <span class="n">source_dir_clean</span> <span class="o">=</span> <span class="n">normalize_path</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">source_dir</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
                 <span class="n">member_pairs</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">object</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
                     <span class="p">(</span><span class="n">member</span><span class="p">,</span> <span class="n">dest</span><span class="p">)</span>
@@ -263,28 +263,28 @@
 
         <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="n">TarError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">,</span> <span class="n">ATSValueError</span><span class="p">,</span> <span class="n">ATSTypeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
             <span class="n">msg</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">format_error_raw</span><span class="p">(</span><span class="n">exc</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_context</span><span class="o">.</span><span class="n">verbose</span><span class="p">)</span>
-            <span class="k">raise</span> <span class="n">ATSGeneratorError</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">ctx</span><span class="si">}</span><span class="s1">: the process execution failed: </span><span class="si">{</span><span class="n">msg</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span> <span class="kn">from</span> <span class="nn">exc</span></div>
+            <span class="k">raise</span> <span class="n">ATSGeneratorError</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">ctx</span><span class="si">}</span><span class="s1">: the process execution failed: </span><span class="si">{</span><span class="n">msg</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">exc</span></div>
 
 
 <div class="viewcode-block" id="TarProcessor.is_initialized">
 <a class="viewcode-back" href="../../../../ats_utilities.generation.tar.engine.html#ats_utilities.generation.tar.engine.TarProcessor.is_initialized">[docs]</a>
-    <span class="k">def</span> <span class="nf">is_initialized</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_initialized</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Checks if tar processor is initialized.</span>
 
 <span class="sd">            :return: True if successful, otherwise False.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_template_processor</span><span class="o">.</span><span class="n">is_initialized</span><span class="p">()</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the tar processor as a string representation.</span>
 
 <span class="sd">            :return: The Tar processor as a string representation.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 </pre></div>

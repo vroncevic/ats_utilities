@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.utils.files &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.utils.files</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    files.py</span>
 <span class="sd">Copyright</span>
@@ -55,35 +55,35 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    Defines file existence and content writing utility functions.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.exceptions.ats_value_error</span> <span class="kn">import</span> <span class="n">ATSValueError</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.context_error</span> <span class="kn">import</span> <span class="n">raise_error</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.exceptions.ats_value_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">ATSValueError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.context_error</span><span class="w"> </span><span class="kn">import</span> <span class="n">raise_error</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="check_file_exists">
 <a class="viewcode-back" href="../../../ats_utilities.utils.files.html#ats_utilities.utils.files.check_file_exists">[docs]</a>
-<span class="k">def</span> <span class="nf">check_file_exists</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_file_exists</span><span class="p">(</span>
     <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">exc_context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">]</span> <span class="o">=</span> <span class="n">ATSValueError</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Checks if a file exists.</span>
 
 <span class="sd">        :param file_path: The path to the file.</span>
@@ -93,11 +93,11 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | ATSTypeError: Parameter type validation failed.</span>
 <span class="sd">            | Dynamically raises the provided exc_class (e.g., ATSValueError).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="p">:</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;files::check_file_exists(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">&#39;the file path must be provided&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'files::check_file_exists(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">'the file path must be provided'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>
@@ -107,8 +107,8 @@
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">Path</span><span class="p">(</span><span class="n">file_path</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;files::check_file_exists(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;the file at the provided path does not exist: </span><span class="si">{</span><span class="n">file_path</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'files::check_file_exists(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="sa">f</span><span class="s1">'the file at the provided path does not exist: </span><span class="si">{</span><span class="n">file_path</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>
@@ -118,14 +118,14 @@
 
 <div class="viewcode-block" id="write_content">
 <a class="viewcode-back" href="../../../ats_utilities.utils.files.html#ats_utilities.utils.files.write_content">[docs]</a>
-<span class="k">def</span> <span class="nf">write_content</span><span class="p">(</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_content</span><span class="p">(</span>
     <span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">content</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span>
     <span class="n">exc_context</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_message</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">exc_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="ne">BaseException</span><span class="p">]</span> <span class="o">=</span> <span class="n">ATSValueError</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Writes string or bytes content to a file.</span>
 
 <span class="sd">        :param file_path: The path to the target file.</span>
@@ -136,11 +136,11 @@
 <span class="sd">        :exceptions:</span>
 <span class="sd">            | ATSTypeError: Parameter type validation failed.</span>
 <span class="sd">            | Dynamically raises the provided exc_class (e.g., ATSValueError).</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">file_path</span><span class="p">:</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;files::write_content(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">&#39;the file path must be provided&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'files::write_content(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">'the file path must be provided'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>
@@ -148,8 +148,8 @@
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">content</span><span class="p">:</span>
         <span class="n">raise_error</span><span class="p">(</span>
-            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">&#39;files::write_content(...)&#39;</span><span class="p">,</span>
-            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">&#39;the content must be provided&#39;</span><span class="p">,</span>
+            <span class="n">fallback_context</span><span class="o">=</span><span class="s1">'files::write_content(...)'</span><span class="p">,</span>
+            <span class="n">fallback_msg</span><span class="o">=</span><span class="s1">'the content must be provided'</span><span class="p">,</span>
             <span class="n">exc_context</span><span class="o">=</span><span class="n">exc_context</span><span class="p">,</span>
             <span class="n">exc_message</span><span class="o">=</span><span class="n">exc_message</span><span class="p">,</span>
             <span class="n">exc_class</span><span class="o">=</span><span class="n">exc_class</span>
@@ -162,7 +162,7 @@
     <span class="n">target_path</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="n">target_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+        <span class="n">target_path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">content</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">target_path</span><span class="o">.</span><span class="n">write_bytes</span><span class="p">(</span><span class="n">content</span><span class="p">)</span></div>
 

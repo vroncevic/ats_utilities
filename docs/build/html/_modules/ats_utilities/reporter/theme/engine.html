@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.reporter.theme.engine &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.reporter.theme.engine</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
@@ -56,33 +56,33 @@
 <span class="sd">Info</span>
 <span class="sd">    Defines the ConsoleTheme class with attribute(s) and method(s).</span>
 <span class="sd">    Provides the console theme for the console styling.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
-<span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">MappingProxyType</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Final</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Final</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.reporter.theme.types</span> <span class="kn">import</span> <span class="n">MessageKey</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">has_attrs</span><span class="p">,</span> <span class="n">to_str</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.reporter.theme.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MessageKey</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_attrs</span><span class="p">,</span> <span class="n">to_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_none</span><span class="p">,</span> <span class="n">not_satisfied</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="ConsoleTheme">
 <a class="viewcode-back" href="../../../../ats_utilities.reporter.theme.engine.html#ats_utilities.reporter.theme.engine.ConsoleTheme">[docs]</a>
-<span class="k">class</span> <span class="nc">ConsoleTheme</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConsoleTheme</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Defines the ConsoleTheme class with attribute(s) and method(s).</span>
 <span class="sd">        Provides the console theme for the console styling.</span>
 
@@ -96,37 +96,37 @@
 <span class="sd">                | get_color - Returns the color code from the palette.</span>
 <span class="sd">                | format_message - Formats a sequence of message items with color and reset codes.</span>
 <span class="sd">                | __str__ - Returns the console theme as a string representation.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">DEFAULT_PALETTE_COLORS</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="n">MappingProxyType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">({</span>
-        <span class="n">MessageKey</span><span class="o">.</span><span class="n">VERBOSE</span><span class="p">:</span> <span class="s1">&#39;</span><span class="se">\x1b</span><span class="s1">[34m&#39;</span><span class="p">,</span> <span class="c1"># ANSI blue</span>
-        <span class="n">MessageKey</span><span class="o">.</span><span class="n">SUCCESS</span><span class="p">:</span> <span class="s1">&#39;</span><span class="se">\x1b</span><span class="s1">[32m&#39;</span><span class="p">,</span> <span class="c1"># ANSI green</span>
-        <span class="n">MessageKey</span><span class="o">.</span><span class="n">WARNING</span><span class="p">:</span> <span class="s1">&#39;</span><span class="se">\x1b</span><span class="s1">[33m&#39;</span><span class="p">,</span> <span class="c1"># ANSI yellow</span>
-        <span class="n">MessageKey</span><span class="o">.</span><span class="n">ERROR</span><span class="p">:</span>   <span class="s1">&#39;</span><span class="se">\x1b</span><span class="s1">[31m&#39;</span><span class="p">,</span> <span class="c1"># ANSI red</span>
-        <span class="n">MessageKey</span><span class="o">.</span><span class="n">RESET</span><span class="p">:</span>   <span class="s1">&#39;</span><span class="se">\x1b</span><span class="s1">[0m&#39;</span>   <span class="c1"># ANSI reset</span>
+        <span class="n">MessageKey</span><span class="o">.</span><span class="n">VERBOSE</span><span class="p">:</span> <span class="s1">'</span><span class="se">\x1b</span><span class="s1">[34m'</span><span class="p">,</span> <span class="c1"># ANSI blue</span>
+        <span class="n">MessageKey</span><span class="o">.</span><span class="n">SUCCESS</span><span class="p">:</span> <span class="s1">'</span><span class="se">\x1b</span><span class="s1">[32m'</span><span class="p">,</span> <span class="c1"># ANSI green</span>
+        <span class="n">MessageKey</span><span class="o">.</span><span class="n">WARNING</span><span class="p">:</span> <span class="s1">'</span><span class="se">\x1b</span><span class="s1">[33m'</span><span class="p">,</span> <span class="c1"># ANSI yellow</span>
+        <span class="n">MessageKey</span><span class="o">.</span><span class="n">ERROR</span><span class="p">:</span>   <span class="s1">'</span><span class="se">\x1b</span><span class="s1">[31m'</span><span class="p">,</span> <span class="c1"># ANSI red</span>
+        <span class="n">MessageKey</span><span class="o">.</span><span class="n">RESET</span><span class="p">:</span>   <span class="s1">'</span><span class="se">\x1b</span><span class="s1">[0m'</span>   <span class="c1"># ANSI reset</span>
     <span class="p">})</span>
 
     <span class="n">_palette</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">palette</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">palette</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes the ConsoleTheme.</span>
 
 <span class="sd">            :param palette: The mapping with color codes.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSValueError: The palette must be provided.</span>
 <span class="sd">                | ATSTypeError:  The palette must be a mapping.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;console_theme::init(...)&#39;</span>
-        <span class="n">not_none</span><span class="p">(</span><span class="n">palette</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the palette must be provided&#39;</span><span class="p">)</span>
-        <span class="n">istype</span><span class="p">(</span><span class="n">palette</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">&#39;the palette must be a mapping&#39;</span><span class="p">)</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'console_theme::init(...)'</span>
+        <span class="n">not_none</span><span class="p">(</span><span class="n">palette</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the palette must be provided'</span><span class="p">)</span>
+        <span class="n">istype</span><span class="p">(</span><span class="n">palette</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="s1">'the palette must be a mapping'</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_palette</span> <span class="o">=</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">palette</span><span class="p">)</span>
 
 <div class="viewcode-block" id="ConsoleTheme.get_color">
 <a class="viewcode-back" href="../../../../ats_utilities.reporter.theme.engine.html#ats_utilities.reporter.theme.engine.ConsoleTheme.get_color">[docs]</a>
-    <span class="nd">@has_attrs</span><span class="p">(</span><span class="s1">&#39;_palette&#39;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="nf">get_color</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="nd">@has_attrs</span><span class="p">(</span><span class="s1">'_palette'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_color</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the color code from the palette.</span>
 
 <span class="sd">            :param color_type: The type of the message (key in palette).</span>
@@ -135,11 +135,11 @@
 <span class="sd">                | ATSValueError: The color type must be provided.</span>
 <span class="sd">                | ATSTypeError:  The color type must be a string.</span>
 <span class="sd">                | ATSValueError: The color type not found in palette.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;console_theme::get_color(...)&#39;</span>
-        <span class="n">msg_color_type_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the color type must be provided&#39;</span>
-        <span class="n">msg_color_type_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the color type must be a string&#39;</span>
-        <span class="n">msg_color_type_not_found</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;the color type </span><span class="si">{</span><span class="n">color_type</span><span class="si">}</span><span class="s1"> not found in palette&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'console_theme::get_color(...)'</span>
+        <span class="n">msg_color_type_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the color type must be provided'</span>
+        <span class="n">msg_color_type_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the color type must be a string'</span>
+        <span class="n">msg_color_type_not_found</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'the color type </span><span class="si">{</span><span class="n">color_type</span><span class="si">}</span><span class="s1"> not found in palette'</span>
 
         <span class="n">not_none</span><span class="p">(</span><span class="n">color_type</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_color_type_none</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="n">color_type</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_color_type_istype</span><span class="p">)</span>
@@ -150,8 +150,8 @@
 
 <div class="viewcode-block" id="ConsoleTheme.format_message">
 <a class="viewcode-back" href="../../../../ats_utilities.reporter.theme.engine.html#ats_utilities.reporter.theme.engine.ConsoleTheme.format_message">[docs]</a>
-    <span class="k">def</span> <span class="nf">format_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">object</span><span class="p">],</span> <span class="n">color_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">format_message</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">message</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">object</span><span class="p">],</span> <span class="n">color_type</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Formats a sequence of message items wrapped in color and reset codes.</span>
 
 <span class="sd">            :param message: The sequence of message components.</span>
@@ -160,23 +160,23 @@
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSValueError: The color type must be provided and found in palette.</span>
 <span class="sd">                | ATSTypeError:  The color type must be a string.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">message_out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39; &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">message</span><span class="p">)</span>
+<span class="sd">        '''</span>
+        <span class="n">message_out</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">' '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">message</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">message_out</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s1">&#39;&#39;</span>
+            <span class="k">return</span> <span class="s1">''</span>
 
         <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_color</span><span class="p">(</span><span class="n">color_type</span><span class="p">)</span>
         <span class="n">reset</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_color</span><span class="p">(</span><span class="n">MessageKey</span><span class="o">.</span><span class="n">RESET</span><span class="p">)</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">color</span><span class="si">}{</span><span class="n">message_out</span><span class="si">}{</span><span class="n">reset</span><span class="si">}</span><span class="s1">&#39;</span></div>
+        <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">color</span><span class="si">}{</span><span class="n">message_out</span><span class="si">}{</span><span class="n">reset</span><span class="si">}</span><span class="s1">'</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the console theme as a string representation.</span>
 
 <span class="sd">            :return: The console theme as a string representation.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 </pre></div>

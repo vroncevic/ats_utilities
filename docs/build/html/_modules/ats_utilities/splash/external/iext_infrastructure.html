@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.splash.external.iext_infrastructure &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.splash.external.iext_infrastructure</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    iext_infrastructure.py</span>
 <span class="sd">Copyright</span>
@@ -56,27 +56,27 @@
 <span class="sd">Info</span>
 <span class="sd">    Defines the IExtInfrastructure abstract class with method(s).</span>
 <span class="sd">    Interface for processing hyperlinks for splash screen.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">runtime_checkable</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="IExtInfrastructure">
 <a class="viewcode-back" href="../../../../ats_utilities.splash.external.iext_infrastructure.html#ats_utilities.splash.external.iext_infrastructure.IExtInfrastructure">[docs]</a>
 <span class="nd">@runtime_checkable</span>
-<span class="k">class</span> <span class="nc">IExtInfrastructure</span><span class="p">[</span><span class="n">PropertyType</span><span class="p">,</span> <span class="n">InfoTextType</span><span class="p">,</span> <span class="n">IssueTextType</span><span class="p">,</span> <span class="n">AuthorTextType</span><span class="p">](</span><span class="n">Protocol</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">IExtInfrastructure</span><span class="p">[</span><span class="n">PropertyType</span><span class="p">,</span> <span class="n">InfoTextType</span><span class="p">,</span> <span class="n">IssueTextType</span><span class="p">,</span> <span class="n">AuthorTextType</span><span class="p">](</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Defines the IExtInfrastructure abstract class with method(s).</span>
 <span class="sd">        Interface for processing hyperlinks for splash screen.</span>
 <span class="sd">        Note: Splash screen infrastructure comes from info configuration file as read only data.</span>
@@ -89,60 +89,60 @@
 <span class="sd">                | get_issue_text - Pre-processes issue text for splash screen.</span>
 <span class="sd">                | get_author_text - Pre-processes author text for splash screen.</span>
 <span class="sd">                | __str__ - Returns the external infrastructure as a string representation.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span> <span class="nf">infrastructure_property</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PropertyType</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">infrastructure_property</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PropertyType</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Property method for getting the infrastructure property.</span>
 <span class="sd">            Note: Splash screen infrastructure comes from info configuration file as read only data.</span>
 
 <span class="sd">            :return: The formatted infrastructure property in PropertyType format (read only data).</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
 
 
 <div class="viewcode-block" id="IExtInfrastructure.get_info_text">
 <a class="viewcode-back" href="../../../../ats_utilities.splash.external.iext_infrastructure.html#ats_utilities.splash.external.iext_infrastructure.IExtInfrastructure.get_info_text">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_info_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InfoTextType</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_info_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">InfoTextType</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Pre-processes info text for splash screen.</span>
 <span class="sd">            Note: Splash screen infrastructure comes from info configuration file as read only data.</span>
 
 <span class="sd">            :return: The formatted info text in InfoTextType format (read only data).</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
+<span class="sd">        '''</span></div>
 
 
 
 <div class="viewcode-block" id="IExtInfrastructure.get_issue_text">
 <a class="viewcode-back" href="../../../../ats_utilities.splash.external.iext_infrastructure.html#ats_utilities.splash.external.iext_infrastructure.IExtInfrastructure.get_issue_text">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_issue_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IssueTextType</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_issue_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">IssueTextType</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Pre-processes issue text for splash screen.</span>
 <span class="sd">            Note: Splash screen infrastructure comes from info configuration file as read only data.</span>
 
 <span class="sd">            :return: The formatted issue text in IssueTextType format (read only data).</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
+<span class="sd">        '''</span></div>
 
 
 
 <div class="viewcode-block" id="IExtInfrastructure.get_author_text">
 <a class="viewcode-back" href="../../../../ats_utilities.splash.external.iext_infrastructure.html#ats_utilities.splash.external.iext_infrastructure.IExtInfrastructure.get_author_text">[docs]</a>
-    <span class="k">def</span> <span class="nf">get_author_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AuthorTextType</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_author_text</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AuthorTextType</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Pre-processes author text for splash screen.</span>
 <span class="sd">            Note: Splash screen infrastructure comes from info configuration file as read only data.</span>
 
 <span class="sd">            :return: The formatted author text in AuthorTextType format (read only data).</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
+<span class="sd">        '''</span></div>
 
 
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the external infrastructure as a string representation.</span>
 
 <span class="sd">            :return: The External infrastructure as a string representation.</span>
-<span class="sd">        &#39;&#39;&#39;</span></div>
+<span class="sd">        '''</span></div>
 
 </pre></div>
 

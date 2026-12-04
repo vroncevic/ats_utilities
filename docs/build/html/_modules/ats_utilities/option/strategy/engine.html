@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.option.strategy.engine &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.option.strategy.engine</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    engine.py</span>
 <span class="sd">Copyright</span>
@@ -56,38 +56,38 @@
 <span class="sd">Info</span>
 <span class="sd">    Defines the ParserStrategy class with attribute(s) and method(s).</span>
 <span class="sd">    Creates an interfaces for ATS option parsing.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">sys</span> <span class="kn">import</span> <span class="n">argv</span>
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Sequence</span>
-<span class="kn">from</span> <span class="nn">types</span> <span class="kn">import</span> <span class="n">MappingProxyType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sys</span><span class="w"> </span><span class="kn">import</span> <span class="n">argv</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.option.strategy.data</span> <span class="kn">import</span> <span class="n">StrategyData</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.strategy.data_validator</span> <span class="kn">import</span> <span class="n">StrategyDataValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.context.bundle</span> <span class="kn">import</span> <span class="n">ContextBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.setup.types</span> <span class="kn">import</span> <span class="n">OptionNamespace</span><span class="p">,</span> <span class="n">OptArgs</span><span class="p">,</span> <span class="n">KnownArgs</span><span class="p">,</span> <span class="n">ParsedCommand</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.command.ioption_command</span> <span class="kn">import</span> <span class="n">IOptionCommand</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.underlying.iunderlying</span> <span class="kn">import</span> <span class="n">IUnderlyingParser</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.strategy.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrategyData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.strategy.data_validator</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrategyDataValidator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.context.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.setup.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionNamespace</span><span class="p">,</span> <span class="n">OptArgs</span><span class="p">,</span> <span class="n">KnownArgs</span><span class="p">,</span> <span class="n">ParsedCommand</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.command.ioption_command</span><span class="w"> </span><span class="kn">import</span> <span class="n">IOptionCommand</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.underlying.iunderlying</span><span class="w"> </span><span class="kn">import</span> <span class="n">IUnderlyingParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_str</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="ParserStrategy">
 <a class="viewcode-back" href="../../../../ats_utilities.option.strategy.engine.html#ats_utilities.option.strategy.engine.ParserStrategy">[docs]</a>
-<span class="k">class</span> <span class="nc">ParserStrategy</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParserStrategy</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Defines the ParserStrategy class with attribute(s) and method(s).</span>
-<span class="sd">        Default built-in strategy using Python&#39;s standard argparse module.</span>
+<span class="sd">        Default built-in strategy using Python's standard argparse module.</span>
 <span class="sd">        Note: If extern argument parser strategy is injected this object</span>
 <span class="sd">        is not instantiated (then the complete strategy is provided by </span>
 <span class="sd">        external parser strategy).</span>
@@ -105,14 +105,14 @@
 <span class="sd">                | register_commands - Registers a list of commands with the parser.</span>
 <span class="sd">                | parse_command - Parses the input arguments and returns command name and parameters.</span>
 <span class="sd">                | __str__ - Returns the string representation of ParserStrategy.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">_context</span><span class="p">:</span> <span class="n">ContextBundle</span>
     <span class="n">_parser</span><span class="p">:</span> <span class="n">IUnderlyingParser</span>
     <span class="n">_subparsers</span><span class="p">:</span> <span class="nb">object</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">strategy_data</span><span class="p">:</span> <span class="n">StrategyData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">strategy_data</span><span class="p">:</span> <span class="n">StrategyData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes the ParserStrategy.</span>
 
 <span class="sd">            :param strategy_data: The strategy data for parser strategy.</span>
@@ -123,7 +123,7 @@
 <span class="sd">                | ATSTypeError: Context bundle must be an instance of ContextBundle.</span>
 <span class="sd">                | ATSValueError: Parser must be provided.</span>
 <span class="sd">                | ATSTypeError: Parser must be an instance of IUnderlyingParser.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="n">StrategyDataValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">strategy_data</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_context</span> <span class="o">=</span> <span class="n">strategy_data</span><span class="o">.</span><span class="n">context_bundle</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_parser</span> <span class="o">=</span> <span class="n">strategy_data</span><span class="o">.</span><span class="n">parser</span>
@@ -131,28 +131,28 @@
 
 <div class="viewcode-block" id="ParserStrategy.add_argument">
 <a class="viewcode-back" href="../../../../ats_utilities.option.strategy.engine.html#ats_utilities.option.strategy.engine.ParserStrategy.add_argument">[docs]</a>
-    <span class="k">def</span> <span class="nf">add_argument</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_argument</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Adds an operational argument/flag to the parser.</span>
 
 <span class="sd">            :param args: The sequence of flags for the ATS.</span>
 <span class="sd">            :param kwargs: The arguments in shape of dictionary.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="ParserStrategy.parse">
 <a class="viewcode-back" href="../../../../ats_utilities.option.strategy.engine.html#ats_utilities.option.strategy.engine.ParserStrategy.parse">[docs]</a>
-    <span class="k">def</span> <span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">arguments</span><span class="p">:</span> <span class="n">OptArgs</span><span class="p">,</span> <span class="n">known_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptionNamespace</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">arguments</span><span class="p">:</span> <span class="n">OptArgs</span><span class="p">,</span> <span class="n">known_only</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptionNamespace</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Parses the input arguments and returns an OptionNamespace.</span>
 
 <span class="sd">            :param arguments: Sequence of arguments | None.</span>
 <span class="sd">            :param known_only: The parse only known arguments (default: False).</span>
 <span class="sd">            :return: The option namespace object.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">if</span> <span class="n">known_only</span><span class="p">:</span>
             <span class="n">known_args</span><span class="p">:</span> <span class="n">KnownArgs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parser</span><span class="o">.</span><span class="n">parse_known_args</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">known_args</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
@@ -162,16 +162,16 @@
 
 <div class="viewcode-block" id="ParserStrategy.register_commands">
 <a class="viewcode-back" href="../../../../ats_utilities.option.strategy.engine.html#ats_utilities.option.strategy.engine.ParserStrategy.register_commands">[docs]</a>
-    <span class="k">def</span> <span class="nf">register_commands</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">commands</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">IOptionCommand</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">register_commands</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">commands</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">IOptionCommand</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Registers the list of commands with the parser.</span>
 
 <span class="sd">            :param commands: The sequence of commands to register (read only data).</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subparsers</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_subparsers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parser</span><span class="o">.</span><span class="n">add_subparsers</span><span class="p">(</span>
-                <span class="n">dest</span><span class="o">=</span><span class="s1">&#39;command&#39;</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">&#39;Available commands&#39;</span>
+                <span class="n">dest</span><span class="o">=</span><span class="s1">'command'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s1">'Available commands'</span>
             <span class="p">)</span>
 
         <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">commands</span><span class="p">:</span>
@@ -183,31 +183,31 @@
 
 <div class="viewcode-block" id="ParserStrategy.parse_command">
 <a class="viewcode-back" href="../../../../ats_utilities.option.strategy.engine.html#ats_utilities.option.strategy.engine.ParserStrategy.parse_command">[docs]</a>
-    <span class="k">def</span> <span class="nf">parse_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">arguments</span><span class="p">:</span> <span class="n">OptArgs</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ParsedCommand</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">parse_command</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">arguments</span><span class="p">:</span> <span class="n">OptArgs</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ParsedCommand</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Parses the input arguments and returns command name and parameters.</span>
 
 <span class="sd">            :param arguments: Sequence of arguments | None.</span>
 <span class="sd">            :return: The parsed command result.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">if</span> <span class="n">arguments</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">arguments</span><span class="p">:</span> <span class="n">OptArgs</span> <span class="o">=</span> <span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
 
         <span class="n">option_namespace</span><span class="p">:</span> <span class="n">OptionNamespace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">(</span><span class="n">arguments</span><span class="p">)</span>
         <span class="n">params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="n">option_namespace</span><span class="p">)</span>
-        <span class="n">command_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">&#39;command&#39;</span><span class="p">)</span>
+        <span class="n">command_name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">params</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'command'</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">command_name</span><span class="p">,</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="n">params</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the string representation of ParserStrategy.</span>
 
 <span class="sd">            :return: The ParserStrategy as a string representation.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 </pre></div>

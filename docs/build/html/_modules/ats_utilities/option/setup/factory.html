@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.option.setup.factory &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.option.setup.factory</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    factory.py</span>
 <span class="sd">Copyright</span>
@@ -55,40 +55,40 @@
 <span class="sd">    with this program. If not, see &lt;http://www.gnu.org/licenses/&gt;.</span>
 <span class="sd">Info</span>
 <span class="sd">    A factory for creating an option bundle.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">argparse</span> <span class="kn">import</span> <span class="n">ArgumentParser</span>
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Mapping</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">argparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArgumentParser</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.option.setup.bundle</span> <span class="kn">import</span> <span class="n">OptionBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.setup.options</span> <span class="kn">import</span> <span class="n">OptionBundleOptions</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.setup.dependencies</span> <span class="kn">import</span> <span class="n">OptionBundleDependencies</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.setup.keys</span> <span class="kn">import</span> <span class="n">OptionBundleKeys</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.setup.expose</span> <span class="kn">import</span> <span class="n">InfoExpose</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.info.setup.keys</span> <span class="kn">import</span> <span class="n">InfoBundleKeys</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.setup.opt_validator</span> <span class="kn">import</span> <span class="n">OptionBundleOptionsValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.setup.registry</span> <span class="kn">import</span> <span class="n">OptionBundleRegistry</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.strategy.engine</span> <span class="kn">import</span> <span class="n">ParserStrategy</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.strategy.data</span> <span class="kn">import</span> <span class="n">StrategyData</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.context.bundle</span> <span class="kn">import</span> <span class="n">ContextBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.option.underlying.engine</span> <span class="kn">import</span> <span class="n">ParserAdapter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.setup.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.setup.options</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionBundleOptions</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.setup.dependencies</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionBundleDependencies</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.setup.keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionBundleKeys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.info.setup.expose</span><span class="w"> </span><span class="kn">import</span> <span class="n">InfoExpose</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.info.setup.keys</span><span class="w"> </span><span class="kn">import</span> <span class="n">InfoBundleKeys</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.setup.opt_validator</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionBundleOptionsValidator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.setup.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">OptionBundleRegistry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.strategy.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParserStrategy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.strategy.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">StrategyData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.context.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.option.underlying.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParserAdapter</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="OptionBundleFactory">
 <a class="viewcode-back" href="../../../../ats_utilities.option.setup.factory.html#ats_utilities.option.setup.factory.OptionBundleFactory">[docs]</a>
-<span class="k">class</span> <span class="nc">OptionBundleFactory</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">OptionBundleFactory</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        A factory for creating an option bundle.</span>
 
 <span class="sd">        It defines:</span>
@@ -96,13 +96,13 @@
 <span class="sd">            :methods:</span>
 <span class="sd">                | create_bundle - Creates an option bundle using configuration options.</span>
 <span class="sd">                | get_version - Returns the factory version.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
 <div class="viewcode-block" id="OptionBundleFactory.create_bundle">
 <a class="viewcode-back" href="../../../../ats_utilities.option.setup.factory.html#ats_utilities.option.setup.factory.OptionBundleFactory.create_bundle">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">create_bundle</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">OptionBundleOptions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptionBundle</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_bundle</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">options</span><span class="p">:</span> <span class="n">OptionBundleOptions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">OptionBundle</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Creates an option bundle using configuration options.</span>
 
 <span class="sd">            :param options: The creation options/parameters for the bundle.</span>
@@ -117,7 +117,7 @@
 <span class="sd">                | ATSValueError: The option bundle must be provided and have proper values.</span>
 <span class="sd">                | ATSTypeError:  The option bundle must be an instance of OptionBundle and its</span>
 <span class="sd">                |                attributes must be instances of their respective types.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="n">OptionBundleOptionsValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">options</span><span class="p">)</span>
 
         <span class="n">parameters</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">OptionBundleKeys</span><span class="o">.</span><span class="n">OPTION_PARAMETERS</span><span class="p">)</span>
@@ -128,9 +128,9 @@
         <span class="n">build_date</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">InfoExpose</span><span class="o">.</span><span class="n">get_required</span><span class="p">(</span><span class="n">parameters</span><span class="p">,</span> <span class="n">InfoBundleKeys</span><span class="o">.</span><span class="n">ATS_BUILD_DATE</span><span class="p">)</span>
         <span class="n">parser</span><span class="p">:</span> <span class="n">ParserAdapter</span> <span class="o">=</span> <span class="n">ParserAdapter</span><span class="p">(</span>
             <span class="n">parser</span><span class="o">=</span><span class="n">ArgumentParser</span><span class="p">(</span>
-                <span class="n">prog</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
-                <span class="n">epilog</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> copyright (c) </span><span class="si">{</span><span class="n">licence</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>
-                <span class="n">description</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> build date </span><span class="si">{</span><span class="n">build_date</span><span class="si">}</span><span class="s1">&#39;</span>
+                <span class="n">prog</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">version</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+                <span class="n">epilog</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> copyright (c) </span><span class="si">{</span><span class="n">licence</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+                <span class="n">description</span><span class="o">=</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1"> build date </span><span class="si">{</span><span class="n">build_date</span><span class="si">}</span><span class="s1">'</span>
             <span class="p">)</span>
         <span class="p">)</span>
 
@@ -149,13 +149,13 @@
 <div class="viewcode-block" id="OptionBundleFactory.get_version">
 <a class="viewcode-back" href="../../../../ats_utilities.option.setup.factory.html#ats_utilities.option.setup.factory.OptionBundleFactory.get_version">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span> <span class="nf">get_version</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_version</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the factory version.</span>
 
 <span class="sd">            :return: The factory version.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">__version__</span></div>
 </div>
 

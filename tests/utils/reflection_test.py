@@ -28,10 +28,10 @@ from ats_utilities.exceptions.ats_attribute_error import ATSAttributeError
 from ats_utilities.utils.reflection import cls_name, get_pvt, has_attrs, to_str, instance_to_dict
 
 __author__: str = 'Vladimir Roncevic'
-__copyright__: str = '(C) 2026, https://vroncevic.github.io/ats_utilities'
+__copyright__: str = '(C) 2027, https://vroncevic.github.io/ats_utilities'
 __credits__: list[str] = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__: str = 'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'
-__version__: str = '3.4.8'
+__version__: str = '3.4.9'
 __maintainer__: str = 'Vladimir Roncevic'
 __email__: str = 'elektron.ronca@gmail.com'
 __status__: str = 'Development'

@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ats_utilities.config_io.conf_file &#8212; ats_utilities https://github.com/vroncevic/ats_utilities/releases documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=fa44fd50" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../../_static/classic.css?v=514cf933" />
     
     <script src="../../../_static/documentation_options.js?v=893dd00a"></script>
@@ -38,7 +38,7 @@
   <h1>Source code for ats_utilities.config_io.conf_file</h1><div class="highlight"><pre>
 <span></span><span class="c1"># -*- coding: UTF-8 -*-</span>
 
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 <span class="sd">Module</span>
 <span class="sd">    conf_file.py</span>
 <span class="sd">Copyright</span>
@@ -57,34 +57,34 @@
 <span class="sd">    Defines the ConfFile class with attribute(s) and method(s).</span>
 <span class="sd">    Provides an API for configuration file context manager.</span>
 <span class="sd">    0th level of configuration loader/storer implementation.</span>
-<span class="sd">&#39;&#39;&#39;</span>
+<span class="sd">'''</span>
 
-<span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">from</span> <span class="nn">ats_utilities.config_io.data</span> <span class="kn">import</span> <span class="n">FileData</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.config_io.data_validator</span> <span class="kn">import</span> <span class="n">FileDataValidator</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.config_io.setup.types</span> <span class="kn">import</span> <span class="n">File</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.context.bundle</span> <span class="kn">import</span> <span class="n">ContextBundle</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.reporter.proxy_reporter</span> <span class="kn">import</span> <span class="n">vreport</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.reflection</span> <span class="kn">import</span> <span class="n">to_str</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.utils.files</span> <span class="kn">import</span> <span class="n">check_file_exists</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_value</span> <span class="kn">import</span> <span class="n">not_none</span>
-<span class="kn">from</span> <span class="nn">ats_utilities.validation.check_type</span> <span class="kn">import</span> <span class="n">istype</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.config_io.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.config_io.data_validator</span><span class="w"> </span><span class="kn">import</span> <span class="n">FileDataValidator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.config_io.setup.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">File</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.context.bundle</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextBundle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.reporter.proxy_reporter</span><span class="w"> </span><span class="kn">import</span> <span class="n">vreport</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.reflection</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_str</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.utils.files</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_file_exists</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_value</span><span class="w"> </span><span class="kn">import</span> <span class="n">not_none</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">ats_utilities.validation.check_type</span><span class="w"> </span><span class="kn">import</span> <span class="n">istype</span>
 
-<span class="n">__author__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">&#39;(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities&#39;</span>
-<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;Vladimir Roncevic&#39;</span><span class="p">,</span> <span class="s1">&#39;Python Software Foundation&#39;</span><span class="p">]</span>
-<span class="n">__license__</span> <span class="o">=</span> <span class="s1">&#39;https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE&#39;</span>
-<span class="n">__version__</span> <span class="o">=</span> <span class="s1">&#39;3.4.8&#39;</span>
-<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">&#39;Vladimir Roncevic&#39;</span>
-<span class="n">__email__</span> <span class="o">=</span> <span class="s1">&#39;elektron.ronca@gmail.com&#39;</span>
-<span class="n">__status__</span> <span class="o">=</span> <span class="s1">&#39;Development&#39;</span>
+<span class="n">__author__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__copyright__</span> <span class="o">=</span> <span class="s1">'(C) 2017 - 2027, https://vroncevic.github.io/ats_utilities'</span>
+<span class="n">__credits__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Vladimir Roncevic'</span><span class="p">,</span> <span class="s1">'Python Software Foundation'</span><span class="p">]</span>
+<span class="n">__license__</span> <span class="o">=</span> <span class="s1">'https://github.com/vroncevic/ats_utilities/blob/dev/LICENSE'</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s1">'3.4.9'</span>
+<span class="n">__maintainer__</span> <span class="o">=</span> <span class="s1">'Vladimir Roncevic'</span>
+<span class="n">__email__</span> <span class="o">=</span> <span class="s1">'elektron.ronca@gmail.com'</span>
+<span class="n">__status__</span> <span class="o">=</span> <span class="s1">'Development'</span>
 
 
 <div class="viewcode-block" id="ConfFile">
 <a class="viewcode-back" href="../../../ats_utilities.config_io.conf_file.html#ats_utilities.config_io.conf_file.ConfFile">[docs]</a>
-<span class="k">class</span> <span class="nc">ConfFile</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&#39;&#39;&#39;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ConfFile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">'''</span>
 <span class="sd">        Defines the ConfFile class with attribute(s) and method(s).</span>
 <span class="sd">        Provides an API for configuration file context manager.</span>
 <span class="sd">        0th level of configuration loader/storer implementation.</span>
@@ -100,15 +100,15 @@
 <span class="sd">                | __enter__ - Opens configuration file in mode.</span>
 <span class="sd">                | __exit__ - Closes configuration file.</span>
 <span class="sd">                | __str__ - Returns the configuration context manager as a string.</span>
-<span class="sd">    &#39;&#39;&#39;</span>
+<span class="sd">    '''</span>
 
     <span class="n">_file</span><span class="p">:</span> <span class="n">File</span> <span class="o">|</span> <span class="kc">None</span>
     <span class="n">_file_path</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">_file_mode</span><span class="p">:</span> <span class="nb">str</span>
     <span class="n">_context</span><span class="p">:</span> <span class="n">ContextBundle</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">:</span> <span class="n">FileData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file_data</span><span class="p">:</span> <span class="n">FileData</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Initializes the ConfFile.</span>
 
 <span class="sd">            :param file_data: The file data.</span>
@@ -116,57 +116,57 @@
 <span class="sd">                | ATSValueError: The file data must be provided and have proper values.</span>
 <span class="sd">                | ATSTypeError:  The file data must be an instance of FileData and its</span>
 <span class="sd">                |                attributes must be instances of their respective types.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="n">FileDataValidator</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="n">file_data</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_context</span> <span class="o">=</span> <span class="n">file_data</span><span class="o">.</span><span class="n">context_bundle</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_file</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_file_path</span> <span class="o">=</span> <span class="n">file_data</span><span class="o">.</span><span class="n">file_path</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_file_mode</span> <span class="o">=</span> <span class="n">file_data</span><span class="o">.</span><span class="n">file_mode</span>
 
-    <span class="nd">@vreport</span><span class="p">(</span><span class="s1">&#39;open file </span><span class="si">{file_path}</span><span class="s1"> with mode </span><span class="si">{file_mode}</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">File</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="nd">@vreport</span><span class="p">(</span><span class="s1">'open file </span><span class="si">{file_path}</span><span class="s1"> with mode </span><span class="si">{file_mode}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__enter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">File</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Opens configuration file in mode.</span>
 
 <span class="sd">            :return: The file IO object.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSRuntimeError:   The decorator cannot be used on a standalone function.</span>
-<span class="sd">                | ATSAttributeError: The class is required to provide a &#39;_reporter&#39; object to</span>
+<span class="sd">                | ATSAttributeError: The class is required to provide a '_reporter' object to</span>
 <span class="sd">                |                    use the @vreport decorator.</span>
 <span class="sd">                | ATSValueError:     The file path must be provided.</span>
 <span class="sd">                | ATSValueError:     The file does not exist (when opening in read mode).</span>
 <span class="sd">                | ATSTypeError:      The file path and mode must be strings.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
-        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;conf_file::enter(...)&#39;</span>
-        <span class="n">msg_file_path_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the file path must be provided&#39;</span>
-        <span class="n">msg_file_mode_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the file mode must be provided&#39;</span>
-        <span class="n">msg_file_path_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the file path must be a string&#39;</span>
-        <span class="n">msg_file_mode_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the file mode must be a string&#39;</span>
-        <span class="n">msg_file_path_not_exist</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;the file path does not exist&#39;</span>
+<span class="sd">        '''</span>
+        <span class="n">ctx</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'conf_file::enter(...)'</span>
+        <span class="n">msg_file_path_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the file path must be provided'</span>
+        <span class="n">msg_file_mode_none</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the file mode must be provided'</span>
+        <span class="n">msg_file_path_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the file path must be a string'</span>
+        <span class="n">msg_file_mode_istype</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the file mode must be a string'</span>
+        <span class="n">msg_file_path_not_exist</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">'the file path does not exist'</span>
 
         <span class="n">not_none</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_file_path</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_file_path_none</span><span class="p">)</span>
         <span class="n">not_none</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_file_mode</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_file_mode_none</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_file_path</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_file_path_istype</span><span class="p">)</span>
         <span class="n">istype</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_file_mode</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_file_mode_istype</span><span class="p">)</span>
 
-        <span class="k">if</span> <span class="s1">&#39;r&#39;</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file_mode</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s1">'r'</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file_mode</span><span class="p">:</span>
             <span class="n">check_file_exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_file_path</span><span class="p">,</span> <span class="n">ctx</span><span class="p">,</span> <span class="n">msg_file_path_not_exist</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_file_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file_mode</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_file_path</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file_mode</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file</span>
 
-    <span class="nd">@vreport</span><span class="p">(</span><span class="s1">&#39;close file </span><span class="si">{file_path}</span><span class="s1">&#39;</span><span class="p">)</span>
-    <span class="k">def</span> <span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="nd">@vreport</span><span class="p">(</span><span class="s1">'close file </span><span class="si">{file_path}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Closes configuration file.</span>
 
 <span class="sd">            :param args: The list of arguments.</span>
 <span class="sd">            :param kwargs: The dictionary of mapped arguments.</span>
 <span class="sd">            :exceptions:</span>
 <span class="sd">                | ATSRuntimeError:   The decorator cannot be used on a standalone function.</span>
-<span class="sd">                | ATSAttributeError: The class is required to provide a &#39;_reporter&#39; object to</span>
+<span class="sd">                | ATSAttributeError: The class is required to provide a '_reporter' object to</span>
 <span class="sd">                |                    use the @vreport decorator.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_file</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
@@ -176,13 +176,13 @@
         <span class="k">finally</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_file</span> <span class="o">=</span> <span class="kc">None</span>
 
-    <span class="k">def</span> <span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">&#39;&#39;&#39;</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">'''</span>
 <span class="sd">            Returns the configuration context manager as a string representation.</span>
 
 <span class="sd">            :return: The Configuration context manager as a string representation.</span>
 <span class="sd">            :exceptions: None.</span>
-<span class="sd">        &#39;&#39;&#39;</span>
+<span class="sd">        '''</span>
         <span class="k">return</span> <span class="n">to_str</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
 
 </pre></div>

@@ -54,7 +54,7 @@ class TestISplashManager(unittest.TestCase):
 
     def setUp(self) -> None:
         '''Setup test environment and instance before each test.'''
-        self.mock_bundle = {"title": "ATS Utilities", "version": "3.4.8"}
+        self.mock_bundle = {"title": "ATS Utilities", "version": "3.4.9"}
         self.mock_context = {"width": 80, "height": 24}
         self.splash_manager = ConcreteSplashManager(
             bundle=self.mock_bundle,
