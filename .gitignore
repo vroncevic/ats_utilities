@@ -3,6 +3,7 @@ __pycache__/
 *$py.class
 htmlcov/
 .coverage
+.coverage.ats_utilities
 ats_utilities.json
 ats_utilities.xml
 ats_utilities.report
